@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "country_count": 8,
-  "regulator_count": 10,
+  "regulator_count": 11,
   "countries": [
     {
       "country_code": "SG",
@@ -67,6 +67,14 @@
           "name": "Australian Securities and Investments Commission",
           "name_en": null,
           "url": "https://www.asic.gov.au/",
+          "enabled": true
+        },
+        {
+          "abbreviation": "APRA",
+          "name_ja": "オーストラリア健全性規制庁",
+          "name": "Australian Prudential Regulation Authority",
+          "name_en": null,
+          "url": "https://www.apra.gov.au/",
           "enabled": true
         }
       ]

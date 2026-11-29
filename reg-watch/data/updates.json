@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-28T13:14:43Z",
-  "item_count": 46,
-  "filtered_out_count": 235,
+  "generated_at": "2026-11-28T23:53:42Z",
+  "item_count": 52,
+  "filtered_out_count": 279,
   "sources": [
     {
       "source_id": "mas_sg",
@@ -87,6 +87,27 @@
       "country_name": "Singapore",
       "regulator": "CSA",
       "listing_url": "https://www.csa.gov.sg/news-events/public-consultations/rss.xml"
+    },
+    {
+      "source_id": "apra_au_media",
+      "country_code": "AU",
+      "country_name": "Australia",
+      "regulator": "APRA",
+      "listing_url": "https://www.apra.gov.au/news-and-publications?document_type%5B%5D=tid%3A2002&sort_bef_combine=created_DESC"
+    },
+    {
+      "source_id": "apra_au_letters",
+      "country_code": "AU",
+      "country_name": "Australia",
+      "regulator": "APRA",
+      "listing_url": "https://www.apra.gov.au/news-and-publications?document_type%5B%5D=tid%3A3085&sort_bef_combine=created_DESC"
+    },
+    {
+      "source_id": "apra_au_info_papers",
+      "country_code": "AU",
+      "country_name": "Australia",
+      "regulator": "APRA",
+      "listing_url": "https://www.apra.gov.au/news-and-publications?document_type%5B%5D=tid%3A3084&sort_bef_combine=created_DESC"
     }
   ],
   "items": [
@@ -107,6 +128,31 @@
       ],
       "stage": "final_rule",
       "summary_ja": "The Reserve Bank had issued the draft Reserve Bank of India (Know Your Customer) Amendment Directions, 2026 on September 11, 2026, for seeking feedback from stakeholders. The draft Amendment Directions proposed a Standard Operating Procedure (SOP) laying down a uniform, time-bound procedure for ban…",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: CyberResilience",
+        "Category: Forensics",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "apra_au_media-50e8713d9258390f",
+      "source_id": "apra_au_media",
+      "country_code": "AU",
+      "country_name": "Australia",
+      "regulator": "APRA",
+      "title": "APRA secures $8 million penalty against Bendigo and Adelaide Bank over cyber incident",
+      "title_ja": null,
+      "url": "https://www.apra.gov.au/news-and-publications/apra-secures-8-million-penalty-against-bendigo-and-adelaide-bank-over-cyber",
+      "published_at": "2026-11-24",
+      "collected_at": "2026-11-28T23:53:42Z",
+      "updated_at": "2026-11-28T23:53:42Z",
+      "topics": [
+        "cyber_security"
+      ],
+      "stage": "enforcement",
+      "summary_ja": "The Federal Court has ordered Bendigo and Adelaide Bank (Bendigo Bank) to pay pecuniary penalties totalling $8 million after the bank admitted it had breached its obligations under the Banking Executive Accountability Regime (BEAR) in relation to a 2023 cyber incident.",
       "summary_method": "extractive",
       "related_ids": [],
       "legacy_labels": [
@@ -282,6 +328,60 @@
       ],
       "stage": "unknown",
       "summary_ja": "The Cyber Security Agency of Singapore (CSA) urges all organisations to take immediate steps to strengthen their cyber defences, as cyber threat actors increasingly exploit exposed vulnerabilities and poorly secured systems.",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: CyberResilience",
+        "Category: Forensics",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "apra_au_info_papers-86b4bf1f0d52ecc6",
+      "source_id": "apra_au_info_papers",
+      "country_code": "AU",
+      "country_name": "Australia",
+      "regulator": "APRA",
+      "title": "APRA's System Risk Outlook - November 2026",
+      "title_ja": null,
+      "url": "https://www.apra.gov.au/news-and-publications/apras-system-risk-outlook-november-2026",
+      "published_at": "2026-11-12",
+      "collected_at": "2026-11-28T23:53:42Z",
+      "updated_at": "2026-11-28T23:53:42Z",
+      "topics": [
+        "cyber_security",
+        "ai"
+      ],
+      "stage": "unknown",
+      "summary_ja": "Uncertainty in the global environment remains elevated. The World Uncertainty Index, which measures the frequency of references to uncertainty in over 140 country reports from the Economist Intelligence Unit, has eased from its recent peak but remains high by historical standards (Figure 1). Geopol…",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: CyberResilience",
+        "Category: Forensics",
+        "Domain: Banking",
+        "Category: RegReporting",
+        "Category: Supervision",
+        "Domain: Compliance"
+      ]
+    },
+    {
+      "id": "apra_au_media-e8a02f6255094ea4",
+      "source_id": "apra_au_media",
+      "country_code": "AU",
+      "country_name": "Australia",
+      "regulator": "APRA",
+      "title": "APRA’s latest System Risk Outlook warns of rising threats to financial stability",
+      "title_ja": null,
+      "url": "https://www.apra.gov.au/news-and-publications/apras-latest-system-risk-outlook-warns-rising-threats-financial-stability",
+      "published_at": "2026-11-12",
+      "collected_at": "2026-11-28T23:53:42Z",
+      "updated_at": "2026-11-28T23:53:42Z",
+      "topics": [
+        "ai"
+      ],
+      "stage": "unknown",
+      "summary_ja": "The Australian Prudential Regulation Authority’s (APRA’s) latest System Risk Outlook report has warned financial system stability faces growing threats from an increasingly volatile global environment and the rapid escalation of AI-related risks.",
       "summary_method": "extractive",
       "related_ids": [],
       "legacy_labels": [
@@ -864,6 +964,61 @@
       ]
     },
     {
+      "id": "apra_au_info_papers-42fbb8c1a2b08b8c",
+      "source_id": "apra_au_info_papers",
+      "country_code": "AU",
+      "country_name": "Australia",
+      "regulator": "APRA",
+      "title": "APRA and ASIC host Superannuation CEO Roundtables – June 2026",
+      "title_ja": null,
+      "url": "https://www.apra.gov.au/news-and-publications/apra-and-asic-host-superannuation-ceo-roundtables-june-2026",
+      "published_at": "2026-09-01",
+      "collected_at": "2026-11-28T23:53:42Z",
+      "updated_at": "2026-11-28T23:53:42Z",
+      "topics": [
+        "cyber_security",
+        "ai"
+      ],
+      "stage": "unknown",
+      "summary_ja": "APRA and ASIC recently hosted two joint Superannuation CEO Roundtables on 24 and 30 June 2026, attended by superannuation chief executive officers representing a broad cross-section of the industry. The roundtables focused on frontier artificial intelligence (AI), cyber and operational resilience,…",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: CyberResilience",
+        "Category: Forensics",
+        "Domain: Banking",
+        "Category: RegReporting",
+        "Category: Supervision",
+        "Domain: Compliance"
+      ]
+    },
+    {
+      "id": "apra_au_info_papers-f10fce118ef51be4",
+      "source_id": "apra_au_info_papers",
+      "country_code": "AU",
+      "country_name": "Australia",
+      "regulator": "APRA",
+      "title": "Insights from the APRA-ASIC Industry Roundtables",
+      "title_ja": null,
+      "url": "https://www.apra.gov.au/news-and-publications/insights-apra-asic-industry-roundtables",
+      "published_at": "2026-08-27",
+      "collected_at": "2026-11-28T23:53:42Z",
+      "updated_at": "2026-11-28T23:53:42Z",
+      "topics": [
+        "cyber_security",
+        "ai"
+      ],
+      "stage": "unknown",
+      "summary_ja": "Frontier AI poses a real and present risk to Australia’s financial system. It is accelerating known cyber, technology and operational risks, increasing the speed, scale and sophistication of cyber threats and creating potential for unintended actions and outcomes from increasingly autonomous agenti…",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: CyberResilience",
+        "Category: Forensics",
+        "Domain: Banking"
+      ]
+    },
+    {
       "id": "asic_au-4884c1812ad2f2cf",
       "source_id": "asic_au",
       "country_code": "AU",
@@ -1111,6 +1266,32 @@
         "Category: RegReporting",
         "Category: Supervision",
         "Domain: Compliance"
+      ]
+    },
+    {
+      "id": "apra_au_info_papers-a17c35b1eeb73c44",
+      "source_id": "apra_au_info_papers",
+      "country_code": "AU",
+      "country_name": "Australia",
+      "regulator": "APRA",
+      "title": "APRA's System Risk Outlook - May 2026",
+      "title_ja": null,
+      "url": "https://www.apra.gov.au/news-and-publications/apras-system-risk-outlook-may-2026",
+      "published_at": "2026-05-21",
+      "collected_at": "2026-11-28T23:53:42Z",
+      "updated_at": "2026-11-28T23:53:42Z",
+      "topics": [
+        "cyber_security",
+        "ai"
+      ],
+      "stage": "unknown",
+      "summary_ja": "The Australian financial system, including APRA‑regulated banks, insurers and superannuation funds, remains resilient in an increasingly volatile and interconnected world. Strong capital, liquidity and prudential safeguards mean our financial system is well-positioned to absorb shocks and continue…",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: CyberResilience",
+        "Category: Forensics",
+        "Domain: Banking"
       ]
     },
     {

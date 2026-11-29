@@ -5,13 +5,21 @@
     <link>https://jawfishlab.com/reg-watch/</link>
     <description>APACの金融規制当局および関連政府機関による公式公表のうち、サイバーセキュリティ／AI／個人情報保護に関するものの一覧</description>
     <language>ja</language>
-    <lastBuildDate>Sat, 28 Nov 2026 13:14:43 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 28 Nov 2026 23:53:42 GMT</lastBuildDate>
     <item>
       <title>[IN/RBI] RBI Issues Amendment Directions on ‘Suspected Money Mule Accounts to Prevent Cyber-enabled Financial Frauds’</title>
       <link>https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64062</link>
       <guid isPermaLink="false">rbi_in-030871a25e0ea111</guid>
       <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
       <description>The Reserve Bank had issued the draft Reserve Bank of India (Know Your Customer) Amendment Directions, 2026 on September 11, 2026, for seeking feedback from stakeholders. The draft Amendment Directions proposed a Standard Operating Procedure (SOP) laying down a uniform, time-bound procedure for ban…</description>
+      <category>cyber_security</category>
+    </item>
+    <item>
+      <title>[AU/APRA] APRA secures $8 million penalty against Bendigo and Adelaide Bank over cyber incident</title>
+      <link>https://www.apra.gov.au/news-and-publications/apra-secures-8-million-penalty-against-bendigo-and-adelaide-bank-over-cyber</link>
+      <guid isPermaLink="false">apra_au_media-50e8713d9258390f</guid>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
+      <description>The Federal Court has ordered Bendigo and Adelaide Bank (Bendigo Bank) to pay pecuniary penalties totalling $8 million after the bank admitted it had breached its obligations under the Banking Executive Accountability Regime (BEAR) in relation to a 2023 cyber incident.</description>
       <category>cyber_security</category>
     </item>
     <item>
@@ -69,6 +77,23 @@
       <pubDate>Fri, 13 Nov 2026 00:00:00 GMT</pubDate>
       <description>The Cyber Security Agency of Singapore (CSA) urges all organisations to take immediate steps to strengthen their cyber defences, as cyber threat actors increasingly exploit exposed vulnerabilities and poorly secured systems.</description>
       <category>cyber_security</category>
+    </item>
+    <item>
+      <title>[AU/APRA] APRA's System Risk Outlook - November 2026</title>
+      <link>https://www.apra.gov.au/news-and-publications/apras-system-risk-outlook-november-2026</link>
+      <guid isPermaLink="false">apra_au_info_papers-86b4bf1f0d52ecc6</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Uncertainty in the global environment remains elevated. The World Uncertainty Index, which measures the frequency of references to uncertainty in over 140 country reports from the Economist Intelligence Unit, has eased from its recent peak but remains high by historical standards (Figure 1). Geopol…</description>
+      <category>cyber_security</category>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>[AU/APRA] APRA’s latest System Risk Outlook warns of rising threats to financial stability</title>
+      <link>https://www.apra.gov.au/news-and-publications/apras-latest-system-risk-outlook-warns-rising-threats-financial-stability</link>
+      <guid isPermaLink="false">apra_au_media-e8a02f6255094ea4</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <description>The Australian Prudential Regulation Authority’s (APRA’s) latest System Risk Outlook report has warned financial system stability faces growing threats from an increasingly volatile global environment and the rapid escalation of AI-related risks.</description>
+      <category>ai</category>
     </item>
     <item>
       <title>[SG/CSA] CSA Strengthens Support for Cybersecurity Innovation, From Research to Market</title>
@@ -255,6 +280,24 @@
       <category>ai</category>
     </item>
     <item>
+      <title>[AU/APRA] APRA and ASIC host Superannuation CEO Roundtables – June 2026</title>
+      <link>https://www.apra.gov.au/news-and-publications/apra-and-asic-host-superannuation-ceo-roundtables-june-2026</link>
+      <guid isPermaLink="false">apra_au_info_papers-42fbb8c1a2b08b8c</guid>
+      <pubDate>Tue, 01 Sep 2026 00:00:00 GMT</pubDate>
+      <description>APRA and ASIC recently hosted two joint Superannuation CEO Roundtables on 24 and 30 June 2026, attended by superannuation chief executive officers representing a broad cross-section of the industry. The roundtables focused on frontier artificial intelligence (AI), cyber and operational resilience,…</description>
+      <category>cyber_security</category>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>[AU/APRA] Insights from the APRA-ASIC Industry Roundtables</title>
+      <link>https://www.apra.gov.au/news-and-publications/insights-apra-asic-industry-roundtables</link>
+      <guid isPermaLink="false">apra_au_info_papers-f10fce118ef51be4</guid>
+      <pubDate>Thu, 27 Aug 2026 00:00:00 GMT</pubDate>
+      <description>Frontier AI poses a real and present risk to Australia’s financial system. It is accelerating known cyber, technology and operational risks, increasing the speed, scale and sophistication of cyber threats and creating potential for unintended actions and outcomes from increasingly autonomous agenti…</description>
+      <category>cyber_security</category>
+      <category>ai</category>
+    </item>
+    <item>
       <title>[AU/ASIC] 26-201MR ASIC and APRA warn frontier AI awareness must turn to action</title>
       <link>https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-201mr-asic-and-apra-warn-frontier-ai-awareness-must-turn-to-action</link>
       <guid isPermaLink="false">asic_au-4884c1812ad2f2cf</guid>
@@ -331,6 +374,15 @@
       <category>ai</category>
     </item>
     <item>
+      <title>[AU/APRA] APRA's System Risk Outlook - May 2026</title>
+      <link>https://www.apra.gov.au/news-and-publications/apras-system-risk-outlook-may-2026</link>
+      <guid isPermaLink="false">apra_au_info_papers-a17c35b1eeb73c44</guid>
+      <pubDate>Thu, 21 May 2026 00:00:00 GMT</pubDate>
+      <description>The Australian financial system, including APRA‑regulated banks, insurers and superannuation funds, remains resilient in an increasingly volatile and interconnected world. Strong capital, liquidity and prudential safeguards mean our financial system is well-positioned to absorb shocks and continue…</description>
+      <category>cyber_security</category>
+      <category>ai</category>
+    </item>
+    <item>
       <title>[SG/CSA] Guide On Conducting Threat Identification And Assessing Effectiveness Of Controls For Smart Buildings</title>
       <link>https://www.csa.gov.sg/resources/publications/guide-on-conducting-threat-identification-and-assessing-effectiveness-of-controls-for-smart-buildings</link>
       <guid isPermaLink="false">csa_sg_publications-3bef5a24bd88b0c5</guid>
@@ -368,22 +420,6 @@
       <guid isPermaLink="false">csa_sg_consultations-b4920d631c382e1c</guid>
       <pubDate>Tue, 02 Apr 2024 00:00:00 GMT</pubDate>
       <description>Issued by the Cyber Security Agency of Singapore 2 April 2024 The Cyber Security Agency of Singapore (“CSA”) held a public consultation on the draft Cybersecurity (Amendment) Bill (“Bill”) from 15 December 2023 to 15 January 2024.</description>
-      <category>cyber_security</category>
-    </item>
-    <item>
-      <title>[SG/CSA] Industry Consultation on the Licensing Framework for Cybersecurity Service Providers</title>
-      <link>https://www.csa.gov.sg/legislation/consultations/industry-consultation-on-the-licensing-framework-for-cybersecurity-service-providers</link>
-      <guid isPermaLink="false">csa_sg_consultations-4aa1fdc1fadd16f6</guid>
-      <pubDate>Mon, 11 Apr 2022 00:00:00 GMT</pubDate>
-      <description>The Cyber Security Agency of Singapore (“CSA”) held an industry consultation exercise on the proposed licence conditions and draft subsidiary legislation under the licensing framework for cybersecurity service providers found in Part 5 of the Cybersecurity Act (the “Act”) from 20 September 2021 to…</description>
-      <category>cyber_security</category>
-    </item>
-    <item>
-      <title>[SG/CSA] CLS(MD) Consultation</title>
-      <link>https://www.csa.gov.sg/our-programmes/certification-and-labelling-schemes/cls-md/consultation</link>
-      <guid isPermaLink="false">csa_sg_consultations-4f2b9780e1873efc</guid>
-      <pubDate>Sat, 28 Nov 2026 13:14:43 GMT</pubDate>
-      <description>If you're unsure if something is a scam, call ScamShield (opens in new tab) at 1799. Industry Consultation for the Proposed Framework and Implementation of the Cybersecurity Labelling Scheme for Medical Devices, CLS(MD).</description>
       <category>cyber_security</category>
     </item>
   </channel>
