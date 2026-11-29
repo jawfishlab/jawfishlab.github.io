@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>評価方法 | Perimeter Risk Monitor</title>
+<meta name="description" content="掲載の条件と評価方法">
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="site-header">
+<div class="wrap">
+  <div class="title-row">
+    <p class="site-name"><a href="index.html">Perimeter Risk Monitor</a></p>
+    <nav class="site-nav"><a href="index.html">一覧</a><a href="about.html">評価方法</a><a href="status.json">status.json</a></nav>
+  </div>
+  
+  <dl class="meta">
+    <div><dt>最終確認</dt><dd>2026-11-29 21:41 JST</dd></div>
+    <div><dt>実行</dt><dd>20261129T123826Z</dd></div>
+    <div><dt>更新</dt><dd>6 時間ごと</dd></div>
+  </dl>
+</div>
+</header>
+<main class="wrap">
+<h1>評価方法</h1>
+<section><h2>掲載の条件</h2>
+<p>FW・VPN などのネットワーク機器のうち対象製品（辞書 v1.1 の対象グループ）の脆弱性を、次の対応区分に分けて載せる。条件は過去事例でのバックテスト（第2段階）で決めた。</p>
+<table><thead><tr><th>対応区分</th><th>入る条件</th></tr></thead><tbody>
+<tr><td><span class="tier tier-must">対応必須<small>悪用確認あり</small></span></td><td>悪用が確認されたもの。CISA KEV に載ったもの、または Fortinet・Cisco・Palo Alto Networks の公式アドバイザリに悪用の記述（否定文でないもの）があるもの</td></tr>
+<tr><td><span class="tier tier-rec">対応推奨<small>深刻度のみ</small></span></td><td>悪用は未確認だが、CVSS 基本値が 9.0 以上のもの。CVSS は v3.x（NVD の値を優先、無ければ CNA の値）を使い、v3.x が無いときだけ v4.0 を使う</td></tr>
+<tr><td><span class="tier tier-watch">注視<small>悪用確認が出たら上がる</small></span></td><td>悪用は未確認で、CVSS が 7.0〜8.9 のもの。今すぐの対応を求める対応区分ではなく、悪用の確認が出たら「対応必須」に上がる</td></tr>
+</tbody></table>
+<p>対応区分が上がるのは、悪用の確認が出たときと、新しく付いた評価値が水準を満たしたとき。評価は 6 時間ごとに更新するが、評価材料の変化は日単位が中心。手動で実行した場合も条件は同じ。</p>
+<p><b>掲載されていないことは安全を意味しない。</b>対象製品以外の脆弱性、CVSS が 7.0 未満のもの、CVSS がまだ付いていないものは、どの対応区分にも入らない。悪用の確認は公開情報（KEV と 3 ベンダーのアドバイザリ）に頼っており、悪用が起きていても確認が公開されるまでは「対応必須」にならない。</p>
+</section>
+<section><h2>CISA KEV の掲載日</h2><p>KEV の掲載日は、CISA が悪用の証拠を得てカタログに載せた日で、<b>悪用が始まった日ではない</b>。実際の悪用はそれより前に始まっていることが多い。</p></section>
+<section><h2>製品の照合</h2><p>NVD の脆弱 CPE（製品の識別子）が付いていれば、それで製品グループを決める（確定照合）。公表直後は CPE が無いことが多く、その間は KEV の製品名・ベンダー、または CNA と NVD の説明文で仮に照合し、「仮照合」と表示する。CPE 付与は公表から中央値 2.5 日。</p></section>
+<section><h2>リスクの根拠（4 軸）</h2><ul>
+<li><b>Severity</b>: CVSS 基本値。v3.1／v3.0／v4.0 のどれを使ったかを併記する。未採点のときはその旨と目安（NVD 自身の採点は公表から中央値 6 日）を出す。</li>
+<li><b>Observed Threat</b>: KEV 掲載の有無と日付、3 ベンダーの公式の悪用確認。「悪用確認あり」と「一般企業への広がり」は別のもので、広がりはこのサイトでは評価していない。</li>
+<li><b>Emerging Threat</b>: <b>未検証</b>。この軸の評価方法はまだ検証していない。EPSS は参考値としてモデル版つきで載せるだけで、判定には使っていない。</li>
+<li><b>Historical Context</b>: 製品グループの過去の KEV 掲載率。分子 = 2016-01-01 以降に公開された同グループの CVE のうち KEV に載ったもの、分母 = 2016-01-01 以降に公開された同グループの CVE すべてで、分子と分母の期間をそろえている（基準日 2026-11-29）。件数ではなく分母つきの割合で示す。</li>
+</ul></section>
+<section><h2>EPSS</h2><p>EPSS（Exploit Prediction Scoring System）は FIRST が公開する、30 日以内に悪用が観測される確率の推定値。悪用が判明した後に値が上がることが多く、早期の判定には向かないことがバックテストで分かったため、掲載の判定には使っていない。現在の値はモデル <b>v2026.06.15</b> によるもの。<b>モデルが更新されると、同じ CVE でも値が大きく動く</b>ことがある。</p></section>
+<section><h2>製品別の例外</h2><p>特定の製品だけ CVSS の水準を下げる（例: PAN-OS だけ 8.0 以上とする）ような製品別の例外は、現時点では採用していない。同じデータを見てから作った条件で、効果が過大に出ている可能性があるため。</p></section>
+<section><h2>見直しの方針</h2><p>評価は四半期ごとに新しい事例で再バックテストし、条件を見直す。</p></section>
+<section><h2>データの出典</h2><ul>
+<li>CISA Known Exploited Vulnerabilities Catalog</li><li>NVD（National Vulnerability Database）API 2.0</li>
+<li>FIRST EPSS（日次 CSV）</li><li>Fortinet PSIRT・Cisco Security Advisories・Palo Alto Networks Security Advisories（CSAF 等）</li></ul></section>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+  <p>最終確認 2026-11-29 21:41 JST（20261129T123826Z）。対応区分の条件と評価方法は<a href="about.html">評価方法</a>を参照。掲載されていないことは安全を意味しない。</p>
+</div>
+</footer>
+</body>
+</html>

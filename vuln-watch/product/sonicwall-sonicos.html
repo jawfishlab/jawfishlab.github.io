@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SonicWall SonicOS (本体) | Perimeter Risk Monitor</title>
+<meta name="description" content="SonicWall SonicOS (本体) の脆弱性と過去の KEV 掲載率">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="site-header">
+<div class="wrap">
+  <div class="title-row">
+    <p class="site-name"><a href="../index.html">Perimeter Risk Monitor</a></p>
+    <nav class="site-nav"><a href="../index.html">一覧</a><a href="../about.html">評価方法</a><a href="../status.json">status.json</a></nav>
+  </div>
+  
+  <dl class="meta">
+    <div><dt>最終確認</dt><dd>2026-11-29 21:41 JST</dd></div>
+    <div><dt>実行</dt><dd>20261129T123826Z</dd></div>
+    <div><dt>更新</dt><dd>6 時間ごと</dd></div>
+  </dl>
+</div>
+</header>
+<main class="wrap">
+<p class="crumb"><a href="../index.html">一覧</a> › SonicWall SonicOS (本体)</p>
+<h1>SonicWall SonicOS (本体)</h1>
+<section><h2>履歴の濃さ</h2>
+<p class="big">5.5%（4 / 73 件）</p>
+<dl class="definition">
+<dt>定義</dt><dd>分子と分母は同じ期間（2016-01-01 以降に公開された CVE）でそろえている。</dd>
+<dt>分子</dt><dd>2016-01-01 以降に公開されたこの製品グループの CVE のうち、CISA KEV に載ったもの: 4 件</dd>
+<dt>分母</dt><dd>2016-01-01 以降に公開されたこの製品グループの CVE すべて（KEV に載ったものと載っていないもの）: 73 件</dd>
+<dt>基準日</dt><dd>2026-11-29 時点のデータ（CISA KEV と NVD、製品の分類は辞書 v1.1）。実行ごとには更新しない</dd>
+</dl>
+<p class="note">過去の傾向を示すもので、個々の CVE の対応区分はこの割合で変わらない。</p></section>
+<section><h2>評価期間の CVE（2026-10-30 〜 2026-11-29 に公表、または引き継ぎ中）</h2>
+<p>この製品グループで記録した 7 件のうち、対応必須 1 件・対応推奨 0 件・注視 3 件。
+残り 3 件は対象外（CVSS 7.0 未満、または未採点）で、一覧には載せていないが、この件数には含めている。</p>
+<div class="table-scroll"><table class="list"><thead><tr><th class="c-date">公表</th><th class="c-cve">CVE</th><th class="c-product">製品</th><th class="c-summary">概要</th><th class="c-tier">対応区分</th></tr></thead><tbody><tr class="item item-must">
+  <td class="c-date">2026-11-06</td>
+  <td class="c-cve"><a class="cve-id" href="../cve/CVE-2026-19868.html">CVE-2026-19868</a></td>
+  <td class="c-product"><a href="../product/sonicwall-sonicos.html">SonicWall SonicOS (本体)</a></td>
+  <td class="c-summary"><p class="summary">SonicWall SonicOS (本体)のauthentication enforcement（CWE-308）（SonicOS SSLVPN service）。ネットワーク経由で認証なしに悪用されうる。CVSS v3.1 7.5。悪用確認: KEV 掲載 (2026-11-06)。</p><div class="chips"><span class="chip chip-must">悪用確認あり（KEV）</span></div>
+  </td>
+  <td class="c-tier"><span class="tier tier-must">対応必須<small>悪用確認あり</small></span></td>
+</tr><tr class="item item-watch">
+  <td class="c-date">2026-11-06</td>
+  <td class="c-cve"><a class="cve-id" href="../cve/CVE-2026-107154.html">CVE-2026-107154</a></td>
+  <td class="c-product"><a href="../product/sonicwall-sonicos.html">SonicWall SonicOS (本体)</a> <span class="prov">仮照合</span></td>
+  <td class="c-summary"><p class="summary">SonicWall SonicOS (本体)のsession validation（CWE-291）（SonicOS management interface）。ネットワーク経由で認証なしに利用者の操作を要して悪用されうる（機密性・完全性・可用性への影響はいずれも高）。CVSS v3.1 8.8。取得時点で悪用の確認なし。</p><div class="chips"><span class="chip chip-watch">注視（7.0〜8.9）</span><span class="chip chip-pending">評価材料待ち</span></div>
+  <p class="pending-note">評価材料待ち: CPE 照合（仮照合（CNA と NVD の説明文による））</p></td>
+  <td class="c-tier"><span class="tier tier-watch">注視<small>悪用確認が出たら上がる</small></span></td>
+</tr><tr class="item item-watch">
+  <td class="c-date">2026-11-06</td>
+  <td class="c-cve"><a class="cve-id" href="../cve/CVE-2026-107155.html">CVE-2026-107155</a></td>
+  <td class="c-product"><a href="../product/sonicwall-sonicos.html">SonicWall SonicOS (本体)</a> <span class="prov">仮照合</span></td>
+  <td class="c-summary"><p class="summary">SonicWall SonicOS (本体)のpermissive cross-domain policy（CWE-942）（SonicOS management interface）。ネットワーク経由で認証なしに利用者の操作を要して悪用されうる（機密性・完全性・可用性への影響はいずれも高）。CVSS v3.1 8.8。取得時点で悪用の確認なし。</p><div class="chips"><span class="chip chip-watch">注視（7.0〜8.9）</span><span class="chip chip-pending">評価材料待ち</span></div>
+  <p class="pending-note">評価材料待ち: CPE 照合（仮照合（CNA と NVD の説明文による））</p></td>
+  <td class="c-tier"><span class="tier tier-watch">注視<small>悪用確認が出たら上がる</small></span></td>
+</tr><tr class="item item-watch">
+  <td class="c-date">2026-11-06</td>
+  <td class="c-cve"><a class="cve-id" href="../cve/CVE-2026-82308.html">CVE-2026-82308</a></td>
+  <td class="c-product"><a href="../product/sonicwall-sonicos.html">SonicWall SonicOS (本体)</a> <span class="prov">仮照合</span></td>
+  <td class="c-summary"><p class="summary">SonicWall SonicOS (本体)のヒープバッファオーバーフロー（SonicOS SSL-VPN service）。ネットワーク経由で認証なしに悪用されうる。CVSS v3.1 7.5。取得時点で悪用の確認なし。</p><div class="chips"><span class="chip chip-watch">注視（7.0〜8.9）</span><span class="chip chip-pending">評価材料待ち</span></div>
+  <p class="pending-note">評価材料待ち: CPE 照合（仮照合（CNA と NVD の説明文による））</p></td>
+  <td class="c-tier"><span class="tier tier-watch">注視<small>悪用確認が出たら上がる</small></span></td>
+</tr></tbody></table></div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+  <p>最終確認 2026-11-29 21:41 JST（20261129T123826Z）。対応区分の条件と評価方法は<a href="../about.html">評価方法</a>を参照。掲載されていないことは安全を意味しない。</p>
+</div>
+</footer>
+</body>
+</html>
