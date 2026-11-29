@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "country_count": 8,
-  "regulator_count": 11,
+  "regulator_count": 12,
   "countries": [
     {
       "country_code": "SG",
@@ -22,6 +22,14 @@
           "name": "Cyber Security Agency of Singapore",
           "name_en": null,
           "url": "https://www.csa.gov.sg/",
+          "enabled": true
+        },
+        {
+          "abbreviation": "PDPC",
+          "name_ja": "シンガポール個人情報保護委員会",
+          "name": "Personal Data Protection Commission",
+          "name_en": null,
+          "url": "https://www.pdpc.gov.sg/",
           "enabled": true
         }
       ]

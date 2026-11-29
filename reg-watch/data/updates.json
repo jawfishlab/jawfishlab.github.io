@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-28T23:53:42Z",
+  "generated_at": "2026-11-29T01:27:22Z",
   "item_count": 52,
   "filtered_out_count": 279,
   "sources": [
@@ -108,6 +108,55 @@
       "country_name": "Australia",
       "regulator": "APRA",
       "listing_url": "https://www.apra.gov.au/news-and-publications?document_type%5B%5D=tid%3A3084&sort_bef_combine=created_DESC"
+    },
+    {
+      "source_id": "pdpc_sg_enforcement",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "PDPC",
+      "listing_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions"
+    },
+    {
+      "source_id": "pdpc_sg_media",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "PDPC",
+      "listing_url": "https://www.pdpc.gov.sg/media-events?type=Press+Room"
+    },
+    {
+      "source_id": "pdpc_sg_announcements",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "PDPC",
+      "listing_url": "https://www.pdpc.gov.sg/media-events?type=Announcements"
+    },
+    {
+      "source_id": "pdpc_sg_advisories",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "PDPC",
+      "listing_url": "https://www.pdpc.gov.sg/media-events?type=Advisories"
+    },
+    {
+      "source_id": "pdpc_sg_guidance",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "PDPC",
+      "listing_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/regulatory-guidance"
+    },
+    {
+      "source_id": "pdpc_sg_guides",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "PDPC",
+      "listing_url": "https://www.pdpc.gov.sg/organisations/resources/guidance-by-topic?type=Publications"
+    },
+    {
+      "source_id": "pdpc_sg_consultations",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "PDPC",
+      "listing_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/public-consultations"
     }
   ],
   "items": [
