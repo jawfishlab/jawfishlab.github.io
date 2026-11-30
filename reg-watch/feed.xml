@@ -5,7 +5,7 @@
     <link>https://jawfishlab.com/reg-watch/</link>
     <description>APACの金融規制当局および関連政府機関による公式公表のうち、サイバーセキュリティ／AI／個人情報保護に関するものの一覧</description>
     <language>ja</language>
-    <lastBuildDate>Sun, 29 Nov 2026 01:27:22 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 09:54:18 GMT</lastBuildDate>
     <item>
       <title>[IN/RBI] RBI Issues Amendment Directions on ‘Suspected Money Mule Accounts to Prevent Cyber-enabled Financial Frauds’</title>
       <link>https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64062</link>
@@ -37,6 +37,14 @@
       <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
       <description>As part of the Reserve Bank’s ongoing engagement with regulated entities, the Governor, Reserve Bank of India, today met in Mumbai with the Managing Directors and Chief Executive Officers (MDs &amp; CEOs) of select Non-Banking Financial Companies (NBFCs), including Government NBFCs, Housing Finance Com…</description>
       <category>cyber_security</category>
+    </item>
+    <item>
+      <title>[MY/BNM] Feedback Statement: Artificial Intelligence (AI) in the Malaysian Financial Sector</title>
+      <link>https://www.bnm.gov.my/news-publications/all-news/feedback-statement-artificial-intelligence-ai-in-the-malaysian-financial-sector</link>
+      <guid isPermaLink="false">bnm_my_notices-3b8268dd93afb714</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Bank Negara Malaysia (BNM) has published the Feedback Statement on Artificial Intelligence (AI) in the Malaysian Financial Sector, following the issuance of the Discussion Paper on AI in the Malaysian Financial Sector on 5 August 2025 and extensive engagement with industry stakeholders.</description>
+      <category>ai</category>
     </item>
     <item>
       <title>[AU/ASIC] 26-286MR ASIC to target cost of living and tech-related consumer harm in 2027</title>
@@ -412,14 +420,6 @@
       <guid isPermaLink="false">csa_sg_publications-69665bd241adecc7</guid>
       <pubDate>Wed, 03 Sep 2025 00:00:00 GMT</pubDate>
       <description>Read about the Singapore Cyber Landscape 2024/2025 as a flipbook. (opens in new tab)</description>
-      <category>cyber_security</category>
-    </item>
-    <item>
-      <title>[SG/CSA] Public Consultation on the Cybersecurity (Amendment) Bill</title>
-      <link>https://www.csa.gov.sg/legislation/consultations/public-consultation-on-the-cybersecurity--amendment--bill</link>
-      <guid isPermaLink="false">csa_sg_consultations-b4920d631c382e1c</guid>
-      <pubDate>Tue, 02 Apr 2024 00:00:00 GMT</pubDate>
-      <description>Issued by the Cyber Security Agency of Singapore 2 April 2024 The Cyber Security Agency of Singapore (“CSA”) held a public consultation on the draft Cybersecurity (Amendment) Bill (“Bill”) from 15 December 2023 to 15 January 2024.</description>
       <category>cyber_security</category>
     </item>
   </channel>

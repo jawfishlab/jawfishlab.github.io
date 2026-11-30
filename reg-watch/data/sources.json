@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "country_count": 8,
-  "regulator_count": 12,
+  "country_count": 9,
+  "regulator_count": 13,
   "countries": [
     {
       "country_code": "SG",
@@ -98,7 +98,7 @@
           "name": "Bank Negara Malaysia",
           "name_en": null,
           "url": "https://www.bnm.gov.my/",
-          "enabled": false
+          "enabled": true
         }
       ]
     },

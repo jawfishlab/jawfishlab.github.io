@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-29T01:27:22Z",
-  "item_count": 52,
-  "filtered_out_count": 279,
+  "generated_at": "2026-11-30T09:54:18Z",
+  "item_count": 53,
+  "filtered_out_count": 330,
   "sources": [
     {
       "source_id": "mas_sg",
@@ -31,6 +31,20 @@
       "country_name": "Australia",
       "regulator": "ASIC",
       "listing_url": "https://www.asic.gov.au/newsroom/media-releases/"
+    },
+    {
+      "source_id": "bnm_my",
+      "country_code": "MY",
+      "country_name": "Malaysia",
+      "regulator": "BNM",
+      "listing_url": "https://www.bnm.gov.my/news-publications/all-news/?category=pressrelease"
+    },
+    {
+      "source_id": "bnm_my_notices",
+      "country_code": "MY",
+      "country_name": "Malaysia",
+      "regulator": "BNM",
+      "listing_url": "https://www.bnm.gov.my/news-publications/all-news/?category=publicnotice"
     },
     {
       "source_id": "ojk_id",
@@ -252,6 +266,31 @@
       ],
       "stage": "unknown",
       "summary_ja": "As part of the Reserve Bank’s ongoing engagement with regulated entities, the Governor, Reserve Bank of India, today met in Mumbai with the Managing Directors and Chief Executive Officers (MDs & CEOs) of select Non-Banking Financial Companies (NBFCs), including Government NBFCs, Housing Finance Com…",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: CyberResilience",
+        "Category: Forensics",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "bnm_my_notices-3b8268dd93afb714",
+      "source_id": "bnm_my_notices",
+      "country_code": "MY",
+      "country_name": "Malaysia",
+      "regulator": "BNM",
+      "title": "Feedback Statement: Artificial Intelligence (AI) in the Malaysian Financial Sector",
+      "title_ja": null,
+      "url": "https://www.bnm.gov.my/news-publications/all-news/feedback-statement-artificial-intelligence-ai-in-the-malaysian-financial-sector",
+      "published_at": "2026-11-19",
+      "collected_at": "2026-11-30T09:54:18Z",
+      "updated_at": "2026-11-30T09:54:18Z",
+      "topics": [
+        "ai"
+      ],
+      "stage": "unknown",
+      "summary_ja": "Bank Negara Malaysia (BNM) has published the Feedback Statement on Artificial Intelligence (AI) in the Malaysian Financial Sector, following the issuance of the Discussion Paper on AI in the Malaysian Financial Sector on 5 August 2025 and extensive engagement with industry stakeholders.",
       "summary_method": "extractive",
       "related_ids": [],
       "legacy_labels": [
