@@ -1,27 +1,30 @@
 {
  "site": "Perimeter Risk Monitor",
- "last_checked": "2026-11-29T22:30:56+00:00",
- "run_id": "20261129T222707Z",
+ "last_checked": "2026-11-30T00:34:44+00:00",
+ "run_id": "20261130T002846Z",
  "sources": {
   "kev": {
    "status": "ok",
-   "finished_at": "2026-11-29T22:27:07+00:00"
+   "finished_at": "2026-11-30T00:28:46+00:00"
   },
   "nvd": {
    "status": "ok",
-   "finished_at": "2026-11-29T22:28:31+00:00"
+   "finished_at": "2026-11-30T00:32:41+00:00"
   },
-  "nvd_carry": {
+  "nvd_carry_lastmod": {
    "status": "ok",
-   "finished_at": "2026-11-29T22:29:30+00:00"
+   "finished_at": "2026-11-30T00:32:48+00:00"
+  },
+  "nvd_carry_cache": {
+   "status": "ok"
   },
   "epss": {
    "status": "ok",
-   "finished_at": "2026-11-29T22:29:32+00:00"
+   "finished_at": "2026-11-30T00:32:49+00:00"
   },
   "vendor": {
    "status": "ok",
-   "finished_at": "2026-11-29T22:30:56+00:00"
+   "finished_at": "2026-11-30T00:34:44+00:00"
   }
  },
  "epss_model_version": "v2026.06.15",
