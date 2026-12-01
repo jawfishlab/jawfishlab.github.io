@@ -5,7 +5,15 @@
     <link>https://jawfishlab.com/reg-watch/</link>
     <description>APACの金融規制当局および関連政府機関による公式公表のうち、サイバーセキュリティ／AI／個人情報保護に関するものの一覧</description>
     <language>ja</language>
-    <lastBuildDate>Mon, 30 Nov 2026 09:54:18 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 17:27:15 GMT</lastBuildDate>
+    <item>
+      <title>[AU/ASIC] 26-297MR ASIC warns Australians about AI bots calling to talk about superannuation</title>
+      <link>https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-297mr-asic-warns-australians-about-ai-bots-calling-to-talk-about-superannuation</link>
+      <guid isPermaLink="false">asic_au-6829b31e225e56ad</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>ASIC is warning Australians to hang up on superannuation cold calls amid growing concern that artificial intelligence (AI) is enabling lead generators to target consumers at scale, increasing the risk of harm.</description>
+      <category>ai</category>
+    </item>
     <item>
       <title>[IN/RBI] RBI Issues Amendment Directions on ‘Suspected Money Mule Accounts to Prevent Cyber-enabled Financial Frauds’</title>
       <link>https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64062</link>
@@ -413,14 +421,6 @@
       <pubDate>Fri, 24 Oct 2025 00:00:00 GMT</pubDate>
       <description>Agentic AI systems can plan, take actions, and interact with external tools or other agents semi-autonomously without constant human prompting. This autonomy magnifies both the benefits (e.g. efficiency/productivity) and the risks (e.g. security failures) for business, government, and society. AI s…</description>
       <category>ai</category>
-    </item>
-    <item>
-      <title>[SG/CSA] Singapore Cyber Landscape 2024/2025</title>
-      <link>https://www.csa.gov.sg/resources/publications/singapore-cyber-landscape-2024-2025</link>
-      <guid isPermaLink="false">csa_sg_publications-69665bd241adecc7</guid>
-      <pubDate>Wed, 03 Sep 2025 00:00:00 GMT</pubDate>
-      <description>Read about the Singapore Cyber Landscape 2024/2025 as a flipbook. (opens in new tab)</description>
-      <category>cyber_security</category>
     </item>
   </channel>
 </rss>
