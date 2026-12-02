@@ -5,7 +5,24 @@
     <link>https://jawfishlab.com/reg-watch/</link>
     <description>APACの金融規制当局および関連政府機関による公式公表のうち、サイバーセキュリティ／AI／個人情報保護に関するものの一覧</description>
     <language>ja</language>
-    <lastBuildDate>Tue, 01 Dec 2026 17:27:15 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 22:46:19 GMT</lastBuildDate>
+    <item>
+      <title>[AU/ASIC] 26-299MR ASIC warns consumers about AI-generated cold calls from Super Support Australia and National Super Support</title>
+      <link>https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-299mr-asic-warns-consumers-about-ai-generated-cold-calls-from-super-support-australia-and-national-super-support</link>
+      <guid isPermaLink="false">asic_au-6b7af4bd7d8c2a99</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <description>ASIC has issued a public warning notice about Spark Marketing Group Pty Ltd, also known as Super Support Australia, National Super Support and Callable AI, regarding concerns about its superannuation lead generation activities.</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>[HK/HKMA] HKMA, SFC, IA and MPFA Urge Public to Guard Against Scams and Frauds Following Data Breaches</title>
+      <link>https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261202-3</link>
+      <guid isPermaLink="false">hkma_hk-6661acefee9c8d0f</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <description>In recent weeks, cybersecurity incidents globally have resulted in data breaches at institutions across various sectors, including in Hong Kong. This trend is expected to persist as threat actors increasingly misuse emerging technologies to commit crimes with higher frequency, sophistication and im…</description>
+      <category>cyber_security</category>
+      <category>privacy_data_protection</category>
+    </item>
     <item>
       <title>[AU/ASIC] 26-297MR ASIC warns Australians about AI bots calling to talk about superannuation</title>
       <link>https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-297mr-asic-warns-australians-about-ai-bots-calling-to-talk-about-superannuation</link>
@@ -175,6 +192,14 @@
       <guid isPermaLink="false">csa_sg_publications-0237e80fbc54a114</guid>
       <pubDate>Thu, 15 Oct 2026 00:00:00 GMT</pubDate>
       <description>With the increasing adoption of AI across sectors and the greater autonomy of agentic AI capabilities (e.g., in formulating plans and taking actions independently), ensuring that AI systems are secure and trustworthy becomes ever more critical. To support secure adoption of AI:</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>[HK/HKMA] HKMA announces “ART” Framework to promote responsible A.I. adoption</title>
+      <link>https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/10/20261015-3</link>
+      <guid isPermaLink="false">hkma_hk-11e3fea80d0cbde6</guid>
+      <pubDate>Thu, 15 Oct 2026 00:00:00 GMT</pubDate>
+      <description>The Hong Kong Monetary Authority (HKMA) announced today (15 October) the “ART” Framework to support the responsible adoption of artificial intelligence (A.I.) in the banking sector, fostering an A.I.-enabled banking ecosystem with A ccountability , R esilience , and T rust .</description>
       <category>ai</category>
     </item>
     <item>
@@ -396,30 +421,6 @@
       <pubDate>Thu, 21 May 2026 00:00:00 GMT</pubDate>
       <description>The Australian financial system, including APRA‑regulated banks, insurers and superannuation funds, remains resilient in an increasingly volatile and interconnected world. Strong capital, liquidity and prudential safeguards mean our financial system is well-positioned to absorb shocks and continue…</description>
       <category>cyber_security</category>
-      <category>ai</category>
-    </item>
-    <item>
-      <title>[SG/CSA] Guide On Conducting Threat Identification And Assessing Effectiveness Of Controls For Smart Buildings</title>
-      <link>https://www.csa.gov.sg/resources/publications/guide-on-conducting-threat-identification-and-assessing-effectiveness-of-controls-for-smart-buildings</link>
-      <guid isPermaLink="false">csa_sg_publications-3bef5a24bd88b0c5</guid>
-      <pubDate>Tue, 31 Mar 2026 00:00:00 GMT</pubDate>
-      <description>1. The Cyber Security Agency of Singapore (CSA), in support of Singapore’s Smart Nation drive, will be publishing the “Guide on Conducting Threat Identification and Assessing Effectiveness of Controls for Smart Buildings” (“the Guide”) in March 2026. The Guide aims to provide building owners and fa…</description>
-      <category>cyber_security</category>
-    </item>
-    <item>
-      <title>[SG/CSA] Recommendations To Mitigate Private 5G Infrastructure Security Threats</title>
-      <link>https://www.csa.gov.sg/resources/publications/recommendations-to-mitigate-private-5g-infrastructure-security-threats</link>
-      <guid isPermaLink="false">csa_sg_publications-e89bf71770283c05</guid>
-      <pubDate>Wed, 31 Dec 2025 00:00:00 GMT</pubDate>
-      <description>This publication by the Cyber Security Agency of Singapore, developed in consultation with GSMA and Singtel, provides cybersecurity recommendations for enterprises deploying private 5G networks.</description>
-      <category>cyber_security</category>
-    </item>
-    <item>
-      <title>[SG/CSA] Securing Agentic AI: A Discussion Paper</title>
-      <link>https://www.csa.gov.sg/resources/publications/securing-agentic-ai-a-discussion-paper</link>
-      <guid isPermaLink="false">csa_sg_publications-0e885042bb02538e</guid>
-      <pubDate>Fri, 24 Oct 2025 00:00:00 GMT</pubDate>
-      <description>Agentic AI systems can plan, take actions, and interact with external tools or other agents semi-autonomously without constant human prompting. This autonomy magnifies both the benefits (e.g. efficiency/productivity) and the risks (e.g. security failures) for business, government, and society. AI s…</description>
       <category>ai</category>
     </item>
   </channel>

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-01T17:27:15Z",
-  "item_count": 54,
-  "filtered_out_count": 348,
+  "generated_at": "2026-12-02T22:46:19Z",
+  "item_count": 57,
+  "filtered_out_count": 332,
   "sources": [
     {
       "source_id": "mas_sg",
@@ -174,6 +174,59 @@
     }
   ],
   "items": [
+    {
+      "id": "asic_au-6b7af4bd7d8c2a99",
+      "source_id": "asic_au",
+      "country_code": "AU",
+      "country_name": "Australia",
+      "regulator": "ASIC",
+      "title": "26-299MR ASIC warns consumers about AI-generated cold calls from Super Support Australia and National Super Support",
+      "title_ja": null,
+      "url": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-299mr-asic-warns-consumers-about-ai-generated-cold-calls-from-super-support-australia-and-national-super-support",
+      "published_at": "2026-12-02",
+      "collected_at": "2026-12-02T22:46:19Z",
+      "updated_at": "2026-12-02T22:46:19Z",
+      "topics": [
+        "ai"
+      ],
+      "stage": "unknown",
+      "summary_ja": "ASIC has issued a public warning notice about Spark Marketing Group Pty Ltd, also known as Super Support Australia, National Super Support and Callable AI, regarding concerns about its superannuation lead generation activities.",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegulatoryUpdate",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "hkma_hk-6661acefee9c8d0f",
+      "source_id": "hkma_hk",
+      "country_code": "HK",
+      "country_name": "Hong Kong",
+      "regulator": "HKMA",
+      "title": "HKMA, SFC, IA and MPFA Urge Public to Guard Against Scams and Frauds Following Data Breaches",
+      "title_ja": null,
+      "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261202-3",
+      "published_at": "2026-12-02",
+      "collected_at": "2026-12-02T22:46:19Z",
+      "updated_at": "2026-12-02T22:46:19Z",
+      "topics": [
+        "cyber_security",
+        "privacy_data_protection"
+      ],
+      "stage": "unknown",
+      "summary_ja": "In recent weeks, cybersecurity incidents globally have resulted in data breaches at institutions across various sectors, including in Hong Kong. This trend is expected to persist as threat actors increasingly misuse emerging technologies to commit crimes with higher frequency, sophistication and im…",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: CyberResilience",
+        "Category: Forensics",
+        "Domain: Banking",
+        "Category: RegReporting",
+        "Category: Supervision",
+        "Domain: Compliance"
+      ]
+    },
     {
       "id": "asic_au-6829b31e225e56ad",
       "source_id": "asic_au",
@@ -702,6 +755,31 @@
         "Category: RegReporting",
         "Category: Supervision",
         "Domain: Compliance"
+      ]
+    },
+    {
+      "id": "hkma_hk-11e3fea80d0cbde6",
+      "source_id": "hkma_hk",
+      "country_code": "HK",
+      "country_name": "Hong Kong",
+      "regulator": "HKMA",
+      "title": "HKMA announces “ART” Framework to promote responsible A.I. adoption",
+      "title_ja": null,
+      "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/10/20261015-3",
+      "published_at": "2026-10-15",
+      "collected_at": "2026-12-02T22:46:19Z",
+      "updated_at": "2026-12-02T22:46:19Z",
+      "topics": [
+        "ai"
+      ],
+      "stage": "announcement",
+      "summary_ja": "The Hong Kong Monetary Authority (HKMA) announced today (15 October) the “ART” Framework to support the responsible adoption of artificial intelligence (A.I.) in the banking sector, fostering an A.I.-enabled banking ecosystem with A ccountability , R esilience , and T rust .",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: CyberResilience",
+        "Category: Forensics",
+        "Domain: Banking"
       ]
     },
     {
