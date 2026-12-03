@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Washizukami（鷲掴）— Windows向け高速フォレンジック証拠収集ツール</title>
+<meta name="description" content="WashizukamiはRust製のWindows向けフォレンジック証拠収集ツールです。ロックされたレジストリハイブやイベントログを、単一バイナリで、SHA-256付き監査ログとともに収集します。">
+<style>
+  :root { --ink:#1a1a1a; --muted:#5a5a5a; --line:#e3e3e3; --accent:#8a2f2f; --code-bg:#1e1e1e; --code-ink:#e8e8e8; --bg:#ffffff; --side:#f7f7f5; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,Helvetica,Arial,sans-serif; color:var(--ink); line-height:1.75; background:var(--bg); }
+  a { color:#1f6feb; }
+  header.top { border-bottom:1px solid var(--line); padding:14px 24px; display:flex; align-items:center; gap:12px; position:sticky; top:0; background:#fff; z-index:10; }
+  header.top .brand { font-weight:700; font-size:18px; }
+  header.top .brand span { color:var(--muted); font-weight:400; font-size:14px; margin-left:8px; }
+  header.top nav { margin-left:auto; font-size:14px; }
+  header.top nav a { margin-left:18px; color:var(--muted); text-decoration:none; }
+  header.top nav a:hover { color:var(--ink); }
+  .wrap { display:flex; max-width:1080px; margin:0 auto; }
+  aside { width:220px; flex-shrink:0; padding:28px 20px; border-right:1px solid var(--line); font-size:14px; position:sticky; top:57px; align-self:flex-start; }
+  aside h2 { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:0 0 8px; }
+  aside ul { list-style:none; margin:0 0 20px; padding:0; }
+  aside li { margin:4px 0; }
+  aside a { color:var(--ink); text-decoration:none; }
+  aside a:hover { color:#1f6feb; }
+  main { flex:1; padding:32px 36px 64px; min-width:0; }
+  main h1 { font-size:30px; line-height:1.3; margin:4px 0 8px; }
+  main h2 { font-size:22px; border-bottom:1px solid var(--line); padding-bottom:6px; margin:40px 0 14px; }
+  main h3 { font-size:17px; margin:24px 0 8px; }
+  .tagline { font-size:18px; color:#333; margin:0 0 20px; }
+  .tagline strong { color:var(--accent); }
+  .buttons { display:flex; gap:12px; flex-wrap:wrap; margin:20px 0 8px; }
+  .btn { display:inline-block; padding:10px 20px; border-radius:6px; text-decoration:none; font-weight:600; font-size:15px; }
+  .btn-primary { background:var(--accent); color:#fff; }
+  .btn-secondary { border:1px solid #ccc; color:var(--ink); }
+  .note { font-size:13px; color:var(--muted); }
+  pre { background:var(--code-bg); color:var(--code-ink); padding:16px 18px; border-radius:6px; overflow-x:auto; font-size:13px; line-height:1.55; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+  p code, li code, td code { background:#f0f0f0; padding:1px 5px; border-radius:4px; font-size:.9em; }
+  table { border-collapse:collapse; width:100%; font-size:15px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:var(--side); }
+  .phil { border-left:4px solid var(--accent); background:var(--side); padding:12px 18px; margin:20px 0; }
+  .phil p { margin:0; }
+  footer { border-top:1px solid var(--line); padding:20px 36px; font-size:13px; color:var(--muted); max-width:1080px; margin:0 auto; }
+  @media (max-width:760px) { aside { display:none; } main { padding:24px 20px 48px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Washizukami <span>鷲掴 — Jawfish Lab.</span></div>
+  <nav>
+    <a href="https://github.com/tadmaddad/Washizukami-Collector">GitHub</a>
+    <a href="https://github.com/tadmaddad/Washizukami-Collector/releases/latest">ダウンロード</a>
+    <a href="../">English</a>
+  </nav>
+</header>
+<div class="wrap">
+<aside>
+  <h2>目次</h2>
+  <ul>
+    <li><a href="#overview">概要</a></li>
+    <li><a href="#quickstart">クイックスタート</a></li>
+    <li><a href="#example">出力例</a></li>
+    <li><a href="#features">特徴</a></li>
+    <li><a href="#artifacts">収集対象</a></li>
+    <li><a href="#links">リンク</a></li>
+  </ul>
+  <h2>プロジェクト</h2>
+  <ul>
+    <li><a href="https://github.com/tadmaddad/Washizukami-Collector">リポジトリ</a></li>
+    <li><a href="https://github.com/tadmaddad/Washizukami-Collector/releases">リリース</a></li>
+    <li><a href="https://github.com/tadmaddad/Washizukami-Collector/blob/main/README.md">README</a></li>
+    <li><a href="https://github.com/tadmaddad/Washizukami-Collector/blob/main/README-Japanese.md">README（日本語）</a></li>
+  </ul>
+</aside>
+<main>
+  <h1 id="overview">Washizukami（鷲掴）</h1>
+  <p class="tagline"><strong>Keep it simple. Keep it reliable.</strong><br>
+  ダブルクリックで、初動の証拠収集を終わらせる。インストール不要の単一バイナリ washi.exe が、ロック中のレジストリハイブやイベントログを含む Core Set を収集し、SHA-256付き監査ログとともに、解析ツールへそのまま渡せる形で出力します。</p>
+  <div class="buttons">
+    <a class="btn btn-primary" href="https://github.com/tadmaddad/Washizukami-Collector/releases/latest">washi.exe をダウンロード</a>
+    <a class="btn btn-secondary" href="https://github.com/tadmaddad/Washizukami-Collector">GitHubで見る</a>
+  </div>
+  <p class="note">現在のリリース: v0.9.0 · Windows 10 / 11（x64）· 管理者権限が必要 · AGPL-3.0 · インストール不要、ランタイム依存なし</p>
+
+  <div class="phil">
+    <p>Washizukamiの仕事は1つだけです。Windowsインシデントの初動の数時間に証拠を収集すること。解析は、Hayabusa、Velociraptor、KAPE、SIEMなど、そのためのツールに委ねます。</p>
+  </div>
+
+  <h2 id="quickstart">クイックスタート</h2>
+  <ol>
+    <li><a href="https://github.com/tadmaddad/Washizukami-Collector/releases/latest">最新リリース</a>から <code>washi.exe</code> をダウンロードします。</li>
+    <li>右クリック → <strong>管理者として実行</strong>。ダブルクリックだけで、既定の設定でCore Setが収集されます。</li>
+    <li>出力フォルダ <code>HOSTNAME_ALL_YYYYMMDDHHMMSS\</code>（<code>--zip</code> の場合はZIP）を解析マシンへ持ち帰ります。</li>
+  </ol>
+  <pre><code>washi.exe                  # collect all artifacts (with audit log)
+washi.exe --zip            # collect and compress into a ZIP
+washi.exe --mem --zip      # memory dump first, then artifacts, then ZIP
+washi.exe --dry-run        # verify collection targets without writing files
+washi.exe scan --rules C:\rules\malware.yar --output C:\scan_out</code></pre>
+  <p>オプションの全一覧は <a href="https://github.com/tadmaddad/Washizukami-Collector/blob/main/README-Japanese.md">README（日本語）</a> を参照してください。</p>
+
+  <h2 id="example">出力例</h2>
+  <p>収集のたびに <code>collection.log</code> が生成されます。タイムスタンプ、収集方式、SHA-256ハッシュを記録した構造化された監査ログです。</p>
+  <pre><code>[2026-03-21T10:30:00+0900] [OK   ] [NTFS] C:\Windows\System32\config\SAM -&gt; HOSTNAME_ALL_20260418120000\Registry\C\Windows\System32\config\SAM (262144 bytes, SHA256: abcd1234...)
+[2026-03-21T10:30:03+0900] [INFO ] [-   ] Complete — OK: 141  Skipped: 1  Failed: 0</code></pre>
+
+  <h2 id="features">特徴</h2>
+  <table>
+    <tr><th>特徴</th><th>内容</th></tr>
+    <tr><td><strong>NTFS直接読み取り</strong></td><td>MFTを直接解析し、OSのファイルロックを回避して収集します</td></tr>
+    <tr><td><strong>SHA-256による完全性検証</strong></td><td>収集した全ファイルのハッシュを取り、改ざん検知を可能にします</td></tr>
+    <tr><td><strong>監査ログ</strong></td><td>タイムスタンプ、収集方式、ハッシュを記録した構造化ログ（<code>collection.log</code>）</td></tr>
+    <tr><td><strong>単一バイナリ</strong></td><td>アーティファクト定義はコンパイル時に埋め込まれ、実行時に外部ファイルは不要です</td></tr>
+    <tr><td><strong>YARAスキャン</strong></td><td><code>scan</code> サブコマンドで永続化の仕組みをYARA-Xでスキャンし、一致したものを <code>infected.zip</code> に収集します</td></tr>
+    <tr><td><strong>メモリ取得</strong></td><td><code>--mem</code> でWinPmemと連携してメモリダンプを取得します</td></tr>
+    <tr><td><strong>ドライラン</strong></td><td>ファイルシステムに触れずに収集対象を検証できます</td></tr>
+  </table>
+
+  <h2 id="artifacts">収集対象</h2>
+  <p>Core Set（v0.9.0では40件のアーティファクト定義）が既定で収集されます。</p>
+  <table>
+    <tr><th>カテゴリ</th><th>例</th></tr>
+    <tr><td>EventLogs</td><td>Security / System / Application、PowerShell、Sysmon、Windows Defender、WinRM</td></tr>
+    <tr><td>Registry</td><td>SAM / SECURITY / SOFTWARE / SYSTEM ハイブ（トランザクションログ付き）、Amcache、NTUSER.DAT</td></tr>
+    <tr><td>NTFS</td><td>$MFT、$SECURE:$SDS、$UsnJrnl:$J</td></tr>
+    <tr><td>Filesystem</td><td>Prefetch、最近使ったファイル、Jump Lists、Windows Timeline、スケジュールタスク、ごみ箱メタデータ</td></tr>
+    <tr><td>WMI / SRUM</td><td>WMIリポジトリ、SRUMデータベース</td></tr>
+    <tr><td>Web</td><td>Chrome / Edge（全プロファイル）、Firefoxの履歴とCookie、IE / Edge WebCache</td></tr>
+  </table>
+  <p>任意のCustom定義（ページファイル、追加ブラウザ、AIツールの痕跡、Outlook .pstなど）は <code>config.yaml</code> で読み込めます。詳細は <a href="https://github.com/tadmaddad/Washizukami-Collector/blob/main/README-Japanese.md">README（日本語）</a> を参照してください。</p>
+
+  <h2 id="links">リンク</h2>
+  <ul>
+    <li><a href="https://github.com/tadmaddad/Washizukami-Collector">GitHubリポジトリ</a></li>
+    <li><a href="https://github.com/tadmaddad/Washizukami-Collector/releases">リリース（washi.exeのダウンロード）</a></li>
+    <li><a href="https://github.com/tadmaddad/Washizukami-Collector/blob/main/README.md">README（English）</a></li>
+    <li><a href="https://github.com/tadmaddad/Washizukami-Collector/blob/main/README-Japanese.md">README（日本語）</a></li>
+    <li><a href="https://jawfishlab.com/">Jawfish Lab.</a></li>
+  </ul>
+  <p class="note"><a href="https://github.com/CyberDefenseInstitute/CDIR-C">CDIR-C</a>（Cyber Defense Institute）に着想を得ています。Washizukamiは大徳辰弥によるJawfish Lab.のプロジェクトです。</p>
+</main>
+</div>
+<footer>
+  Washizukami（鷲掴）— Windows向け高速フォレンジック証拠収集ツール · Jawfish Lab. · ライセンス: AGPL-3.0
+</footer>
+</body>
+</html>
