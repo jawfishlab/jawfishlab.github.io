@@ -1,31 +1,145 @@
 <!doctype html>
-<html lang="ja">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jawfish Lab.</title>
-  <meta name="description" content="Jawfish Lab. — DFIR / Incident Response / Training and Research.">
+  <meta name="description" content="Jawfish Lab. — DFIR / Incident Response / Training and Research. Practical tools and monitoring for digital forensics and incident response.">
+  <meta property="og:title" content="Jawfish Lab.">
+  <meta property="og:description" content="DFIR / Incident Response / Training and Research. Practical tools and monitoring for digital forensics and incident response.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jawfishlab.com/">
+  <meta property="og:image" content="https://jawfishlab.com/assets/logo.svg">
   <style>
-    html,body {
-      margin: 0;
-      padding: 0;
-      height: 100%;
-      background: #fff;
-      color: #111;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial;
-      display: grid;
-      place-items: center;
+    :root {
+      --ink: #111;
+      --body: #222;
+      --muted: #5a5a5a;
+      --line: #e3e3e3;
+      --accent: #8a2f2f;
+      --bg: #fff;
     }
-    img {
-      width: 50vw;
-      max-width: 850px;
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+    }
+    .page {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 64px 24px 32px;
+    }
+    header.hero { text-align: center; }
+    header.hero img {
+      width: min(520px, 84vw);
       height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .field {
+      margin-top: 28px;
+      font-size: 11px;
+      letter-spacing: .22em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .lead {
+      margin-top: 14px;
+      font-size: 16px;
+      color: #333;
+    }
+    section { margin-top: 44px; }
+    .label {
+      font-size: 11px;
+      letter-spacing: .18em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .projects { border-top: 1px solid var(--line); }
+    a.project {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 16px 2px;
+      border-bottom: 1px solid var(--line);
+      color: inherit;
+      text-decoration: none;
+    }
+    a.project:hover .name { color: var(--accent); }
+    a.project .name { font-weight: 700; font-size: 16px; }
+    a.project .desc { font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+    a.project .arrow { color: var(--accent); font-size: 18px; flex-shrink: 0; }
+    .about p { margin: 0; font-size: 14.5px; color: var(--body); }
+    footer {
+      border-top: 1px solid var(--line);
+      margin-top: 48px;
+      padding-top: 14px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--ink); }
+    @media (max-width: 560px) {
+      .page { padding: 44px 20px 28px; }
+      .lead { font-size: 15px; }
     }
   </style>
 </head>
 <body>
-  <main>
-    <img src="assets/logo.svg" alt="Jawfish Lab. logo" width="280" height="auto">
-  </main>
+  <div class="page">
+    <header class="hero">
+      <img src="assets/logo.svg" alt="Jawfish Lab. logo">
+      <div class="field">DFIR / Incident Response / Training and Research</div>
+      <p class="lead">Practical tools and monitoring for digital forensics<br>and incident response.</p>
+    </header>
+
+    <main>
+      <section aria-label="Projects">
+        <div class="label">Projects</div>
+        <div class="projects">
+          <a class="project" href="/washizukami/">
+            <span>
+              <span class="name">Washizukami</span>
+              <span class="desc" style="display:block;">Fast forensic evidence collection for Windows. Keep it simple. Keep it reliable.</span>
+            </span>
+            <span class="arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <a class="project" href="/vuln-watch/">
+            <span>
+              <span class="name">Perimeter Risk Monitor</span>
+              <span class="desc" style="display:block;">Vulnerability risk for perimeter devices, sorted by confirmed exploitation.</span>
+            </span>
+            <span class="arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <a class="project" href="/reg-watch/">
+            <span>
+              <span class="name">APAC Regulation Monitor</span>
+              <span class="desc" style="display:block;">Official APAC financial regulation updates on cyber, AI, and privacy.</span>
+            </span>
+            <span class="arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="about" aria-label="About">
+        <div class="label">About</div>
+        <p>Jawfish Lab. is the personal lab of Tatsuya Daitoku, a cybersecurity practitioner in Japan. It builds open tools for first responders and publishes monitoring for defenders.</p>
+      </section>
+      <!-- Coffee Break: add here when /notes/ is ready. -->
+    </main>
+
+    <footer>
+      <span>&copy; Jawfish Lab.</span>
+      <a href="https://github.com/jawfishlab">GitHub</a>
+    </footer>
+  </div>
 </body>
 </html>
