@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operation ShadowCloud／GitDoor — GitHub のコミット履歴に残った2年分の諜報命令 | TTP Watch</title>
+<style>
+  body { font-family: "Optimistic AI VF", system-ui, sans-serif; margin: 0; background: #fff; color: #1c1e21; line-height: 1.7; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 64px; }
+  .site { font-size: 13px; color: #606770; border-bottom: 2px solid #1c1e21; padding-bottom: 8px; }
+  .site b { color: #1c1e21; }
+  h1 { font-size: 24px; line-height: 1.4; margin: 20px 0 8px; }
+  .meta { font-size: 13px; color: #606770; border-bottom: 1px solid #ddd; padding-bottom: 12px; }
+  nav { font-size: 13.5px; margin: 12px 0 24px; }
+  nav a { margin-right: 16px; }
+  .tag { display: inline-block; font-size: 12px; border: 1px solid #999; border-radius: 999px; padding: 1px 9px; margin: 2px 3px 2px 0; color: #333; }
+  .tag.status { border-color: #2e7d32; color: #2e7d32; background: #eef7ee; }
+  .tag.tactic { border-color: #5b7fa6; color: #2f4d6d; }
+  h2 { font-size: 17px; margin: 28px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .chain { border: 1px solid #ddd; padding: 12px 16px; font-size: 14px; background: #fafafa; }
+  .chain .arrow { color: #888; padding: 0 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid #e3e3e3; text-align: left; padding: 6px 8px; vertical-align: top; }
+  th { width: 180px; color: #606770; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; background: #f2f2f2; padding: 0 4px; border-radius: 3px; word-break: break-all; }
+  .note { font-size: 13px; color: #606770; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; font-size: 14.5px; }
+  a { color: #1a5fb4; }
+  .footer { margin-top: 40px; border-top: 1px solid #ddd; font-size: 12.5px; color: #888; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b>Jawfish Lab.</b> / TTP Watch</div>
+  <nav>
+    <a href="index.html">一覧</a>
+    <a href="matrix.html">ATT&amp;CK マトリックス</a>
+    <a href="reports.html">統合レポート</a>
+    <a href="about.html">方法について</a>
+  </nav>
+
+  <h1>Operation ShadowCloud／GitDoor — GitHub のコミット履歴に残った2年分の諜報命令</h1>
+  <div class="meta">
+    報告: 2026-12-02（Apiiro 続報。作戦の初出は Kaspersky、2026-11-17）　取り込み: 2026-12-05<br>
+    <span class="tag status">分析済み（複数ソース）</span>
+    <span class="tag">Apiiro</span>
+    <span class="tag">Kaspersky</span>
+    <span class="tag">GitDoor</span>
+    <span class="tag">Operation ShadowCloud</span>
+  </div>
+
+  <h2>手順の流れ</h2>
+  <div class="chain">
+    公開 GitHub リポジトリに命令ファイルを配置 <span class="arrow">→</span> インプラントがポーリングして実行 <span class="arrow">→</span> 命令は通常数時間で削除されるがコミット履歴に残存 <span class="arrow">→</span> 2年分・80,409件の命令を復号して運営の全容を復元
+  </div>
+
+  <h2>要約</h2>
+  <p>中国語話者の諜報作戦が、公開 GitHub リポジトリを C2 にして2年間インプラントを運用していた事例。運営者は命令を通常は数時間で消していたが、Git のコミット履歴に全て残り、Apiiro が 80,409 件の命令を復号した。23か国の政府・政党・軍関連などが標的で、Kaspersky の暴露後も活動は止まらなかった。</p>
+  <p>作戦全体は Kaspersky が 2026-11-17 に Operation ShadowCloud として公表し、Sophos は一部を Bronze Sandcastle として追跡している。本ページは主に Apiiro の続報（2026-12-02）に基づく。</p>
+
+  <h2>観測・推論・仮説</h2>
+  <table>
+    <tr><th>観測（一次情報）</th><td>
+      <ul>
+        <li>全体像: 命令は2024年11月から2026年11月までの2年間分。復号できた命令は 80,409 件、被害者から要求されたファイルは重複除去で 2,902 種類、被害国は23か国（国名のある組織に結びついた命令だけを数えた数で、復号命令の半分超は組織名に結びつかなかった）。関連リポジトリは計 104 件で、うち GitHub 上で見つかった C2 リポジトリは 92 件。ファイルの要求は政府・外交、軍事・防衛、認証情報、メールボックス、LINE・Signal・Telegram・WhatsApp 等のメッセージアプリ情報が中心</li>
+        <li>C2 の仕組み: インプラントは公開 GitHub リポジトリをポーリングし、命令ファイル main.&lt;code&gt;.&lt;4 chars&gt;.js（古いリポジトリでは main.&lt;code&gt;.js をその場で書き換え）を読む。動詞は scanDir（フォルダ一覧）、downloadFile（ファイルの送り返し）、uploadFile（ツールの配置）、shell（コマンドライン）、メモリへ追加コードを読み込むもの（Linux では ELF を読み込む動詞）。命令ファイルは base64 化され、自身のファイル名で XOR され、AES-256 の blob を包む。鍵はファイル内にあり、署名はない。Apiiro はオフライン検証で、自作の命令ファイルを新しい鍵で書いても GitDoor の命令として読めることを確認した（書ける者なら誰でも命令を送れる構造）</li>
+        <li>履歴が残る点: 運営者は命令を通常数時間以内に削除するが、削除自体がコミットとして残る。削除も運営者のコミットも作者は INSOMNIA &lt;INSOMNIA@github.com&gt; で、コミットメッセージは「commit from INSOMNIA」、削除は一括で行われる。コミット時刻はクライアント側で設定できるため、Apiiro は GitHub 自身のプッシュ記録と照合した。なお命令は実行の証拠ではなく、インプラントがポーリングする前に消された命令も多い可能性がある、と Apiiro 自身が留保している</li>
+        <li>運営者の素性がらみ: 簡体字中国語で書き、全命令の85%が北京時間の午前8時から午後7時の間に書かれ、昼休みの谷があり、土曜は平日の7〜8件に1件。中国本土の祝日暦どおりに止まり、公式の振替出勤の土曜に再開する。地域チーム制（台湾、フィリピン、ベトナム・東南アジア、ザンビア・ウガンダ、南・中央アジア、ラテンアメリカ・イタリア）で、各チームが独自の GitHub アカウント、リレーサーバー、インプラントビルドを持つ一方、全チームがバイト同一のペイロード、同じアドレスブロックのリレー、同じバッチで登録されたアカウントを使う。アカウントは Yahoo と NetEase 163.com のアドレス。フレームワークは medusa と呼ばれ、アップロードしたファイルのパスからは「VShell, Kaspersky bypass」のようなツールフォルダ名が漏れた</li>
+        <li>暴露と継続: Kaspersky の公表は 2026-11-17 08:00 UTC。その15分前の 07:45 UTC に、カーネルエクスプロイトが KMT にサービスするリポジトリへアップロードされ、公表の23分後（08:23 UTC）には KMT のマシンへ新しい命令が送られた。11-18 にはホストフィルターなしの2つ目の Group Policy が置かれ、09:45 UTC までに454件の命令が追加でキューに入った。11-19 にはオープンソースツール SockTail の改変ビルドを KMT のマシンへ、11-20 にはフィリピン政府の National Nutrition Council のネットワークへ広がり、11-23 には1日で236件の命令が送られた</li>
+        <li>カーネルエクスプロイト: CVE-2026-42980（2026年6月に開示され Microsoft が同月に修正、野外悪用なしとされ、CISA KEV 未掲載）の再構築版。The Hacker News が伝える Apiiro 研究者の説明では、ファイル名は wdiag.exe で、7月に公開された概念実証を土台に、ログ文字列を改名し、Microsoft のダイアログを除き、命令を静かに実行して出力をインプラント経由で返すよう変えたもの。アップロードの前日にコンパイルされ、KMT にサービスするリポジトリ経由で Exchange 2010 サーバーへ投入された。その後の命令はディレクトリ一覧で、実行されたか、サーバーに6月の修正が当たっていたかは分からない。Apiiro は「稼働中の被害者に対する n-day の運用配備であって、悪用の成功が確認されたものではない」と位置づける</li>
+        <li>運営者のツール: アップロードされた Windows プログラムは 494 種類で、347 種類は VirusTotal に記録がなかった（2026-11-18 時点）。記録のあるもののうち 147 種類は1社のベンダーだけが検知していた（Apiiro の図表まわりの数値には、記録のある母数の読み取りに幅があり算術的に整合しない部分がある。数値は報告どおりに引くが、内訳の厳密な対応は原典の図表の再確認が望ましい）。カスタムツールの中心はメールとメッセージで、2025年11月には Outlook と Thunderbird のツールを2日間で再構築し、その月の14日間で5つのカスタムツールを 1,200 台のマシンへ送った。デスクトップ版 Signal のデータベースを復号するツールは 2025-10-15 にアップロードされた</li>
+        <li>侵入側の手口（Apiiro の付録の指標）: DLL サイドローディングが多用され、署名付きプログラムの隣に悪性 DLL と base64 ペイロードファイル（config.ini が最も一般的、usrClass.dat、store.dat 等）を置く形。組み合わせの例は javaw.exe 等＋jli.dll、LineAppMgr.exe＋msvcp140.dll、pythonw.exe＋python39.dll、mpclient.exe＋mpclient.dll など多数。配置先には C:\ProgramData\intel、C:\Users\Public 等。スケジュールタスクは \SystemOptimizer、\SamsungMagician、Lenovo-BACKUP-&lt;SID&gt; 等。レジストリでは WDigest の UseLogonCredential を 1 にして平文パスワードを保持させる設定。Record.exe と 2025.evtx によるイベントログ消去、proc.png や &lt;host IP&gt;.dmp、11.txt と名付けた LSASS ダンプの偽装も指標にある。Mimikatz の使用も付記されている。南アジアの政府マシン向けリポジトリ経由では、カスタム RAT が openclawapi.webredirect.org（2026年8月）と n.deepso.org（2026年11月）を使った。Linux では rest.ably.io（Ably のプロキシチャネル。正規サービスなので単独では指標にならない）</li>
+        <li>GitLab の予備経路: ラテンアメリカのチームは GitLab にちなんだ名のインプラント亜種を作り、2026年10月にカリブ海の省庁ネットワーク内のプロキシ経由で GitLab をチャネルとして調査した。The Hacker News が伝える詳細では、10月10〜22日に gitlab2_autoproxy、ssv_gitlab3_autoproxy というビルドフォルダ名の新しいローダー系統を展開し、10月21・22日にはカリブ海の省庁内のマシンで PowerShell スクリプト（netdiag.ps1、proxy_cred_probe.ps1、gl_proxy_probe.ps1、2日で6版）を実行して、省庁の内部 Web プロキシとその認証情報で gitlab.com へ届くか、api.github.com、github.com、raw.githubusercontent.com への到達性を確認した。スクリプト内のコメントには「github C2 confirmed alive in same env」とある。Apiiro は、命令が示すのは到達性の調査だけで、GitLab での実際の指令送信の証拠はないと強調している</li>
+        <li>標的の例: 米国では Trump 関連の約20事業（Trump Organization のサイトを含む）のウェブサイトを作る会社が狙われ、中間選挙の後にクライアントサイトを列挙し、Trump 名のフォルダ 32 件を1つのアーカイブにまとめて送るよう命じた。翌日にはベンダーのプラットフォームコード約150モジュールのアーカイブも要求。2025年夏には米国最大級の産業労働組合の本部 IT（管理者の旅行用 VPN 設定、職員名簿、2017〜2024年の Slack エクスポート、幹部名のメールアーカイブ等）。2026年10月には連邦請負業者の会計データベース。フィリピン沿岸警備隊では、西フィリピン海の艦艇展開や Scarborough Shoal の中国艦艇のスライドを含む 121 件の文書が2025年後半の1か月未満で取られ、2026年には多国間海上演習の署名済み計画書（開始2週間前）や海上保安庁の訓練船の寄港書簡（入港10日前）も対象になった。台湾では、KMT 党首の訪中（2026-04-07 上海到着）の2日前には党資料を、習近平氏との会談前には会談の講話参考文書を入手していた。インドでは全国電子料金徴収のサーバー設定、ペルーでは国防省ヘルプデスクのアカウントを同じパスワードで5か月使用、という例もある</li>
+        <li>先行報告との関係: Kaspersky は運営者アカウント 9 件を名指しし、FamousSparrow と CopperTurtle という2つの中国語話者グループのインプラントをこの作戦内で見つけた。Kaspersky が挙げたリレーサーバー 22 件のうち 20 件がリポジトリに現れる。Kaspersky 自身は特定のアクターへの帰属は行っていない</li>
+      </ul>
+    </td></tr>
+    <tr><th>推論</th><td>
+      <ul>
+        <li>公開プラットフォームを C2 にする設計は、github.com を遮断する組織が少ないことを突く一方、プラットフォーム側の履歴がそのまま運営者の作業記録になるという裏表がある（Apiiro の教訓づけに沿った読み）</li>
+        <li>暴露直後も止まらなかった動きは、チャネルの放棄より継続を優先する運営判断があったと読める</li>
+      </ul>
+    </td></tr>
+    <tr><th>仮説（未確認）</th><td>
+      <ul>
+        <li>運営主体の特定はされていない（中国語話者、北京の勤務時間という所作まで）。Kaspersky も帰属を控えている</li>
+        <li>GitLab が実際に予備 C2 として使われるかは未確認（到達性の調査まで）</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>ATT&amp;CK タグ（後付け・暫定）</h2>
+  <p class="note">一次情報に ATT&amp;CK 表はないため、本基盤側のタグ付け（後付け）。</p>
+  <p>
+    <span class="tag tactic">Persistence</span><span class="tag tactic">Defense Evasion</span><span class="tag tactic">Credential Access</span><span class="tag tactic">Collection</span><span class="tag tactic">Command and Control</span><span class="tag tactic">Exfiltration</span>
+  </p>
+  <ul>
+    <li>T1102.002 Web Service: Bidirectional Communication（公開 GitHub リポジトリの命令ファイルをポーリングする双方向 C2）</li>
+    <li>T1071.001 Application Layer Protocol: Web Protocols（api.github.com の repository contents へのポーリング）</li>
+    <li>T1027 Obfuscated Files or Information（命令ファイルの base64＋ファイル名 XOR＋AES-256 の包装）</li>
+    <li>T1119 Automated Collection / T1005 Data from Local System（scanDir と downloadFile による体系的なファイル収集）</li>
+    <li>T1567 Exfiltration Over Web Service（GitHub 経由の持ち出し。downloadFile の実体は同チャネル）</li>
+    <li>T1105 Ingress Tool Transfer（uploadFile によるツール配置、494 種類のプログラム）</li>
+    <li>T1574.002 Hijack Execution Flow: DLL Side-Loading（署名付きプログラムの隣への悪性 DLL 配置）</li>
+    <li>T1053.005 Scheduled Task/Job: Scheduled Task（\SystemOptimizer 等のタスク名）</li>
+    <li>T1112 Modify Registry（WDigest UseLogonCredential の設定変更）</li>
+    <li>T1070.001 Indicator Removal: Clear Windows Event Logs（Record.exe とイベントログ消去）</li>
+    <li>T1036 Masquerading（タスク名やペイロードファイル名の偽装、LSASS ダンプの画像名等への偽装）</li>
+    <li>T1555 Credentials from Password Stores（認証情報の収集が要求ファイルの中心の一つ。詳細な手口は本報告の範囲外が多い）</li>
+    <li>自由分類: Git のコミット履歴そのものが証拠化する構造 — 削除しても履歴に残るため、運営者の命令列・時刻・標的が丸ごと復元された。C2 の選択がそのまま監査証跡になる型</li>
+    <li>自由分類: 命令ファイルが無署名で鍵も同梱されるため、リポジトリへ書ける第三者も命令を送れる（除去への応用可能性と表裏）</li>
+  </ul>
+
+  <h2>検知</h2>
+  <table>
+    <tr><th>ソース記載</th><td>
+      <ul>
+        <li>Apiiro の指針: GitDoor を露わにするのは「誰が GitHub と話すか」。サーバー、またはエンジニアリング以外のデスクトップが、api.github.com の repository contents を昼夜・週末を問わずポーリングすること。ストレージアプライアンスからの GitHub ポーリングも対象</li>
+        <li>INSOMNIA &lt;INSOMNIA@github.com&gt; による「commit from INSOMNIA」のコミットが、組織から見えるリポジトリに現れること。main.&lt;code&gt;.&lt;4 chars&gt;.js（または古い main.&lt;code&gt;.js）に一致するファイルが現れて後に一括削除されること（末尾に .kmap、.pmap、.apmap、.swp、.tmp が付く場合がある）</li>
+        <li>除去の観点も Apiiro が提示: 運営者のアクセストークンがチャネルの唯一の鍵で、リポジトリへ書ける者はインプラントへ削除命令も送れる。米国司法省が同じ論理で 2025年1月に約 4,200 台の米国のコンピュータから除去した前例がある</li>
+      </ul>
+    </td></tr>
+    <tr><th>導いた観点（推論）</th><td>
+      <ul>
+        <li>GitHub のコミット検索で「commit from INSOMNIA」を定期的に引くことは、自組織が無関係でも早期警戒として使える（Apiiro の発見手法そのもので、こちらでも再現可能な観点として記載）</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>裏付け</h2>
+  <p>Kaspersky の Operation ShadowCloud 報告（2026-11-17）と Sophos の Bronze Sandcastle の追跡が先行する一次情報で、Apiiro はその続報。The Hacker News の記事（2026-12）は Apiiro 報告の紹介で、wdiag.exe のファイル名と GitLab 調査のスクリプト詳細は、同記事が伝える Apiiro 研究者の説明に基づく。</p>
+  <p>Apiiro の手法: 使ったのは GitHub のメタデータ（リポジトリ、ユーザー、コミットの API、コミット検索、公開 GH Archive）のみ。命令ファイルは隔離したクラウドマシンで取得・復号し、運営者のツールは命令から再構築して静的解析。非公開のアップロード先リポジトリは開かず、命令で見つけた認証情報は使っていない。公開前にリポジトリを GitHub へ、ドライバーを Microsoft へ報告し、被害者へ通知した。</p>
+  <p>関連レコード: <a href="record-miou-beretta.html">偽 MCP サーバー／Beretta</a>（同じ Apiiro の報告だが別件）</p>
+
+  <h2>出典</h2>
+  <ul>
+    <li>一次情報: Apiiro「GitDoor: Chinese espionage commands decoded from GitHub」（2026-12-02）— <a href="https://apiiro.com/blog/gitdoor">apiiro.com/blog/gitdoor</a></li>
+    <li>先行報告: Kaspersky「Operation ShadowCloud」（2026-11-17）。Sophos は一部を Bronze Sandcastle として追跡</li>
+    <li>紹介記事: The Hacker News（2026-12）— <a href="https://thehackernews.com/2026/12/github-commit-history-exposes-80409.html">thehackernews.com</a></li>
+    <li>告知ポスト: @yousukezan（2026-12-04）: <a href="https://x.com/yousukezan/status/2128882409726992739">x.com/yousukezan/status/2128882409726992739</a></li>
+  </ul>
+  <p class="note">確度について: Apiiro の一次報告を精読し、Kaspersky／Sophos の先行報告との関係も確認した記録です。wdiag.exe の名前と GitLab のスクリプト詳細は、The Hacker News 経由の Apiiro 研究者の説明として帰属を分けています。</p>
+
+  <div class="footer">TTP Watch — Jawfish Lab.</div>
+</div>
+</body>
+</html>

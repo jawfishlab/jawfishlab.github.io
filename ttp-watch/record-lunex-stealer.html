@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lunex Stealer — 5段の JScript／PowerShell チェーンと拡張機能による遠隔操作、Ethereum デッドドロップ | TTP Watch</title>
+<style>
+  body { font-family: "Optimistic AI VF", system-ui, sans-serif; margin: 0; background: #fff; color: #1c1e21; line-height: 1.7; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 64px; }
+  .site { font-size: 13px; color: #606770; border-bottom: 2px solid #1c1e21; padding-bottom: 8px; }
+  .site b { color: #1c1e21; }
+  h1 { font-size: 24px; line-height: 1.4; margin: 20px 0 8px; }
+  .meta { font-size: 13px; color: #606770; border-bottom: 1px solid #ddd; padding-bottom: 12px; }
+  nav { font-size: 13.5px; margin: 12px 0 24px; }
+  nav a { margin-right: 16px; }
+  .tag { display: inline-block; font-size: 12px; border: 1px solid #999; border-radius: 999px; padding: 1px 9px; margin: 2px 3px 2px 0; color: #333; }
+  .tag.status { border-color: #2e7d32; color: #2e7d32; background: #eef7ee; }
+  .tag.tactic { border-color: #5b7fa6; color: #2f4d6d; }
+  h2 { font-size: 17px; margin: 28px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .chain { border: 1px solid #ddd; padding: 12px 16px; font-size: 14px; background: #fafafa; }
+  .chain .arrow { color: #888; padding: 0 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid #e3e3e3; text-align: left; padding: 6px 8px; vertical-align: top; }
+  th { width: 180px; color: #606770; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; background: #f2f2f2; padding: 0 4px; border-radius: 3px; word-break: break-all; }
+  .note { font-size: 13px; color: #606770; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; font-size: 14.5px; }
+  a { color: #1a5fb4; }
+  .footer { margin-top: 40px; border-top: 1px solid #ddd; font-size: 12.5px; color: #888; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b>Jawfish Lab.</b> / TTP Watch</div>
+  <nav>
+    <a href="index.html">一覧</a>
+    <a href="matrix.html">ATT&amp;CK マトリックス</a>
+    <a href="reports.html">統合レポート</a>
+    <a href="about.html">方法について</a>
+  </nav>
+
+  <h1>Lunex Stealer — 5段の JScript／PowerShell チェーンと拡張機能による遠隔操作、Ethereum デッドドロップ</h1>
+  <div class="meta">
+    報告: 2026-12-04　取り込み: 2026-12-05<br>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">ThreatDown</span>
+    <span class="tag">Lunex Stealer</span>
+    <span class="tag">Ethereum デッドドロップ</span>
+  </div>
+
+  <h2>手順の流れ</h2>
+  <div class="chain">
+    Dropbox の JScript（22.3MB） <span class="arrow">→</span> 名前付きパイプで PowerShell ステージャ <span class="arrow">→</span> ローダーと LXSC コンテナ <span class="arrow">→</span> 独自暗号 DLL が InstallUtil へ手動マッピング <span class="arrow">→</span> スティーラ本体＋悪性拡張機能 <span class="arrow">→</span> Ethereum コントラクトから C2 を解決
+  </div>
+
+  <h2>要約</h2>
+  <p>Lunex Stealer の新しい配送チェーン。約22MB の難読化 JScript が名前付きパイプ経由で PowerShell ステージャを渡し、小型ローダー、独自暗号の DLL を経てスティーラ本体に至る5段構成で、各段が異なる符号化・暗号化で次を隠す。</p>
+  <p>終端では認証情報の窃取に加え、「Google Translate」を装う悪性拡張機能とネイティブメッセージングホストで遠隔操作の足場を作り、C2 アドレスは Ethereum のスマートコントラクトから引く。拡張機能側にも C2 リゾルバがあるため、本体の EXE を除去しても足場が生き残る。</p>
+
+  <h2>観測・推論・仮説</h2>
+  <table>
+    <tr><th>観測（一次情報）</th><td>
+      <ul>
+        <li>位置づけ: ThreatDown が確認した新しい配送チェーンで、主に欧州のホスピタリティ業界で観測。従来の公開報告では、侵害済みサイトの ClickFix 式の偽 Cloudflare 検証ページから MSI パッケージへ誘導する形と、ローダーが脆弱な AMD ドライバを悪用してセキュリティ製品を盲目化した事例、Polygon／Ethereum のスマートコントラクトから配送設定をスクリプトへ渡す形が知られていた。今回のチェーンに MSI はなく、スクリプト起点である点が新しい。今回の JScript は Dropbox にホストされていた（記事の比較表と IOC の URL）</li>
+        <li>Stage 0（JScript ドロッパー、22.3MB）: 276,368 行のうち 269,506 行はランダムな印字可能文字のコメントで、実ロジックは50行未満。4つの巨大な文字列リテラル（133,475／133,484／133,480／133,481 文字）を結合した 533,920 文字から、カスタム base32 アルファベットの文字だけを残して復号し、319,187 バイトの blob（8バイトの salt＋ChaCha20 暗号化本体）を得る。鍵は保存されておらず、2つの配列を定数で XOR して ChaCha20 ベースの KDF で導出する。平文は23エントリの設定カタログ（828バイト）と 318KB の PowerShell ステージャ。JScript は WMI（Win32_Process.Create）経由で PowerShell を -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass で起動し、ステージャを名前付きパイプに書き込む。PowerShell コードはディスクに書かれない</li>
+        <li>Stage 0 には永続化コード（%APPDATA% へのコピーと schtasks /xml によるタスク user1Utils の登録）も含まれるが、この検体ではデッドコード（カタログが36エントリ以上必要なところ23しかなく無効）。ビルダー側で有効化できる作りとみられる</li>
+        <li>Stage 1（PowerShell ステージャ、318KB）: ペイロードは104個の base64 チャンクに分割され、FromBase64String という文字列が一体では現れないよう、デコーダの呼び出し自体を文字列断片の結合とリフレクションで組み立てる。復号結果は237KB で、4バイトのリトルエンディアン長＋PE ローダー＋暗号化データベース。両ファイルを %LOCALAPPDATA% に書き（名前は printspoolngv.exe と printspoolngv.db でプリントスプーラー風）、200ms 待ってローダーを隠しウィンドウで起動し、最大60秒待ってから両ファイルの削除を10回試みる</li>
+        <li>Stage 2（ローダー 9.7KB と LXSC コンテナ 228KB）: ローダーは PE32+ の GUI 実行ファイルで、インポートは kernel32.dll、msvcrt.dll、user32.dll のみ、隠しウィンドウクラス名は ShadowHostWnd。.db の12バイトヘッダ（マジック LXSC と2チャンクのサイズ 17.9KB／210KB）を検証し、第1チャンクをハードコードされた16バイト鍵の RC4 で復号して DLL を得る。DLL は接頭辞 FNT の一時ファイルに書いて LoadLibraryA で読み、エクスポート RefreshProfile を第2チャンクと32文字の文字列とともに引数で呼んだ後、一時ファイルを削除する。第2チャンクはディスクに書かれない</li>
+        <li>Stage 3（復号・注入 DLL、17.9KB）: ヘッダは MSAP、検証マーカーは MSAPTOK。mode 1 では cabinet.dll の API で XPRESS Huffman を展開する。暗号は独自のキーストリーム方式で、鍵と nonce を64ビット FNV-1a でハッシュして SplitMix64 PRNG の種にし、256バイトの置換表、128エントリのビット置換表、9行の鍵表を生成、16バイトブロックへの8ラウンド混合をカウンタモードで回す。注入側は kernel32.dll の名前を XOR 0x57 で復号し、モジュール列挙とエクスポート走査で CreateProcessW を実行時に解決。C:\Windows\Microsoft.NET\Framework64\v4.0.30319\InstallUtil.exe を CREATE_SUSPENDED で起動し、手動マッピングでペイロードを配置、PEB のイメージベースを更新してスレッドコンテキストを実行エントリへ向け直し、再開する。Nt* 系は名前を実行時に再構成し、Halo's Gate 風に近傍スタブを走査して syscall 番号を復元し、直接 syscall スタブを構築する。NtUnmapViewOfSection は使われていないため、ThreatDown は「中断プロセスへの手動マッピング（プロセスホロウィング様の注入）」と表現している</li>
+        <li>Stage 4（スティーラ本体、362KB）: JSON 設定（2.2KB）と Chrome 拡張機能の ZIP を内蔵。サンドボックス実行では %LOCALAPPDATA%\lunex\logs.txt にデバッグログを作り、ブラウザプロファイルを列挙し、ハードウェア ID を算出し、ブラウザを終了させて拡張機能の導入を試みた。標的は Chromium 系7ブラウザ（Chrome、Edge、Brave、Opera、Opera GX、Vivaldi、Yandex）の保存パスワード、クッキー、自動入力、決済カードと復号に要る Local State／DPAPI 資料、ウォレット拡張15件（13ウォレット。MetaMask と OKX は Chrome／Edge 両方）とデスクトップウォレット5件（Exodus、Atomic Wallet、Electrum、Bitcoin Core、Litecoin Core）を wallet.zip にまとめて送信、Telegram の tdata、FileZilla と WinSCP の設定、利用者名・ドメイン・コンピュータ名・国・ハードウェア ID。デバッガ確認（IsDebuggerPresent、CheckRemoteDebuggerPresent）と Terminal Services ライセンス値の照会（リモートデスクトップセッションの確認とみられる）も行う</li>
+        <li>拡張機能とネイティブホスト: 内蔵の Manifest V3 拡張は「Google Translate」バージョン 2.0.15 を装い（従来報告では「Microsoft Office Word Editor」）、cookies、history、tabs、webNavigation、management、bookmarks、scripting、proxy、declarativeNetRequest、nativeMessaging と全 URL へのアクセスを要求する。宣言的ルールで CSP 系レスポンスヘッダ（content-security-policy 等）を剥がし、csp-strip.ts というコンテンツスクリプトが全ページ・全フレームで動く。スティーラはブラウザを終了させ、ZIP を %LOCALAPPDATA%\Packages\Extensions\&lt;hwid&gt;\e0 へ展開し、プロファイルの Secure Preferences 経由で拡張を登録しようとする。あわせて Chrome と Edge 向けに HKCU 配下へネイティブメッセージングホスト com.lunex.explorer を登録する。ホストのマニフェストが指すのは EXE ではなく host.bat で、埋め込み base64 スクリプトの PowerShell がネイティブメッセージング（4バイト長＋JSON）を話す。ホストの8アクションはドライブ列挙、一覧、読み、書き、書き込み確定、ファイル起動、cmd／PowerShell の実行と出力返却、URL ダウンロード。拡張は /ext/ping をポーリングし、応答の指示でファイル参照・送受信・実行を行うほか、プロキシ変更、マウス／キーボード入力、スクロール、スクリーンショット、URL を開く、拡張の有効・無効もできる。ダウンロードは 512KiB の base64 チャンクで流れ、上限は約500MB。収集面では、拡張のコンテンツスクリプトが入力中の認証情報をその場で送り、サービスワーカーが /api/v1/ext/passwords へ上げる分担もある</li>
+        <li>拡張は独自の C2 リゾルバを持つため、EXE を除去しても設定を受け続けられる。従来の公開報告では、ネイティブホストは再起動とスティーラ本体の削除を生き延びるとされる</li>
+        <li>C2（Ethereum デッドドロップ）: C2 アドレスはハードコードされず、Ethereum スマートコントラクト（0xc03718f7DB34D68EA4Ed92f4AC40221EAeb18d03）へ3つの公開 RPC エンドポイント経由で eth_call（セレクタ 0xe00fe2eb）を送り、返る文字列を API のベース URL に使う。拡張のサービスワーカーにも同じリゾルバがある。通信は X-API-Key ヘッダ（埋め込み鍵）とハードウェア ID で、エンドポイントは /api/v1/checkin、/api/v1/agent/config、/api/v1/agent/ping、/api/v1/agent/tasks（＋ack）というエージェント系と、/api/v1/ext/passwords、/password-raw、/cookies、/tokens、/wallets、/telegram、/autofill、/cards、/ftp という収集系。タスクキューで追加の収集や実行を後から投入できる</li>
+        <li>IOC: Stage 0 の SHA-256 は 15c2de1e3cdaa835b0fe9165355e6ab6a0c4f99386a025e1ed19ec2bd7bf6527（記事末尾に全ステージ分のハッシュとウォレット拡張 ID の一覧あり）。実行時に観測された C2 として rlxms[.]com と 194.165.16.55 が IOC に挙がっている</li>
+      </ul>
+    </td></tr>
+    <tr><th>推論</th><td>
+      <ul>
+        <li>配送の入口は ThreatDown 自身が「スピアフィッシングが plausible」と評価する段階で、確定していない</li>
+        <li>各段で隠蔽方式を変える多層化は、静的検知と解析の遅延が主目的で、段ごとに差し替え可能にするモジュール性も意図されている（ThreatDown の読み）。MSI を見張る統制（URL を含む msiexec のコマンドライン監視など）はこのチェーンを素通りする</li>
+      </ul>
+    </td></tr>
+    <tr><th>仮説（未確認）</th><td>
+      <ul>
+        <li>侵入の正確な初期経路（メール添付かリンクか）は未確定</li>
+        <li>永続化コードが他のビルドで有効化されているかは、この検体からは分からない</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>ATT&amp;CK タグ（後付け・暫定）</h2>
+  <p class="note">一次情報に ATT&amp;CK 表はないため、本基盤側のタグ付け（後付け）。</p>
+  <p>
+    <span class="tag tactic">Execution</span><span class="tag tactic">Persistence</span><span class="tag tactic">Defense Evasion</span><span class="tag tactic">Credential Access</span><span class="tag tactic">Collection</span><span class="tag tactic">Command and Control</span><span class="tag tactic">Exfiltration</span>
+  </p>
+  <ul>
+    <li>T1059.007 Command and Scripting Interpreter: JavaScript（Stage 0 の JScript を Windows Script Host が実行）</li>
+    <li>T1059.001 Command and Scripting Interpreter: PowerShell（Stage 1 ステージャと、ネイティブホストの埋め込み PowerShell）</li>
+    <li>T1140 Deobfuscate/Decode Files or Information（各段の復号・展開）</li>
+    <li>T1027 Obfuscated Files or Information（コメントノイズによる肥大化、文字列断片からのデコーダ組み立て、鍵の非保存）</li>
+    <li>T1055 Process Injection（InstallUtil.exe を中断状態で起動しての手動マッピング。ThreatDown はプロセスホロウィング様と表現）</li>
+    <li>T1555.003 Credentials from Password Stores: Credentials from Web Browsers（7ブラウザの Login Data 等と DPAPI 復号）</li>
+    <li>T1082 System Information Discovery（利用者名、ドメイン、コンピュータ名、国、ハードウェア ID）</li>
+    <li>T1497.001 Virtualization/Sandbox Evasion: System Checks（デバッガ確認と Terminal Services ライセンス照会）</li>
+    <li>T1102.001 Web Service: Dead Drop Resolver（Ethereum コントラクトからの C2 解決）</li>
+    <li>T1071.001 Application Layer Protocol: Web Protocols（API へのチェックイン、ポーリング、タスク取得）</li>
+    <li>T1105 Ingress Tool Transfer（ホストの download_url アクションとタスク投入）</li>
+    <li>T1041 Exfiltration Over C2 Channel（収集データの /api/v1/ext/ 系への送信）</li>
+    <li>自由分類: ディスクに書かない段間受け渡し — Stage 0→1 は名前付きパイプ、Stage 2 の第2チャンクは RefreshProfile への引数渡し</li>
+    <li>自由分類: 悪性ブラウザ拡張＋ネイティブメッセージングホストの常駐チャネル — ブラウザを遠隔操作の足場に変え、CSP ヘッダの剥離でブラウザ側の防御を無効化する。EXE を除去しても拡張側のリゾルバで生き残る</li>
+    <li>自由分類: 直接 syscall のための Halo's Gate 風の番号復元</li>
+  </ul>
+
+  <h2>検知</h2>
+  <table>
+    <tr><th>ソース記載</th><td>
+      <ul>
+        <li>ThreatDown の Key takeaways: 行動の方が単一ファイルより検知のアンカーになる。スクリプトホストが隠し PowerShell を起動すること、%LOCALAPPDATA% の短命な実行ファイル、新しいブラウザ拡張とネイティブメッセージングホストの組み合わせ</li>
+        <li>安定したアンカーとして、拡張機能、ネイティブホスト名 com.lunex.explorer、API パス、オンチェーンのリゾルバが挙げられている。単一ドメインのブロックでは不十分とも明記</li>
+        <li>ThreatDown 自身は全ステージと C2 通信を検知・ブロックするとしている（ベンダーの主張として記載）</li>
+      </ul>
+    </td></tr>
+    <tr><th>導いた観点（推論）</th><td>
+      <ul>
+        <li>導入統制の観点では、MSI の監視だけでは足りず、メール・Web フィルタのスキャン上限を超える巨大スクリプトファイル（今回は22MB）自体をシグナルとして扱う余地がある</li>
+        <li>Secure Preferences の書き換えによる拡張登録と、HKCU の NativeMessagingHosts への新規登録は、ブラウザ管理の監査で拾える</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>裏付け</h2>
+  <p>Lunex に関する従来の公開報告（MaaS としての位置づけ、ClickFix 式の偽 Cloudflare から MSI の配送、脆弱な AMD ドライバの悪用、拡張の Microsoft Office Word Editor への偽装）は ThreatDown 記事が参照するもので、本レコードでは個別に未精査。</p>
+  <p>関連レコード: <a href="record-clickfix-evolution.html">ClickFix の進化</a>（Lunex の従来配送はその文脈に連なる）</p>
+
+  <h2>出典</h2>
+  <ul>
+    <li>一次情報: ThreatDown（Malwarebytes）「Lunex Stealer adds a new delivery route: a multi-stage JavaScript and PowerShell chain」— <a href="https://www.threatdown.com/blog/lunex-stealer/">threatdown.com</a></li>
+    <li>告知ポスト: @Cyber_O51NT（2026-12-04）: <a href="https://x.com/Cyber_O51NT/status/2128792321156075666">x.com/Cyber_O51NT/status/2128792321156075666</a></li>
+  </ul>
+  <p class="note">確度について: ThreatDown の一次分析を精読した単一ソースの記録です。初期経路は ThreatDown 自身が plausible 評価の段階であることを明記しています。</p>
+
+  <div class="footer">TTP Watch — Jawfish Lab.</div>
+</div>
+</body>
+</html>

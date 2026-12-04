@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G.SKILL 公式サイトのダウンロードリンク改変 — 署名済み Electron アプリの app.asar 差し替え | TTP Watch</title>
+<style>
+  body { font-family: "Optimistic AI VF", system-ui, sans-serif; margin: 0; background: #fff; color: #1c1e21; line-height: 1.7; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 64px; }
+  .site { font-size: 13px; color: #606770; border-bottom: 2px solid #1c1e21; padding-bottom: 8px; }
+  .site b { color: #1c1e21; }
+  h1 { font-size: 24px; line-height: 1.4; margin: 20px 0 8px; }
+  .meta { font-size: 13px; color: #606770; border-bottom: 1px solid #ddd; padding-bottom: 12px; }
+  nav { font-size: 13.5px; margin: 12px 0 24px; }
+  nav a { margin-right: 16px; }
+  .tag { display: inline-block; font-size: 12px; border: 1px solid #999; border-radius: 999px; padding: 1px 9px; margin: 2px 3px 2px 0; color: #333; }
+  .tag.status { border-color: #2e7d32; color: #2e7d32; background: #eef7ee; }
+  .tag.tactic { border-color: #5b7fa6; color: #2f4d6d; }
+  h2 { font-size: 17px; margin: 28px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .chain { border: 1px solid #ddd; padding: 12px 16px; font-size: 14px; background: #fafafa; }
+  .chain .arrow { color: #888; padding: 0 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid #e3e3e3; text-align: left; padding: 6px 8px; vertical-align: top; }
+  th { width: 180px; color: #606770; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; background: #f2f2f2; padding: 0 4px; border-radius: 3px; word-break: break-all; }
+  .note { font-size: 13px; color: #606770; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; font-size: 14.5px; }
+  a { color: #1a5fb4; }
+  .footer { margin-top: 40px; border-top: 1px solid #ddd; font-size: 12.5px; color: #888; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b>Jawfish Lab.</b> / TTP Watch</div>
+  <nav>
+    <a href="index.html">一覧</a>
+    <a href="matrix.html">ATT&amp;CK マトリックス</a>
+    <a href="reports.html">統合レポート</a>
+    <a href="about.html">方法について</a>
+  </nav>
+
+  <h1>G.SKILL 公式サイトのダウンロードリンク改変 — 署名済み Electron アプリの app.asar 差し替えで JavaScript バックドアを配布</h1>
+  <div class="meta">
+    報告: 2026-12-04　取り込み: 2026-12-05<br>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">BleepingComputer</span>
+    <span class="tag">G.SKILL</span>
+    <span class="tag">Twake Desktop</span>
+    <span class="tag">app.asar</span>
+  </div>
+
+  <h2>手順の流れ</h2>
+  <div class="chain">
+    公式サイトのダウンロードリンクを外部ドメイン gskill[.]cfd へ書き換え <span class="arrow">→</span> 署名なし MSI（Trident Z Lighting Control を装う） <span class="arrow">→</span> 署名済み Twake Desktop の app.asar 内 main.js をトロイ化 <span class="arrow">→</span> ログオン時の自動起動 <span class="arrow">→</span> C2 へ約3分ごとに接続し JavaScript をリモート実行
+  </div>
+
+  <h2>要約</h2>
+  <p>G.SKILL 公式サイトのソフトウェアダウンロードリンクが外部ドメイン gskill[.]cfd へ書き換えられ、署名なし MSI 経由で JavaScript バックドアが配布された。実行には署名済みの正規プログラム Twake Desktop が使われ、本体ではなく Electron の app.asar 内の main.js をトロイ化することで、署名されたプログラムの顔で悪性コードが読み込まれる。</p>
+  <p>Twake.exe 本体は改変されておらず、署名は無傷である。検証の対象が実行ファイル本体で、アーカイブの中身は署名の外にあるため、「署名済み＝中身も正規」という前提で導入可否を判断する運用はこの形に弱い。</p>
+
+  <h2>観測・推論・仮説</h2>
+  <table>
+    <tr><th>観測（一次情報）</th><td>
+      <ul>
+        <li>発覚の経緯: 金曜日に読者が BleepingComputer へ通報。gskill.com のダウンロードリンクが外部ドメイン gskill[.]cfd を指すよう書き換えられており、読者は uBlock Origin がそのドメインへのアクセスをブロックしたことで気づいた。2026-11-23 のアーカイブでは、ファイルは公式ドメイン上に置かれていた</li>
+        <li>gskill[.]cfd は 2026-12-01 に NiceNIC 経由で登録され、ハンガリーの IP アドレス 91.219.238[.]66 のサーバーでホストされている</li>
+        <li>他の G.SKILL 利用者も Reddit で不審なリンクを報告しており、ライティング制御ソフトを入れた後に見覚えのないアプリケーションが Windows のスタートアップに現れたという報告と、被害に遭ったというコメントがある</li>
+        <li>配布物: リンク先の ZIP には署名なしの MSI インストーラが入り、「TechMaxliteTechSoft」というフォルダへファイルをインストールし、インストールしたソフトウェアを自動起動するよう構成する</li>
+        <li>解析された検体は G.SKILL の Trident Z Lighting Control を装っていた。中身は、正規のクラウドファイル同期アプリ Twake Desktop（Cozy Cloud 署名）のデジタル署名済み実行ファイルを悪用する</li>
+        <li>Twake.exe 本体は改変されていない。改変されたのは resources サブフォルダ内の app.asar アーカイブで、その中の gui/main.js がトロイ化されており、Twake.exe の起動時に自動で読み込まれ、署名済みの正規プログラムを通して悪性コードが実行される</li>
+        <li>起動後の動作: 実行ファイルが Windows ログオン時に自動起動するよう設定し、感染端末の一意識別子を生成する。C2 サーバー privatel11ayer[.]com へ接続し、コンピュータ名、Windows ユーザー名、被害者識別子、キャンペーン識別子とみられるものを送信する</li>
+        <li>キャンペーン識別子の一つ「gskill03」はインストーラに同梱されたテキストファイルに保存されており、G.SKILL サイト経由の感染を追跡するためのものとみられる</li>
+        <li>マルウェアは約3分ごとに新しいコマンドを確認し、攻撃者は JavaScript コードのリモート実行と、追加マルウェアのダウンロード・起動ができる</li>
+        <li>BleepingComputer が G.SKILL に連絡したが、記事時点で返答はない</li>
+      </ul>
+    </td></tr>
+    <tr><th>推論</th><td>
+      <ul>
+        <li>app.asar の改変で足りるのは、署名の検証対象が実行ファイル本体で、アーカイブの中身は署名の外にあるためで、「署名済み＝中身も正規」という前提で導入可否を判断する運用はこの形に弱い（記事の記述からの帰結）</li>
+        <li>アーカイブ上の正常な状態は 11-23 に確認できる。配布ドメイン gskill[.]cfd の登録が 2026-12-01 である以上、そのドメインへのリンク書き換えと配布は 12-01 以降でなければ成立しない。サイト自体の侵害がいつ始まったかは記事でも不明とされている</li>
+      </ul>
+    </td></tr>
+    <tr><th>仮説（未確認）</th><td>
+      <ul>
+        <li>サイトがいつ侵害されたか、何人の利用者がダウンロードしたか、追加で何のマルウェアが展開されたかは現時点で不明（BleepingComputer が明記）</li>
+        <li>攻撃者の帰属は示されていない</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>ATT&amp;CK タグ（後付け・暫定）</h2>
+  <p class="note">一次情報に ATT&amp;CK 表はないため、本基盤側のタグ付け（後付け）。</p>
+  <p>
+    <span class="tag tactic">Initial Access</span><span class="tag tactic">Execution</span><span class="tag tactic">Persistence</span><span class="tag tactic">Discovery</span><span class="tag tactic">Command and Control</span>
+  </p>
+  <ul>
+    <li>T1195.002 Supply Chain Compromise: Compromise Software Supply Chain（公式サイトのダウンロードリンク自体が書き換えられ、配布経路が侵害された）</li>
+    <li>T1204.002 User Execution: Malicious File（利用者がインストーラをダウンロードして実行）</li>
+    <li>T1036 Masquerading（Trident Z Lighting Control へのなりすまし）</li>
+    <li>T1059.007 Command and Scripting Interpreter: JavaScript（トロイ化した main.js と、C2 からの JavaScript リモート実行）</li>
+    <li>T1547.001 Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder（ログオン時の自動起動。記事は設定先の具体的な仕組みまでは示していないため tentative）</li>
+    <li>T1082 System Information Discovery（コンピュータ名とユーザー名の収集・送信）</li>
+    <li>T1071.001 Application Layer Protocol: Web Protocols（C2 への接続と約3分ごとのコマンド確認。記事は C2 のプロトコルを明示していないため、ドメイン宛の定期接続からの tentative な当てはめ）</li>
+    <li>T1105 Ingress Tool Transfer（追加マルウェアのダウンロードと起動）</li>
+    <li>自由分類: 署名済み Electron アプリの app.asar 差し替え — 実行ファイルの署名は無傷のまま、署名の対象外にあるアーカイブ内のスクリプトを差し替えて、正規プログラムの起動に相乗りする</li>
+  </ul>
+
+  <h2>検知</h2>
+  <table>
+    <tr><th>ソース記載</th><td>
+      <ul>
+        <li>記事が利用者向けに示す対応: 問題が解決するまで G.SKILL サイトからソフトウェアをダウンロードしない。インストールしてしまった場合は端末を侵害されたものとして扱い、ネットワークから切り離し、追加マルウェアをスキャンし、クリーンな端末からパスワードを変更する。何が実行されたか不明なため、理想的には Windows のクリーンインストール</li>
+        <li>記事内の観測事実として、スタートアップに見覚えのないアプリケーションが現れたという利用者報告がある</li>
+      </ul>
+    </td></tr>
+    <tr><th>導いた観点（推論）</th><td>
+      <ul>
+        <li>Electron 製アプリの導入・更新を扱う環境では、実行ファイルの署名だけでなく app.asar のハッシュも正規配布物と照合する観点が要る</li>
+        <li>公式サイトのダウンロードリンクが自ドメイン外（特に新規登録ドメイン）を指していないかは、ベンダー側でも利用側でも確認できる軽いチェックで、今回も uBlock Origin のブロックとアーカイブ比較が発覚の起点だった</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>裏付け</h2>
+  <p>Reddit の利用者報告2件（スタートアップへの見覚えのないアプリの出現、被害報告）が記事からリンクされているが、本レコードでは未精査。VirusTotal 上の Twake.exe と main.js へのリンクが記事内にあるが、本レコードでは未精査。</p>
+
+  <h2>出典</h2>
+  <ul>
+    <li>一次情報: BleepingComputer, Lawrence Abrams「G.SKILL website hacked to distribute malware in software downloads」（2026-12-04）— <a href="https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/">bleepingcomputer.com</a></li>
+    <li>告知ポスト: @BleepinComputer（2026-12-04）: <a href="https://x.com/BleepinComputer/status/2128972478626267395">x.com/BleepinComputer/status/2128972478626267395</a></li>
+  </ul>
+  <p class="note">確度について: BleepingComputer がダウンロードリンクの改変とマルウェア配布を独自に確認した取材記事を精読した単一ソースの記録です。ベンダーの公式発表は記事時点でなく、侵害の開始時期と規模は不明のままです。</p>
+
+  <div class="footer">TTP Watch — Jawfish Lab.</div>
+</div>
+</body>
+</html>

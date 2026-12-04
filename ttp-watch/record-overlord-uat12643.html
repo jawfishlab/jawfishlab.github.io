@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overlord RAT と UAT-12643 — 「初期状態に戻す」を生き延びる永続化と Solana メモの C2 | TTP Watch</title>
+<style>
+  body { font-family: "Optimistic AI VF", system-ui, sans-serif; margin: 0; background: #fff; color: #1c1e21; line-height: 1.7; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 64px; }
+  .site { font-size: 13px; color: #606770; border-bottom: 2px solid #1c1e21; padding-bottom: 8px; }
+  .site b { color: #1c1e21; }
+  h1 { font-size: 24px; line-height: 1.4; margin: 20px 0 8px; }
+  .meta { font-size: 13px; color: #606770; border-bottom: 1px solid #ddd; padding-bottom: 12px; }
+  nav { font-size: 13.5px; margin: 12px 0 24px; }
+  nav a { margin-right: 16px; }
+  .tag { display: inline-block; font-size: 12px; border: 1px solid #999; border-radius: 999px; padding: 1px 9px; margin: 2px 3px 2px 0; color: #333; }
+  .tag.status { border-color: #2e7d32; color: #2e7d32; background: #eef7ee; }
+  .tag.tactic { border-color: #5b7fa6; color: #2f4d6d; }
+  h2 { font-size: 17px; margin: 28px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .chain { border: 1px solid #ddd; padding: 12px 16px; font-size: 14px; background: #fafafa; }
+  .chain .arrow { color: #888; padding: 0 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid #e3e3e3; text-align: left; padding: 6px 8px; vertical-align: top; }
+  th { width: 180px; color: #606770; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; background: #f2f2f2; padding: 0 4px; border-radius: 3px; word-break: break-all; }
+  .note { font-size: 13px; color: #606770; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; font-size: 14.5px; }
+  a { color: #1a5fb4; }
+  .footer { margin-top: 40px; border-top: 1px solid #ddd; font-size: 12.5px; color: #888; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b>Jawfish Lab.</b> / TTP Watch</div>
+  <nav>
+    <a href="index.html">一覧</a>
+    <a href="matrix.html">ATT&amp;CK マトリックス</a>
+    <a href="reports.html">統合レポート</a>
+    <a href="about.html">方法について</a>
+  </nav>
+
+  <h1>Overlord RAT と UAT-12643 — 「初期状態に戻す」を生き延びる永続化と Solana メモの C2</h1>
+  <div class="meta">
+    報告: 2026-11-18　取り込み: 2026-12-05<br>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Cisco Talos</span>
+    <span class="tag">UAT-12643</span>
+    <span class="tag">Overlord RAT</span>
+    <span class="tag">Solana</span>
+  </div>
+
+  <h2>手順の流れ</h2>
+  <div class="chain">
+    LNK／HTA／MSBuild の初期ベクタ <span class="arrow">→</span> Overlord RAT（Go 製・35コマンド） <span class="arrow">→</span> 重要プロセス化で強制終了を妨害 <span class="arrow">→</span> 自動実行＋WinRE（ResetConfig.xml）の二重永続化 <span class="arrow">→</span> Solana 取引メモから C2 を解決
+  </div>
+
+  <h2>要約</h2>
+  <p>Cisco Talos が追跡する金銭目的のクラスタ UAT-12643 の事例。Go 製の RAT「Overlord」は、自分を Windows の重要プロセスに指定して強制終了時にシステムごと落とす仕掛けと、回復環境（WinRE）の OEM フォルダと ResetConfig.xml を使うことで「このPCを初期状態に戻す」を生き延びる永続化を持つ。C2 アドレスは Solana ブロックチェーンの取引メモに暗号化して置かれる。</p>
+  <p>併用されるのは、公開済みの Python 製スティーラ「Good Game」（窃取データは gofile.io へ上げ、Discord Webhook で通知）と、暗号資産アドレスを差し替えるクリップボード乗っ取りツール。Talos は北朝鮮系との見方を低い確度で示すが、根拠の重なりは他の攻撃者にも見られると自ら付記している。</p>
+
+  <h2>観測・推論・仮説</h2>
+  <table>
+    <tr><th>観測（一次情報）</th><td>
+      <ul>
+        <li>帰属と文脈: UAT-12643 は金銭目的のクラスタ。Talos は北朝鮮系との見方を低い確度で示す。根拠は重なりの2点で、Overlord は北朝鮮系とみられる UNK_DeadDrop が過去のキャンペーンで使っていた（2026年6月に研究者が報告）、Solana 取引メモで C2 を運ぶ手法は2026年3月に Lazarus について最初に報告された（実装は Node.js で異なる）。ただし Talos 自身、Overlord と Solana 手法は他の攻撃者も使っている（2026年10月に外部報告）と付記している</li>
+        <li>インフラ: 攻撃者は 41[.]216[.]188[.]11 にファイルを置き、8000番で Flask のファイル配布サービス（バイトレンジによる再開対応）を動かしていた。運用ミスでサーバーのルートフォルダが外部に公開され、Talos はツールセットと C2 サーバーのポート構成を見られた。5173番は Overlord の WebSocket C2（Ovl.exe、Client.exe）、5656番と5959番は Python スティーラの TCP C2。サーバー上には LNK 生成スクリプト（ペイロード URL とアイコン種別を指定して作るもの）もあった</li>
+        <li>初期ベクタ1（LNK）: PDF を装うショートカットが、Microsoft 署名済みの Defender コマンドラインツール MpCmdRun の -DownloadFile でペイロードを取得し、RuntimeBroker.exe として保存する（アプリ許可リスト型の制御をすり抜ける狙い）。別の LNK は二重拡張子と Edge の PDF アイコンを使い、certutil -urlcache -f で取得する。両方の LNK は同一マシン（win-8oa3ccqae4d）で作られていた</li>
+        <li>初期ベクタ2（HTA）: mshta.exe で実行され、JavaScript が MSXML2.ServerXMLHTTP でペイロードを取得し ADODB.Stream で %TEMP%\s.exe に書き、ウィンドウを隠して実行する</li>
+        <li>初期ベクタ3（MSBuild）: プロジェクトファイル dl.xml の CodeTaskFactory インラインタスクで C# をメモリ内コンパイルし、ダウンローダ段ではディスクに実行ファイルを書かない。ダウンロードの User-Agent は「Microsoft BITS/7.8」を詐称する</li>
+        <li>初期ベクタの届け方自体は Talos も観測していない</li>
+        <li>Overlord 本体: Go 製のモジュラー RAT で、コマンドは35種。監視（GetAsyncKeyState によるキー入力記録、Web カメラのストリーミング、マイクとデスクトップ音声の取得、画面キャプチャ）、ファイル操作、プロセス列挙・終了、リアルタイムにコンソール出力を返すスクリプト実行、リバース SOCKS プロキシによる内部ネットワークへの中継、HTTP 経由のプラグイン取得とメモリ内だけでの reflective DLL injection</li>
+        <li>終了妨害: まず管理者権限の有無を確認し、SeDebugPrivilege を取得したうえで、文書化された Win32 API を経ずに NtSetInformationProcess を直接呼び、ProcessBreakOnTermination を設定して自プロセスを重要プロセス化する。強制終了しようとするとカーネルが OS 全体を止め、CRITICAL_PROCESS_DIED の BSoD になる。メモリ内実行の検出（サンドボックスでは痕跡を抑える）と kill flag の仕組みも持つ</li>
+        <li>永続化1（通常）: カレントユーザーハイブのレジストリ自動実行エントリにランダムな値名で登録し（Talos は Run キーとまでは明記していない）、本体はユーザープロファイルの AppData 内「Network」フォルダに置く</li>
+        <li>永続化2（WinRE）: %TARGETOSDRIVE%\Recovery\OEM\ に、ランダムな20文字のファイル名で自分の実行ファイルのコピーを置き、起動用の .bat を作る。既存の ResetConfig.xml は先にバックアップし、なければ新規作成して、バッチを OEM タスクとして追記する。%TARGETOSDRIVE% は WinRE のプリブート環境でのみ解決する変数で、「このPCを初期状態に戻す」を実行すると OS の復元前に WinRE 内でペイロードが起動する。つまり初期化を生き延びる</li>
+        <li>Solana C2: 暗号化した C2 URL は Solana の Memo Program（任意テキストを最大566バイトまで取引記録に永久に残せる）で埋め込まれる。RAT は運営者ウォレットについて getSignatures で署名一覧を取り、getTransaction（jsonParsed）で各取引を読み、命令データがちょうど43文字のものだけを C2 メモとして採用する（43文字は Base58 の WebSocket URL を AES-256 暗号化したときの固定長）。運営者はウォレットから1取引を出すだけで全インプラントの接続先を更新できる</li>
+        <li>Good Game スティーラ: 公開済みの Python 製スティーラ（開発者 CirqueiraDev、バージョン 1.1.2。今回の攻撃者は開発者ではない）を、Python 3.12 を PyInstaller で固めた実行ファイルとして使う。構成は final_build.pyc（ランチャー、おとり GUI、リバースシェル）と kora.pyc（窃取本体）。起動直後にコンソールを隠し、メモ帳風の GUI を前面に出す</li>
+        <li>Good Game の回避: OS が Windows かの確認、Google への GET による接続確認（失敗時は一時フォルダに「skipped」ファイルを残して終了）、サンドボックス確認5段（sbiedll.dll 等の既知 DLL、MAC アドレスの OUI 接頭辞による仮想化ベンダー判定、物理メモリ2GB未満、起動から5分未満、wineboot.exe の存在）。おとりの PDF は端末ごとに1回だけ開く（URL の MD5 のフラグファイル url_opened_&lt;hash&gt;.flag）</li>
+        <li>Good Game の永続化と収集: HKCU の Run に値名「Zoipers」で登録し、スタートアップフォルダへもコピーする。動作中は HKLM のポリシーで DisableTaskMgr=1 を立て、送信が終わると 0 に戻す。収集対象は Chromium 系と Firefox 系あわせて23種のブラウザ、Discord トークン（LevelDB を平文用と「dQw4w9WgXcQ:」接頭辞用の2種の正規表現で走査し、ブラウザのマスターキーで復号して Discord API で検証、プロファイルまで組み立てる）、ROBLOSECURITY クッキー（Roblox の認証 API で検証）、システムプロファイル（ipwhois.app で公開 IP の位置情報まで）、画面と Web カメラの撮影、暗号資産ウォレット21件、ゲームランチャー4件（Steam、Riot Games、Epic Games、Rockstar Games）</li>
+        <li>Good Game のファイル収集: Desktop、Downloads、Documents、Pictures、Videos、OneDrive、Recent Items を走査し、拡張子45種の許可リストと、英語・フランス語・スペイン語・ポルトガル語のキーワード（2要素認証のバックアップコード、シードフレーズ、銀行・支払い用語等）の両方を満たすファイルだけを集め、ファイル名にランダムな4桁を付けてアーカイブに入れる</li>
+        <li>Good Game の送信: 収穫物は一時フォルダの ZIP（接頭辞 SK_＋ランダム8文字）にまとめ、gofile.io のアップロードへ POST する。次に Discord Webhook へ、被害者のホスト名やユーザー名などのプロファイルとダウンロードリンクを通知し、最後に ZIP と一時ファイルを削除する</li>
+        <li>クリップボード乗っ取り: C++ 製の x64 実行ファイルで、ネットワーク機能は持たず、攻撃者のウォレットアドレスは XOR 暗号化してバイナリ内に埋め込む。ミューテックスは UuuRjinBZPBMIjnc。マシン名に VBOX、VMWARE、QEMU、SANDBOX の部分文字列が含まれるかで VM を確認し、%APPDATA%\MsgEdgeUpdate.exe へ隠し＋システム属性でコピーして Run の値 MsgEdgeUpdate で永続化（Edge アップデータのふり）。クリップボードを500ミリ秒ごとに監視し、アドレス形式の指紋で通貨種別を見分けて、対応する攻撃者アドレスに書き換える</li>
+        <li>標的: おとりファイル名とペイロードから、暗号資産保有者、ゲームアカウント所有者、VoIP ソフトフォン利用者（ファイル名 microsip）、経理・財務担当者（財務諸表のおとり PDF）、Viber 利用者（トロイ化インストーラのルアー）が狙われたとみられる。ファイル収集のキーワードが英語・フランス語・スペイン語・ポルトガル語であることから、欧州の被害者の可能性も Talos は挙げる</li>
+      </ul>
+    </td></tr>
+    <tr><th>推論</th><td>
+      <ul>
+        <li>標的像はルアのテーマとペイロードのファイル名・挙動から Talos が推定したもので、確認された被害者像ではない</li>
+      </ul>
+    </td></tr>
+    <tr><th>仮説（未確認）</th><td>
+      <ul>
+        <li>北朝鮮系という帰属は Talos の低い確度の評価の域を出ない（重なりの2点は他の攻撃者にも見られる）</li>
+        <li>初期ベクタ（LNK／HTA／XML）が被害者の手元へどう届いたかは観測されていない</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>ATT&amp;CK タグ（後付け・暫定）</h2>
+  <p class="note">一次情報に ATT&amp;CK 表はないため、本基盤側のタグ付け（後付け）。</p>
+  <p>
+    <span class="tag tactic">Execution</span><span class="tag tactic">Persistence</span><span class="tag tactic">Defense Evasion</span><span class="tag tactic">Credential Access</span><span class="tag tactic">Discovery</span><span class="tag tactic">Lateral Movement</span><span class="tag tactic">Collection</span><span class="tag tactic">Command and Control</span><span class="tag tactic">Exfiltration</span>
+  </p>
+  <ul>
+    <li>T1218.005 System Binary Proxy Execution: Mshta（HTA ベクタ）</li>
+    <li>T1127.001 Trusted Developer Utilities Proxy Execution: MSBuild（dl.xml のインラインタスク）</li>
+    <li>T1105 Ingress Tool Transfer（MpCmdRun や certutil によるペイロード取得）</li>
+    <li>T1036 Masquerading（PDF への偽装、RuntimeBroker.exe や MsgEdgeUpdate.exe の名乗り、BITS の UA 詐称）</li>
+    <li>T1547.001 Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder（自動実行エントリ、Zoipers、MsgEdgeUpdate、スタートアップコピー）</li>
+    <li>T1102.001 Web Service: Dead Drop Resolver（Solana 取引メモからの C2 解決）</li>
+    <li>T1071.001 Application Layer Protocol: Web Protocols（WebSocket の C2）</li>
+    <li>T1056.001 Input Capture: Keylogging</li>
+    <li>T1125 Video Capture／T1123 Audio Capture／T1113 Screen Capture（監視系コマンド）</li>
+    <li>T1090 Proxy（リバース SOCKS による内部ネットワークへの中継。T1090.001 は他のインプラントの C2 中継が中核で用途が少しずれるため親 ID に留めた）</li>
+    <li>T1620 Reflective Code Loading（プラグインのメモリ内 reflective DLL injection。一次情報が reflective と明記し、プラグインは RAT 自身のプロセスにメモリ上だけ載る）</li>
+    <li>T1555.003 Credentials from Password Stores: Credentials from Web Browsers</li>
+    <li>T1539 Steal Web Session Cookie（Discord トークンと ROBLOSECURITY）</li>
+    <li>T1005 Data from Local System／T1119 Automated Collection（キーワード条件によるファイル収集）</li>
+    <li>T1567.002 Exfiltration Over Web Service: Exfiltration to Cloud Storage（gofile.io へのアップロード）</li>
+    <li>T1497.001 Virtualization/Sandbox Evasion: System Checks（Good Game の5段確認）</li>
+    <li>T1562.001 Impair Defenses: Disable or Modify Tools（DisableTaskMgr の一時設定）</li>
+    <li>T1115 Clipboard Data（クリップボードの監視。アドレスの差し替え自体は自由分類）</li>
+    <li>自由分類: WinRE／ResetConfig.xml による初期化耐性の永続化 — 回復環境の OEM スクリプト経路に置き、OS の初期化処理の中で起動させる</li>
+    <li>自由分類: 重要プロセス化（ProcessBreakOnTermination）による終了妨害 — 駆除の試行そのものにシステム停止で応じる</li>
+    <li>自由分類: クリップボードのアドレス差し替え — 収集ではなく、被害者の送金先を書き換える改変</li>
+    <li>自由分類: Discord Webhook による窃取完了の通知 — 通知とダウンロードリンクの受け渡しに Webhook を使う</li>
+  </ul>
+
+  <h2>検知</h2>
+  <table>
+    <tr><th>ソース記載</th><td>
+      <ul>
+        <li>Talos は Coverage として ClamAV シグネチャ（Win.Trojan.OverlordRAT 等）と Snort ルールを公表している。Snort2 の SID は 1:67490 と 1:67491、Snort3 は 7:74 と 7:75</li>
+      </ul>
+    </td></tr>
+    <tr><th>導いた観点（推論）</th><td>
+      <ul>
+        <li>%TARGETOSDRIVE%\Recovery\OEM 配下の新規ファイルと ResetConfig.xml の変更は、正規の OEM カスタマイズ以外では現れにくく、初期化耐性の永続化を狙うハンティング観点になる</li>
+        <li>署名済み MpCmdRun の -DownloadFile 実行や、mshta／MSBuild の外部取得は、正規バイナリの名前ではなく引数と取得先で見る必要がある</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>裏付け</h2>
+  <p>Cisco Talos の一次報告のみ。Overlord の先行使用（UNK_DeadDrop、2026年6月）と Solana 手法の先行報告（Lazarus、2026年3月）は Talos が引く外部報告で、本レコードでは個別に未精査。</p>
+
+  <h2>出典</h2>
+  <ul>
+    <li>一次情報: Cisco Talos, Chetan Raghuprasad「UAT-12643: Suspected North Korea-aligned actor blends blockchain resilience with targeted infostealing」（2026-11-18）— <a href="https://blog.talosintelligence.com/uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-targeted-infostealing/">blog.talosintelligence.com</a></li>
+    <li>告知ポスト: @MalwareBibleJP（2026-12-04）: <a href="https://x.com/MalwareBibleJP/status/2128837736568332470">x.com/MalwareBibleJP/status/2128837736568332470</a></li>
+  </ul>
+  <p class="note">確度について: Cisco Talos の一次報告を精読した単一ソースの記録です。北朝鮮系という帰属は Talos の低い確度の評価として、観測と分けて表示しています。</p>
+
+  <div class="footer">TTP Watch — Jawfish Lab.</div>
+</div>
+</body>
+</html>

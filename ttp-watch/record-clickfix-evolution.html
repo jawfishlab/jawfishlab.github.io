@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClickFix の進化 — 横移動・IT ソフト風 RAT・PNG ステガノ・キャッシュ事前配置の4チェーン | TTP Watch</title>
+<style>
+  body { font-family: "Optimistic AI VF", system-ui, sans-serif; margin: 0; background: #fff; color: #1c1e21; line-height: 1.7; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 64px; }
+  .site { font-size: 13px; color: #606770; border-bottom: 2px solid #1c1e21; padding-bottom: 8px; }
+  .site b { color: #1c1e21; }
+  h1 { font-size: 24px; line-height: 1.4; margin: 20px 0 8px; }
+  .meta { font-size: 13px; color: #606770; border-bottom: 1px solid #ddd; padding-bottom: 12px; }
+  nav { font-size: 13.5px; margin: 12px 0 24px; }
+  nav a { margin-right: 16px; }
+  .tag { display: inline-block; font-size: 12px; border: 1px solid #999; border-radius: 999px; padding: 1px 9px; margin: 2px 3px 2px 0; color: #333; }
+  .tag.status { border-color: #2e7d32; color: #2e7d32; background: #eef7ee; }
+  .tag.tactic { border-color: #5b7fa6; color: #2f4d6d; }
+  h2 { font-size: 17px; margin: 28px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .chain { border: 1px solid #ddd; padding: 12px 16px; font-size: 14px; background: #fafafa; }
+  .chain .arrow { color: #888; padding: 0 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid #e3e3e3; text-align: left; padding: 6px 8px; vertical-align: top; }
+  th { width: 180px; color: #606770; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; background: #f2f2f2; padding: 0 4px; border-radius: 3px; word-break: break-all; }
+  .note { font-size: 13px; color: #606770; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; font-size: 14.5px; }
+  a { color: #1a5fb4; }
+  .footer { margin-top: 40px; border-top: 1px solid #ddd; font-size: 12.5px; color: #888; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b>Jawfish Lab.</b> / TTP Watch</div>
+  <nav>
+    <a href="index.html">一覧</a>
+    <a href="matrix.html">ATT&amp;CK マトリックス</a>
+    <a href="reports.html">統合レポート</a>
+    <a href="about.html">方法について</a>
+  </nav>
+
+  <h1>ClickFix の進化 — ドメインコントローラーへの横移動、IT ソフト風 RAT、PNG ステガノ、キャッシュ事前配置の4チェーン</h1>
+  <div class="meta">
+    報告: 2026-12-03　取り込み: 2026-12-04<br>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Huntress</span>
+    <span class="tag">ClickFix</span>
+    <span class="tag">DuskDesk</span>
+  </div>
+
+  <h2>手順の流れ</h2>
+  <div class="chain">
+    マルバタイジング／侵害済み正規サイト <span class="arrow">→</span> 偽 Cloudflare 検証（検証体験の偽装） <span class="arrow">→</span> コマンドの貼り付け実行 <span class="arrow">→</span> 4つの後段チェーン（DC への横移動／DuskDesk／PNG ステガノグラフィ／ブラウザキャッシュ事前配置）
+  </div>
+
+  <h2>要約</h2>
+  <p>Huntress が観測してきた ClickFix の進化のまとめ。誘導はマルバタイジングと侵害済み正規サイトで、本物らしく見せる工夫（カラーのターミナル表示、PowerShell で作る偽の Cloudflare Security Challenge ウィンドウ）の先に、ドメインコントローラーへの横移動、IT ソフト風 RAT「DuskDesk」、PNG ステガノグラフィ、ブラウザキャッシュへの事前配置という4つの長い攻撃チェーンが続く。</p>
+  <p>単一インシデントのレポートではなく、Huntress が追跡してきた複数の ClickFix インシデントを束ねた手口のまとめで、IoC やハッシュは含まれない。BleepingComputer 掲載のスポンサードコンテンツである点に留意する。</p>
+
+  <h2>観測・推論・仮説</h2>
+  <table>
+    <tr><th>観測（一次情報）</th><td>
+      <ul>
+        <li>誘導経路: 複数の最近のキャンペーンがマルバタイジングを使った。Bing で法律リサーチサービス Westlaw を検索した利用者が有料広告をクリックし、タイポスクワッティングしたドメインを含む数回のリダイレクトの末に偽 Westlaw サイトの ClickFix 指示に着地した例。LinkedIn や不動産の検索から攻撃者サイト（LinkedIn の偽ページを含む）へ誘導した例もある</li>
+        <li>侵害済みの正規ウェブサイトも使われる。Huntress の John Hammond が見つけた歯科医院のサイトでは、Manage Consent のポップアップが誘導の一部で、Accept またはページのどこかをクリックすると偽の Cloudflare「Verify that you are human」チェックが出た</li>
+        <li>本物らしく見せる工夫: チェックボックスの後に PowerShell コマンドがクリップボードへコピーされる通常形に加え、最近はカラーのターミナルメッセージで検証が進行中のように見せながらペイロードをダウンロード・実行する形が観測された。歯科医院のサイトのものが最も進んでいて、貼り付けた PowerShell コマンドが Cloudflare Security Challenge のウィンドウそのものを作り、各偽チェックが終わるごとにプログレスバーが緑に変わった</li>
+        <li>Huntress の主張として、ClickFix は今年、Huntress EDR ではほぼ99%のケースで高深刻度だったとされる（Huntress 自身のテレメトリに基づく主張で、母数や定義は示されていない。なお、この文言は記事の分析本文ではなく、ページ内のウェビナー告知枠の中にある）</li>
+        <li>チェーン1（ドメインコントローラーへの横移動）: 9月初めのインシデントで、攻撃者は ClickFix の感染端末からプライマリドメインコントローラーへ到達した。組み込みの Windows ツールで Active Directory をマッピングし、攻撃者インフラへの逆向き SSH トンネルを開き、WinRM でプライマリドメインコントローラーへ到達。そこで新規ユーザーアカウントを作成し、ローカル管理者グループへの追加を試みた。以前の事例では、2月のインシデントが Windows サーバー1台とドメインコントローラー2台へ、5月のインシデントが止められるまでに11ホストへ広がった</li>
+        <li>チェーン2（IT ソフト風 RAT）: 2件のインシデントで、ClickFix が IT ソフトウェアを装うマルウェアを配送した。MSI パッケージが、正規のリモート監視・管理ツール RustDesk に名前を響かせた Node.js 製 RAT「DuskDesk」をインストールした。Run キーでログオンのたびに起動するようになり、感染端末はリモート IP へ接続した</li>
+        <li>チェーン3（画像に隠す）: 別のインシデントでは、ネットワーク監視とファイルベースの制御を回避するため、悪性プログラムを実行ファイルごと PNG 画像のピクセルデータに隠した（ステガノグラフィ）。偽の Cloudflare 検証がターミナルで動いている間に、貼り付けコマンドが ZIP を展開し、その中のスクリプトが PNG をダウンロードしてプログラムをディスク上に再構成して実行し、スケジュールタスクと Run キーで永続化とリモートアクセスを維持した</li>
+        <li>チェーン4（ブラウザキャッシュに待つペイロード）: 歯科医院のサイトでは、貼り付けコマンドが実行される前に、ページの読み込み時点で 17,635 バイトのファイルがブラウザのキャッシュへ保存された。ブラウザごとに異なる ClickFix コマンドが、そのキャッシュからちょうどそのサイズのファイルを探し、Temp フォルダーへバッチファイルとしてコピーして実行し、複数の第2段階ペイロードを起動した</li>
+        <li>防御側への助言として記事が挙げるもの: ウェブページの求めで Run ダイアログ、ターミナル、PowerShell へコマンドを貼らないよう利用者を教育する。信頼できない実行ファイルへのアプリケーション制御／許可リスト。初期の警告サインとして、ブラウザや利用者起点のプロセスが cmd.exe、PowerShell、Windows Terminal を起動すること、エンコードされた PowerShell、実行ポリシーのバイパス。後段の警告サインとして、新規のスケジュールタスク、新規の Run キー、予期しない SSH 接続。ペイロードとファイル名は変わるため、ハッシュやドメインだけでなく活動の連なりを追う</li>
+      </ul>
+    </td></tr>
+    <tr><th>推論</th><td>
+      <ul>
+        <li>チェーン4のキャッシュ事前配置は、当基盤の <a href="record-olympic-rat.html">Olympic RAT</a> で記録したブラウザキャッシュ・スマグリングと同じ系統の手口だが、サイズ指定が 17,635 バイトちょうど、という小さいファイルで、Unit 42 の観測（600〜800KB のキャッシュからマーカー間で復元）とは実装が異なる。同一キャンペーンかどうかは、この記事からは判断できない</li>
+        <li>チェーン3の PNG 利用は <a href="record-xise-rat.html">XiSe RAT</a> の PNG 赤チャネルへの埋め込みとも重なるモチーフだが、あちらは配布される実行ファイル側の隠蔽で、こちらは貼り付け後のダウンロードと再構成で、位置づけが違う</li>
+        <li>4チェーンに共通するのは、貼り付け実行そのものよりも「その後の連なり」で勝負している点で、ClickFix の検知を貼り付け時点のシグネチャに寄せると後段を取りこぼす、というのが記事全体の含意</li>
+      </ul>
+    </td></tr>
+    <tr><th>仮説（未確認）</th><td>
+      <ul>
+        <li>記事はスポンサードコンテンツで、インシデントは匿名化され、日付も月までしか示されず、IoC もない。個別チェーンの詳細（DuskDesk の通信先、チェーン1の初期端末の特定経緯など）はこの記事だけでは検証できない</li>
+        <li>「ほぼ99%が高深刻度」は Huntress の主張の転記であって、独立した裏付けはない</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>ATT&amp;CK タグ（後付け・暫定）</h2>
+  <p class="note">一次情報に ATT&amp;CK 表はないため、本基盤側のタグ付け（後付け）。</p>
+  <p>
+    <span class="tag tactic">Initial Access</span><span class="tag tactic">Execution</span><span class="tag tactic">Persistence</span><span class="tag tactic">Defense Evasion</span><span class="tag tactic">Lateral Movement</span><span class="tag tactic">Command and Control</span>
+  </p>
+  <ul>
+    <li>T1204.004 User Execution: Malicious Copy and Paste（ClickFix の中核）</li>
+    <li>T1189 Drive-by Compromise（侵害済み正規サイトとマルバタイジングからの着地）</li>
+    <li>T1059.001 Command and Scripting Interpreter: PowerShell（貼り付けコマンドの実行主体）</li>
+    <li>T1036 Masquerading（偽 Cloudflare ウィンドウ、DuskDesk の RustDesk への名寄せ、偽 Westlaw／LinkedIn ページ）</li>
+    <li>T1105 Ingress Tool Transfer（PNG や第2段階ペイロードのダウンロード）</li>
+    <li>T1001.002 Data Obfuscation: Steganography（PNG のピクセルデータへの実行ファイルの埋め込み）</li>
+    <li>T1547.001 Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder（Run キーによる永続化）</li>
+    <li>T1053.005 Scheduled Task/Job: Scheduled Task（チェーン3の永続化）</li>
+    <li>T1572 Protocol Tunneling（チェーン1の逆向き SSH トンネル）</li>
+    <li>T1021.006 Remote Services: Windows Remote Management（WinRM でドメインコントローラーへ）</li>
+    <li>T1136.001 Create Account: Local Account（ドメインコントローラーでの新規ユーザー作成と管理者グループ追加の試み。一次情報は「ローカル管理者グループ」と書くため .001 としたが、作成場所がプライマリ DC 上である以上、T1136.002 Domain Account の可能性も排除できない）</li>
+    <li>自由分類: ブラウザキャッシュ・スマグリング（チェーン4）— ページ表示の時点でキャッシュへ決まったサイズのファイルを置き、貼り付けコマンドはネットワークへ出ずキャッシュを探して実行する</li>
+    <li>自由分類: 検証体験の偽装 — カラーのターミナル表示や、プログレスバー付きの偽 Security Challenge ウィンドウで「正規の確認手続きが進んでいる」という体験自体を作るソーシャルエンジニアリング</li>
+  </ul>
+
+  <h2>検知</h2>
+  <table>
+    <tr><th>ソース記載</th><td>
+      <ul>
+        <li>記事の「Where defenders can break the ClickFix chain」が示す観点: ブラウザや利用者起点のプロセスからの cmd.exe、PowerShell、Windows Terminal の起動、エンコードされた PowerShell、実行ポリシーのバイパスを初期の警告サインとする</li>
+        <li>後段の警告サイン: 新規のスケジュールタスク、新規の Run キー、予期しない SSH 接続</li>
+        <li>ハッシュとドメインは全体像の一部にすぎず、活動の連なり（シーケンス）を追うことを記事は勧めている</li>
+      </ul>
+    </td></tr>
+    <tr><th>導いた観点（推論）</th><td>
+      <ul>
+        <li>キャッシュ経由の実行では、Temp フォルダーにブラウザプロセスと無関係なタイミングで現れるバッチファイルや、ブラウザキャッシュ由来のコピー実行が手がかりになる（<a href="record-olympic-rat.html">Olympic RAT</a> のキャッシュ走査の観点と併せて使える）</li>
+        <li>ドメインコントローラー上での新規ローカルユーザー作成と管理者グループ追加の試行は、ClickFix 起点かどうかによらず単独で追う価値がある</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>裏付け</h2>
+  <p>当基盤の既存レコードと接続する: <a href="record-olympic-rat.html">Olympic RAT</a>（ブラウザキャッシュ・スマグリングと ClickFix 変種、Unit 42）、<a href="record-xise-rat.html">XiSe RAT</a>（PNG ステガノグラフィのモチーフ）。記事中の2月・5月のインシデントへの言及は Huntress の過去ブログへのリンクだが、本レコードでは未精査。</p>
+
+  <h2>出典</h2>
+  <ul>
+    <li>一次情報: Huntress Labs「How Attackers Are Adapting ClickFix Into Longer Attack Chains」（BleepingComputer 掲載のスポンサード記事、2026-12-03）— <a href="https://www.bleepingcomputer.com/news/security/how-attackers-are-adapting-clickfix-into-longer-attack-chains/">bleepingcomputer.com</a></li>
+    <li>告知ポスト: @bleepincomputer（2026-12-03）: <a href="https://x.com/bleepincomputer/status/2128507046706516298">x.com/bleepincomputer/status/2128507046706516298</a></li>
+  </ul>
+  <p class="note">確度について: スポンサードコンテンツという性格と、IoC がなく検証可能性が限られる点を明記したうえで分析済みとした記録です。</p>
+
+  <div class="footer">TTP Watch — Jawfish Lab.</div>
+</div>
+</body>
+</html>

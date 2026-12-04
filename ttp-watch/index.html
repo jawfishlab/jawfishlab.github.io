@@ -38,6 +38,42 @@
   </nav>
 
   <div class="rec">
+    <div class="date">報告日 2026-12-04 / 取り込み 2026-12-05</div>
+    <div class="title"><a href="record-gskill-twake.html">G.SKILL 公式サイトのダウンロードリンク改変 — 署名済み Electron アプリの app.asar 差し替えで JavaScript バックドアを配布</a></div>
+    <div class="sum">公式サイトのダウンロードリンクが 12/1 登録の外部ドメインへ書き換えられ、署名なし MSI で JavaScript バックドアを配布。署名済み Twake Desktop 本体は無改変で、Electron の app.asar 内 main.js だけがトロイ化され、約3分間隔で C2 に接続する。</div>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">BleepingComputer</span>
+    <span class="tag">G.SKILL</span>
+    <span class="tag">app.asar</span>
+    <span class="tag tactic">Initial Access</span>
+    <span class="tag tactic">Execution</span>
+  </div>
+
+  <div class="rec">
+    <div class="date">報告日 2026-12-04 / 取り込み 2026-12-05</div>
+    <div class="title"><a href="record-lunex-stealer.html">Lunex Stealer — 5段の JScript／PowerShell チェーンと拡張機能による遠隔操作、Ethereum デッドドロップ</a></div>
+    <div class="sum">22MB の JScript から名前付きパイプで PowerShell を渡し、ローダーと独自暗号 DLL を経てスティーラに至る5段構成。終端では「Google Translate」を装う拡張機能とネイティブホストで遠隔操作し、C2 は Ethereum コントラクトから解決する。</div>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">ThreatDown</span>
+    <span class="tag">Lunex Stealer</span>
+    <span class="tag">Ethereum デッドドロップ</span>
+    <span class="tag tactic">Defense Evasion</span>
+    <span class="tag tactic">Command and Control</span>
+  </div>
+
+  <div class="rec">
+    <div class="date">報告日 2026-12-03 / 取り込み 2026-12-04</div>
+    <div class="title"><a href="record-clickfix-evolution.html">ClickFix の進化 — ドメインコントローラーへの横移動、IT ソフト風 RAT、PNG ステガノ、キャッシュ事前配置の4チェーン</a></div>
+    <div class="sum">Huntress が束ねた ClickFix の進化形。偽 Cloudflare の検証体験の先に、WinRM と逆向き SSH で DC へ横移動する例、RustDesk に名寄せした RAT「DuskDesk」、PNG ピクセルへの埋め込み、17,635 バイトちょうどのファイルのキャッシュ事前配置が続く。</div>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Huntress</span>
+    <span class="tag">ClickFix</span>
+    <span class="tag">DuskDesk</span>
+    <span class="tag tactic">Execution</span>
+    <span class="tag tactic">Lateral Movement</span>
+  </div>
+
+  <div class="rec">
     <div class="date">報告日 2026-12-03 / 取り込み 2026-12-04</div>
     <div class="title"><a href="record-olympic-rat.html">Olympic RAT — エクスプローラーのアドレスバーを使う ClickFix とブラウザキャッシュ・スマグリング</a></div>
     <div class="sum">偽ポータルのポップアップが「ファイルパス」をエクスプローラーのアドレスバーに貼らせて PowerShell を実行させる。ペイロードはブラウザキャッシュから復元され、PowerShell はネットワークリクエストを一切せずに Stage 1 を組み上げる。</div>
@@ -71,6 +107,18 @@
     <span class="tag">BADNEWS</span>
     <span class="tag tactic">Initial Access</span>
     <span class="tag tactic">Defense Evasion</span>
+  </div>
+
+  <div class="rec">
+    <div class="date">報告日 2026-12-02 / 取り込み 2026-12-05</div>
+    <div class="title"><a href="record-gitdoor-shadowcloud.html">Operation ShadowCloud／GitDoor — GitHub のコミット履歴に残った2年分の諜報命令</a></div>
+    <div class="sum">公開 GitHub リポジトリを C2 にした諜報作戦。運営者は命令を通常数時間で消していたが、削除も含めてコミット履歴に残り、Apiiro が2年分・80,409件の命令を復号した。23か国が標的で、Kaspersky の暴露後も活動は止まらなかった。</div>
+    <span class="tag status">分析済み（複数ソース）</span>
+    <span class="tag">Apiiro</span>
+    <span class="tag">GitDoor</span>
+    <span class="tag">Operation ShadowCloud</span>
+    <span class="tag tactic">Command and Control</span>
+    <span class="tag tactic">Collection</span>
   </div>
 
   <div class="rec">
@@ -108,6 +156,18 @@
     <span class="tag">悪性 MCP サーバー</span>
     <span class="tag tactic">Initial Access</span>
     <span class="tag tactic">Credential Access</span>
+  </div>
+
+  <div class="rec">
+    <div class="date">報告日 2026-11-18 / 取り込み 2026-12-05</div>
+    <div class="title"><a href="record-overlord-uat12643.html">Overlord RAT と UAT-12643 — 「初期状態に戻す」を生き延びる永続化と Solana メモの C2</a></div>
+    <div class="sum">Go 製 RAT が自分を重要プロセスに指定して強制終了で BSoD を引き起こし、WinRE の OEM フォルダと ResetConfig.xml で OS の初期化を生き延びる。C2 は Solana の取引メモから解決。併用ツールは公開スティーラ Good Game とクリップボード乗っ取り。</div>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Cisco Talos</span>
+    <span class="tag">UAT-12643</span>
+    <span class="tag">Overlord RAT</span>
+    <span class="tag tactic">Persistence</span>
+    <span class="tag tactic">Command and Control</span>
   </div>
 
   <div class="rec">
