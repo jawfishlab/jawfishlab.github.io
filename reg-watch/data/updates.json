@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-02T22:46:19Z",
-  "item_count": 57,
-  "filtered_out_count": 332,
+  "generated_at": "2026-12-04T02:01:08Z",
+  "item_count": 61,
+  "filtered_out_count": 335,
   "sources": [
     {
       "source_id": "mas_sg",
@@ -174,6 +174,118 @@
     }
   ],
   "items": [
+    {
+      "id": "apra_au_media-4cf4374328b7a08e",
+      "source_id": "apra_au_media",
+      "country_code": "AU",
+      "country_name": "Australia",
+      "regulator": "APRA",
+      "title": "APRA and ASIC host Superannuation CEO Roundtables – October 2026",
+      "title_ja": null,
+      "url": "https://www.apra.gov.au/news-and-publications/apra-and-asic-host-superannuation-ceo-roundtables-october-2026",
+      "published_at": "2026-12-04",
+      "collected_at": "2026-12-04T02:01:08Z",
+      "updated_at": "2026-12-04T02:01:08Z",
+      "topics": [
+        "cyber_security",
+        "ai"
+      ],
+      "stage": "unknown",
+      "summary_ja": "APRA and ASIC recently hosted two joint Superannuation CEO Roundtables on 22 and 28 October 2026, attended by superannuation chief executive officers representing a broad cross-section of the industry (see Appendix I for attendees). The roundtables focused on geopolitical preparedness, cyber risk a…",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: CyberResilience",
+        "Category: Forensics",
+        "Domain: Banking",
+        "Category: ThirdPartyRisk",
+        "Category: OperationalResilience",
+        "Category: AML",
+        "Category: FinancialCrime",
+        "Domain: Compliance"
+      ]
+    },
+    {
+      "id": "apra_au_letters-a55621c7e4e42c5a",
+      "source_id": "apra_au_letters",
+      "country_code": "AU",
+      "country_name": "Australia",
+      "regulator": "APRA",
+      "title": "Consultation on a new reporting standard to streamline the collection of information on material service provider and critical operations",
+      "title_ja": null,
+      "url": "https://www.apra.gov.au/news-and-publications/consultation-new-reporting-standard-streamline-collection-information",
+      "published_at": "2026-12-03",
+      "collected_at": "2026-12-04T02:01:08Z",
+      "updated_at": "2026-12-04T02:01:08Z",
+      "topics": [
+        "cyber_security"
+      ],
+      "stage": "consultation",
+      "summary_ja": "APRA is consulting on a new Cross-industry Reporting Standard CRS 230.0 Material Service Providers and Critical Operations (CRS 230.0), which supports the requirements of Prudential Standard CPS 230 Operational Risk Management (CPS 230).",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: CyberResilience",
+        "Category: Forensics",
+        "Domain: Banking",
+        "Category: ThirdPartyRisk",
+        "Category: OperationalResilience",
+        "Category: RegReporting",
+        "Category: Supervision",
+        "Domain: Compliance",
+        "Category: AML",
+        "Category: FinancialCrime"
+      ]
+    },
+    {
+      "id": "mas_sg-5183c8f5f46a29ea",
+      "source_id": "mas_sg",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "MAS",
+      "title": "MAS Statement in Response to Media Queries Regarding Cybersecurity Incidents at Financial Institutions",
+      "title_ja": null,
+      "url": "https://www.mas.gov.sg/news/media-releases/2026/mas-statement-in-response-to-media-queries-regarding-cybersecurity-incidents-at-fis",
+      "published_at": "2026-12-03",
+      "collected_at": "2026-12-04T02:01:08Z",
+      "updated_at": "2026-12-04T02:01:08Z",
+      "topics": [
+        "cyber_security"
+      ],
+      "stage": "unknown",
+      "summary_ja": "The Monetary Authority of Singapore (MAS) is following up closely on the cybersecurity incidents at Azalea Investment Management Pte Ltd (Azalea) and UOB Kay Hian (UOBKH) that resulted in unauthorised access to their systems and the exfiltration of personal information of customers.",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: CyberResilience",
+        "Category: Forensics",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "rbi_in-397aa339a828f916",
+      "source_id": "rbi_in",
+      "country_code": "IN",
+      "country_name": "India",
+      "regulator": "RBI",
+      "title": "RBI issues ‘Guidance on Regulatory Principles for Model Risk Management, 2026’",
+      "title_ja": null,
+      "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64113",
+      "published_at": "2026-12-03",
+      "collected_at": "2026-12-04T02:01:08Z",
+      "updated_at": "2026-12-04T02:01:08Z",
+      "topics": [
+        "ai"
+      ],
+      "stage": "guidance",
+      "summary_ja": "The Reserve bank of India had issued the draft ‘Guidance on Regulatory Principles for Model Risk Management’ on June 24, 2026 , inviting feedback from stakeholders until July 24, 2026.",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegulatoryUpdate",
+        "Domain: Banking"
+      ]
+    },
     {
       "id": "asic_au-6b7af4bd7d8c2a99",
       "source_id": "asic_au",
