@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XiSe RAT — ディスクイメージ経由のDLLサイドロードとステガノグラフィ、正規RMMの悪用 | TTP Watch</title>
+<style>
+  body { font-family: "Optimistic AI VF", system-ui, sans-serif; margin: 0; background: #fff; color: #1c1e21; line-height: 1.7; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 64px; }
+  .site { font-size: 13px; color: #606770; border-bottom: 2px solid #1c1e21; padding-bottom: 8px; }
+  .site b { color: #1c1e21; }
+  h1 { font-size: 24px; line-height: 1.4; margin: 20px 0 8px; }
+  .meta { font-size: 13px; color: #606770; border-bottom: 1px solid #ddd; padding-bottom: 12px; }
+  nav { font-size: 13.5px; margin: 12px 0 24px; }
+  nav a { margin-right: 16px; }
+  .tag { display: inline-block; font-size: 12px; border: 1px solid #999; border-radius: 999px; padding: 1px 9px; margin: 2px 3px 2px 0; color: #333; }
+  .tag.status { border-color: #2e7d32; color: #2e7d32; background: #eef7ee; }
+  .tag.tactic { border-color: #5b7fa6; color: #2f4d6d; }
+  h2 { font-size: 17px; margin: 28px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .chain { border: 1px solid #ddd; padding: 12px 16px; font-size: 14px; background: #fafafa; }
+  .chain .arrow { color: #888; padding: 0 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid #e3e3e3; text-align: left; padding: 6px 8px; vertical-align: top; }
+  th { width: 180px; color: #606770; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; background: #f2f2f2; padding: 0 4px; border-radius: 3px; word-break: break-all; }
+  .note { font-size: 13px; color: #606770; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; font-size: 14.5px; }
+  a { color: #1a5fb4; }
+  .footer { margin-top: 40px; border-top: 1px solid #ddd; font-size: 12.5px; color: #888; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b>Jawfish Lab.</b> / TTP Watch</div>
+  <nav>
+    <a href="index.html">一覧</a>
+    <a href="matrix.html">ATT&amp;CK マトリックス</a>
+    <a href="reports.html">統合レポート</a>
+    <a href="about.html">方法について</a>
+  </nav>
+
+  <h1>XiSe RAT — ディスクイメージ経由のDLLサイドロードとステガノグラフィ、正規RMMの悪用</h1>
+  <div class="meta">
+    観測: 2026年11月（Unit 42、日にちは特定されず）　報告: 2026-12-02　取り込み: 2026-12-03<br>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">XiSe RAT</span><span class="tag">ManageEngine 悪用</span><span class="tag">ディスクイメージ</span><span class="tag">ステガノグラフィ</span>
+  </div>
+
+  <h2>手順の流れ</h2>
+  <div class="chain">
+    .img マウント（MotW回避） <span class="arrow">→</span> 正規EXEが悪性DLLをサイドロード <span class="arrow">→</span> PNGからシェルコード復元 <span class="arrow">→</span> XiSe RAT（メモリ内実行） <span class="arrow">→</span> UACバイパス＋Runキー永続化 <span class="arrow">→</span> 正規RMMエージェントを攻撃者設定で導入
+  </div>
+
+  <h2>要約</h2>
+  <p>2026年11月にメッセージングアプリ経由で配られた「Monthly SOA.img」（SOA = 取引明細書の体裁）が入口。.img を開くと仮想CD-ROMとしてマウントされ、中のファイルには Mark-of-the-Web が付かない。</p>
+  <p>中の正規・署名済みEXE（改名された PDF2-page.exe）が、同じフォルダの悪性 libcef.dll をサイドロードする。その Rust 製ローダーが、.cat を装った PNG 画像のピクセルの赤チャンネルからシェルコードを復元し、メモリ上で XiSe RAT を復号・実行する。</p>
+  <p>XiSe RAT は CMSTPLUA による UAC バイパスで高権限化し、Run キーで永続化（自らのEXEを、正規バイナリ UserOOBEBroker.exe に1文字違いの UserOOBEBrokeu.exe という名前でコピーして配置）。感染から数秒以内に、攻撃者側サーバーを向いた ManageEngine Endpoint Central エージェントを curl / tar / msiexec でサイレント導入し、正規のリモート管理ソフトによる第二の制御経路まで用意する。</p>
+
+  <h2>観測・推論・仮説</h2>
+  <table>
+    <tr><th>観測（一次情報）</th><td>
+      <ul>
+        <li>配布は2026年11月、オンラインのメッセージング／コミュニケーションアプリ経由。ファイル名は Monthly SOA.img</li>
+        <li>libcef.dll は DllMain では動かず、54,000超のエクスポート関数（Windows API名にランダムな文字を挟んだもの）のいずれかが呼ばれた時だけ動く</li>
+        <li>PNG は 239x239、GDI+ で読み、赤成分を取り出して Base64 デコードしシェルコード化。RWX メモリで実行</li>
+        <li>XiSe の設定は AES-256-GCM の設定ブロック（先頭 "XCS1"）から復号され、XISE_* 環境変数として保持。C2 は 202.61.160[.]251:5788、TLSでもHTTPでもない生TCPで、QMSG / XISEHS（ECDH P-256鍵交換）/ XISEEG（AES-GCM）という独自プロトコル</li>
+        <li>UACバイパスは dllhost.exe 経由の CMSTPLUA（管理者ユーザーでのみ有効）。永続化は C:\Users\Public\ へのコピーと Run 値 "Microsoft OfficeI"</li>
+        <li>ManageEngine エージェントは未改変の正規 MSI。攻撃者の設定は変換ファイル（.mst）と DCAgentServerInfo.json 側に入っている。登録先サーバーは 156.234.7[.]141:8383、証明書のルートCA生成日は2026-10-11で、少なくともその時点からサーバーが存在</li>
+        <li>設定値に簡体字中国語の「默认（デフォルト）」があり、ManageEngine サーバー側も簡体字中国語版 Windows 10 Pro と報告されている</li>
+      </ul>
+    </td></tr>
+    <tr><th>推論</th><td>
+      <ul>
+        <li>二重の「正規もの」利用が核。正規EXEのサイドロードで署名・ハッシュによる判定を無力化し、仕上げに正規RMMで制御するので、マルウェア本体を駆除しても RMM 側が残れば再侵入できる構造になっている</li>
+        <li>RAT 本体は数秒で RMM 導入まで進むため、RAT の検知が遅れると「正規ソフトが入っているだけ」の状態に移行してしまい、事後の見分けが難しくなる</li>
+        <li>.img マウントによる MotW 回避、PNG ステガノグラフィ、メモリ内実行が重なっており、ファイルベースの検知をすり抜ける設計意図が読み取れる</li>
+      </ul>
+    </td></tr>
+    <tr><th>仮説（未確認）</th><td>
+      <ul>
+        <li>帰属は不明。簡体字の痕跡とジャカルタのクラウドストレージ利用はあるが、Unit 42 はアクターを特定しておらず、言語痕跡だけで出自は判断できない</li>
+        <li>狙われた業種・地域は不明。SOA（明細書）を騙る点から経理・財務担当が想定読者だった可能性はあるが、一次ノートに被害組織の情報はない</li>
+        <li>同じ XiSe / 同じ ManageEngine サーバーを使うキャンペーンが他にもあるかは、この1件だけでは分からない</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>ATT&amp;CK タグ（後付け・暫定）</h2>
+  <p>
+    <span class="tag tactic">Execution</span><span class="tag tactic">Defense Evasion</span><span class="tag tactic">Privilege Escalation</span><span class="tag tactic">Persistence</span><span class="tag tactic">Command and Control</span>
+  </p>
+  <ul>
+    <li>T1204.002 User Execution: Malicious File（.img / EXE の実行）</li>
+    <li>T1574.002 Hijack Execution Flow: DLL Side-Loading（libcef.dll）</li>
+    <li>T1027.003 Obfuscated Files: Steganography（PNG 赤チャンネルへの埋め込み）</li>
+    <li>T1620 Reflective Code Loading（メモリ内でのシェルコード / RAT 実行）</li>
+    <li>T1548.002 Bypass UAC（CMSTPLUA）</li>
+    <li>T1547.001 Registry Run Keys（値 "Microsoft OfficeI"）</li>
+    <li>T1036.005 Masquerading: Match Legitimate Name or Location（UserOOBEBrokeu.exe、正規名 UserOOBEBroker.exe に1文字違い）</li>
+    <li>T1059.003 Command and Scripting Interpreter: Windows Command Shell（高権限プロセスが cmd.exe の単一コマンドラインで RMM 導入を実行）</li>
+    <li>T1095 Non-Application Layer Protocol / T1573 Encrypted Channel（生TCP＋独自暗号化プロトコル）</li>
+    <li>T1219 Remote Access Tools（ManageEngine Endpoint Central の悪用）</li>
+    <li>T1105 Ingress Tool Transfer（curl によるエージェント一式の取得）</li>
+    <li>（候補）T1553.005 Mark-of-the-Web Bypass（.img マウント経由）</li>
+  </ul>
+
+  <h2>検知</h2>
+  <table>
+    <tr><th>ソース記載</th><td>
+      <ul>
+        <li>ファイルハッシュ群: Monthly SOA.img fc8b5118…、libcef.dll cc744074…、33bbf5a.cat（PNG）124ba34c… ほか、一次情報に全量あり</li>
+        <li>配置先: <code>C:\Users\Public\</code> 配下の UserOOBEBrokeu.exe / libcef.dll / 33bbf5a.cat、<code>C:\ProgramData\Xise\</code>、<code>C:\111a.zip</code> と <code>C:\111a\</code></li>
+        <li>レジストリ: HKCU Run の "Microsoft OfficeI"、HKLM\SOFTWARE\WOW6432Node\AdventNet\DesktopCentral\DCAgent\ServerInfo のサーバー値が 156.234.7[.]141 / DESKTOP-74QBDFT であること</li>
+        <li>通信先: 202.61.160[.]251:5788（平文で QMSG / XISEHS / ECK1 / XISEEG の文字列が出る）、156.234.7[.]141:8383、配布URL xy2-1469461062.cos.ap-jakarta.myqcloud[.]com/111a.zip</li>
+        <li>dllhost.exe の起動引数 /Processid:{3E5FC7F9-9A51-4367-9063-A120244FBEC7}（CMSTPLUA）は一次情報に明記された値</li>
+      </ul>
+    </td></tr>
+    <tr><th>導いた観点（推論）</th><td>
+      <ul>
+        <li>マウントされた仮想CD-ROM上のフォルダから、正規EXEが同居DLL（特に libcef.dll）を読み込む組み合わせ。EXE単体の署名では白黒が付かないので「EXEとDLLの同居関係」で見る</li>
+        <li>dllhost.exe が CMSTPLUA で起動し、高権限プロセスが続く流れ</li>
+        <li>感染直後の curl → tar → msiexec（サイレント導入）という短い連鎖（特に C:\ 直下や Public 配下への展開を伴うもの）。なお msiexec の具体的なスイッチは一次情報に記載がないため、ここでも特定しない</li>
+        <li>ManageEngine 等の RMM エージェントの「登録先サーバー」が自組織の正規サーバーと一致するかの突合。RMM 自体は正規ソフトなので、存在ではなく向き先で判定する</li>
+        <li>C:\Users\Public\ に EXE＋DLL＋.cat の3点セットが新規作成されること</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>裏付け</h2>
+  <p>現時点では Unit 42 の一次ノートのみ（単一ソース）。二次メディアや他ベンダーの追随は未確認。</p>
+
+  <h2>出典</h2>
+  <ul>
+    <li>一次情報: Unit 42, Timely Threat Intel ノート（2026-12-02、著者 Nikhil Godishela / Abhiram Patiballa）— <a href="https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-02-Disk-image-uses-Side-Loading-and-Steganography-for-XiSe-RAT-leading-to-an-RMM-Agent.txt">GitHub: PaloAltoNetworks/Unit42-timely-threat-intel</a></li>
+    <li>告知ポスト: @Unit42_Intel — <a href="https://x.com/Unit42_Intel/status/2128228475471302726">x.com/Unit42_Intel/status/2128228475471302726</a></li>
+  </ul>
+  <p class="note">確度について: 一次情報（Unit 42 の解析ノート）まで確認した単一ソースの記録です。他ベンダー・二次メディアによる追随確認はまだありません。</p>
+
+  <div class="footer">TTP Watch — Jawfish Lab.</div>
+</div>
+</body>
+</html>

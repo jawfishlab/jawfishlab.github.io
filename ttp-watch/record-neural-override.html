@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neural Override RAT — LLM が次の攻撃を決める自律型 Telegram RAT | TTP Watch</title>
+<style>
+  body { font-family: "Optimistic AI VF", system-ui, sans-serif; margin: 0; background: #fff; color: #1c1e21; line-height: 1.7; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 64px; }
+  .site { font-size: 13px; color: #606770; border-bottom: 2px solid #1c1e21; padding-bottom: 8px; }
+  .site b { color: #1c1e21; }
+  h1 { font-size: 24px; line-height: 1.4; margin: 20px 0 8px; }
+  .meta { font-size: 13px; color: #606770; border-bottom: 1px solid #ddd; padding-bottom: 12px; }
+  nav { font-size: 13.5px; margin: 12px 0 24px; }
+  nav a { margin-right: 16px; }
+  .tag { display: inline-block; font-size: 12px; border: 1px solid #999; border-radius: 999px; padding: 1px 9px; margin: 2px 3px 2px 0; color: #333; }
+  .tag.status { border-color: #2e7d32; color: #2e7d32; background: #eef7ee; }
+  .tag.tactic { border-color: #5b7fa6; color: #2f4d6d; }
+  h2 { font-size: 17px; margin: 28px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .chain { border: 1px solid #ddd; padding: 12px 16px; font-size: 14px; background: #fafafa; }
+  .chain .arrow { color: #888; padding: 0 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid #e3e3e3; text-align: left; padding: 6px 8px; vertical-align: top; }
+  th { width: 180px; color: #606770; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; background: #f2f2f2; padding: 0 4px; border-radius: 3px; word-break: break-all; }
+  .note { font-size: 13px; color: #606770; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; font-size: 14.5px; }
+  a { color: #1a5fb4; }
+  .footer { margin-top: 40px; border-top: 1px solid #ddd; font-size: 12.5px; color: #888; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b>Jawfish Lab.</b> / TTP Watch</div>
+  <nav>
+    <a href="index.html">一覧</a>
+    <a href="matrix.html">ATT&amp;CK マトリックス</a>
+    <a href="reports.html">統合レポート</a>
+    <a href="about.html">方法について</a>
+  </nav>
+
+  <h1>Neural Override RAT — LLM が次の攻撃を決める自律型 Telegram RAT</h1>
+  <div class="meta">
+    観測期間: 2026-07-08 〜 2026-08-08（Unit 42 がビルドを追跡した期間）　報告: 2026-12-02　取り込み: 2026-12-03<br>
+    情報源: Unit 42 レポート（一次情報）、Broadcom（Symantec）プロテクション速報（存在の裏付け）<br>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Unit 42</span>
+    <span class="tag">Neural Override</span>
+    <span class="tag">Telegram C2</span>
+    <span class="tag">LLM autopilot</span>
+  </div>
+
+  <h2>手順の流れ</h2>
+  <div class="chain">
+    ホスト情報収集（300秒ごと） <span class="arrow">→</span> OpenRouter の LLM に送信 <span class="arrow">→</span> JSON 形式の攻撃計画を受け取る <span class="arrow">→</span> ディスパッチャが計画を実行 <span class="arrow">→</span> 結果を Telegram で報告
+  </div>
+
+  <h2>要約</h2>
+  <p>Telegram で制御される Python 製 Windows RAT「Neural Override」。最大の特徴は、攻撃者が指示を出さなくても、300秒ごとの自律ループがホスト情報を集めて OpenRouter の LLM に送り、返ってきた JSON 形式の計画をそのまま実行する「オートパイロット」を持つこと。Unit 42 は2026年7月8日から8月8日の1か月でビルドの系譜を追跡した（本文は5ビルドとし、表にはロールバック版の Build 6 まで載る）。</p>
+  <p>機能数は8 → 19 → 61と膨らみ（19 → 61 の跳躍は24時間以内）、v9 の61機能のうち約27はスタブ、13は実行時に LLM へ丸投げするもので、実際に動くのはランサムウェア、永続化、Chrome 認証情報の窃取、Defender 無効化、DDoS、Monero マイニング等の古典的な機能だった。自分自身のソースを LLM に送って書き換えさせる evolve_bot() という自己改変関数も持つ。</p>
+  <p>SCADA 攻撃用の呼び出し口はあるが、実モジュール scada_commander.py は未発見で能力は未確定。サンプル内にハードコードされた標的はなく、コード内の値は汎用プレースホルダーのままで、Unit 42 のレポートに被害組織の記載はない（Broadcom 速報も「対象とする業種・地域はない」としている）。</p>
+
+  <h2>観測・推論・仮説</h2>
+  <table>
+    <tr><th>観測（一次情報）</th><td>
+      <ul>
+        <li>自律ループ: autopilot_loop() がバックグラウンドスレッドで300秒ごとに発火し、ホスト名、OS、IPアドレス、実行中プロセス、ディスク使用量を収集。ウクライナ語のプロンプトで OpenRouter の無料枠 API に送り、JSON 形式の計画を受け取る。システムプロンプトは「最大の被害／制御のための最適な行動計画」を求める内容</li>
+        <li>計画の実行: execute_plan() が JSON の各ステップを、手動の Telegram コマンドと同じ handle_command() ディスパッチャ経由で実行する。応答は MD5 ハッシュでキャッシュされ、重複する API 呼び出しを避ける</li>
+        <li>ローカルモデルのフォールバック: Build 3 の init_local_ai() は Microsoft の DialoGPT-medium をローカルに読み込む。ask_ai() はまずローカルを試し、失敗すれば OpenRouter にフォールバックする</li>
+        <li>ビルドの系譜: 全ビルドが同じ Telegram ボットトークンと運用者のチャット ID を共有し、Build 2 以降は同じ OpenRouter API キーも共有。期間を通じて認証情報のローテーションなし。Build 5 は v9 コードベースを 214 MB の Windows バイナリ化（コマンドトークン92、HuggingFace 推論スタック同梱）</li>
+        <li>ランサムウェア: start_ransomware() が RSA-2048 鍵ペアとランダムな256ビット AES 鍵を生成し、ホームディレクトリ内の .db / .docx / .jpg / .pdf / .png / .pptx / .py / .txt / .xlsx / .zip を暗号化。AES 鍵は RSA 公開鍵で OAEP ラップして key.enc に書き、元ファイルは .encrypted に置き換える。Unit 42 の判定は「動作する」</li>
+        <li>永続化: install_persistence() が Run キー HKCU\Software\Microsoft\Windows\CurrentVersion\Run\SystemHelper、スケジュールタスク2件（SystemHelper はログオン時、SystemHelperPeriodic は30分間隔）、自動開始サービス SystemHelper、スタートアップフォルダへのコピーを設定し、本体のコピーを %SystemRoot%\System32\drivers\、%SystemRoot%\Temp\、%SystemRoot%\System32\Tasks\ にも置く。復元用の SystemHelper_backup.py も対応する $TEMP ディレクトリに保持</li>
+        <li>認証情報窃取: get_chrome_passwords() が Chrome の Login Data（SQLite）の origin_url / username_value / password_value を読み、Telegram で送信する。ただし DPAPI 復号を省いているため、送られるのは平文ではなく暗号化された値そのもの</li>
+        <li>Defender 回避: bypass_av() が Set-MpPreference を9回実行してリアルタイム監視等を無効化し、通知を抑えるレジストリも追加する</li>
+        <li>その他動作する機能: start_ddos()（DDoS）、start_miner()（XMRig による Monero マイニング）、spread()（nmap で SMB ホストを走査）</li>
+        <li>自己改変: evolve_bot() が自身のソース先頭8,000文字を LLM に送り、改善・機能追加・バグ修正を指示して、返ってきた内容で自分を上書きする</li>
+        <li>スタブの割合: v9 の61機能のうち約27がスタブ（状態メッセージを送って戻るだけのものと、実行時に AI へコード生成を頼むものを含む）、別に13が実行時に LLM へ処理を委ねる。合計約40件が Unit 42 の言う「コード全体の約3分の2は実質的に機能しない」と整合する</li>
+        <li>運用者の痕跡: ボットは @Skibidi_16_bot（表示名 Pomoshnik、ロシア語で「助手」）、運用者は @Xakmee（表示名 XD）、チャンネル @Vsom_Cheat_Crark_Meln、Webhook は消費者向けボット作成サービス manybot[.]io。コード内の文字列はウクライナ語。OpenRouter のキーは有効で417モデルにアクセスでき、利用は無料枠のみ</li>
+        <li>標的なし: サンプルにも攻撃基盤にもハードコードされた標的はなく、nmap の対象は 192.168.1[.]0/24、BIOS 感染用 URL は your-c2[.]com、Monero の支払先は切り詰められて機能しない等、値は汎用プレースホルダーのまま</li>
+        <li>SCADA: scada_attack は外部モジュール scada_commander.py（呼び出し例は <code>--command shutdown</code>）を起動する枠組みのみで、ICS と通信するプロトコルレベルのコードは見つかっておらず、モジュール自体も野放しでは未発見</li>
+      </ul>
+    </td></tr>
+    <tr><th>推論</th><td>
+      <ul>
+        <li>「AI が攻撃を判断する」部分の実体は、既存コマンドの選択と順序付けを LLM に外注したもので、コマンド自体は古典的な実装の寄せ集めである。新しさは能力ではなく判断ループの置き場所にある</li>
+        <li>機能数の膨張（19 → 61 が24時間以内）とロールバック（Build 6 で v3 へ後退）は、LLM 支援で量産したコードが動作信頼性で破綻した経過を示す。生成速度と検証速度の非対称がここにも出ている</li>
+        <li>認証情報を全ビルドで使い回し、ローテーションしていない点は、運用の成熟度が低い単独の開発者像と整合する（Unit 42 も単独運用者の可能性を指摘）</li>
+      </ul>
+    </td></tr>
+    <tr><th>仮説（未確認）</th><td>
+      <ul>
+        <li>実被害の有無は不明。Unit 42 のレポート範囲では被害組織の記載はなく、プレースホルダーの状態から開発・試験段階の可能性が高いが、断定はできない</li>
+        <li>SCADA モジュールが別途存在するか、そもそも書かれていないかは未確認。名前だけが先行している可能性もある</li>
+        <li>帰属は不明。ロシア語のボット名とウクライナ語の文字列の混在は、二言語話者とも無頓着な命名とも取れ、国や組織への帰属根拠にはならない</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>ATT&amp;CK タグ（後付け・暫定）</h2>
+  <p>
+    <span class="tag tactic">Execution</span><span class="tag tactic">Persistence</span><span class="tag tactic">Defense Evasion</span><span class="tag tactic">Credential Access</span><span class="tag tactic">Discovery</span><span class="tag tactic">Command and Control</span><span class="tag tactic">Impact</span>
+  </p>
+  <ul>
+    <li>T1071.001 Application Layer Protocol: Web Protocols（Telegram Bot API と OpenRouter への HTTPS 通信）</li>
+    <li>T1041 Exfiltration Over C2 Channel（Chrome 認証情報を Telegram 経由で送信）</li>
+    <li>T1105 Ingress Tool Transfer（v9.2/v9.3 スクリプトが自前のツールをダウンロードして機能を補う、と一次情報が記載）</li>
+    <li>T1547.001 Registry Run Keys / Startup Folder（Run キー SystemHelper とスタートアップフォルダへのコピー）</li>
+    <li>T1053.005 Scheduled Task（SystemHelper / SystemHelperPeriodic）</li>
+    <li>T1543.003 Windows Service（SystemHelper サービス）</li>
+    <li>T1562.001 Impair Defenses: Disable or Modify Tools（Set-MpPreference による Defender 無効化）</li>
+    <li>T1036 Masquerading（SystemHelper という正規らしい名前の使用。タスク／サービス名については T1036.004 Masquerading: Masquerade Task or Service も候補）</li>
+    <li>T1057 Process Discovery（自律ループが実行中プロセスの一覧を収集する）</li>
+    <li>T1555.003 Credentials from Password Stores: Credentials from Web Browsers（Chrome Login Data の読み取り）</li>
+    <li>T1082 System Information Discovery（300秒ごとのホスト状態収集）</li>
+    <li>T1046 Network Service Discovery（nmap による SMB ホスト走査。spread() の記述に基づく）</li>
+    <li>T1486 Data Encrypted for Impact（ランサムウェア）</li>
+    <li>T1496.001 Resource Hijacking: Compute Hijacking（Monero マイニング）</li>
+  </ul>
+
+  <h2>検知</h2>
+  <table>
+    <tr><th>ソース記載</th><td>
+      <ul>
+        <li>同一ホストから <code>api.telegram[.]org</code> と <code>openrouter[.]ai</code> の両方への外向き接続、特に Python プロセスからのもの（Unit 42 が明示。OT ネットワークでは両サービスとも正規の役割がない、との指摘つき）</li>
+        <li>レジストリ Run キー、スケジュールタスク、Windows サービスのいずれもが SystemHelper という名前で Python スクリプトを指している状態</li>
+        <li>プロセス生成ログにおける文字列 <code>python scada_commander.py --command shutdown</code></li>
+        <li>IOC: SHA-256 ハッシュ6件（Build 1〜6）、ファイル名 neural_override_v3.py / neural_override_v9.2.py / neural_override_v9.3.py / neural_override_v9.py / NeuralOverride.exe、ホスト指標 SystemHelper.py / SystemHelper.exe、ネットワーク指標は Telegram ボット @Skibidi_16_bot（Bot ID 7122631458）、運用者チャット ID 5841362765、Webhook manybot[.]io、LLM エンドポイント openrouter[.]ai/api/v1/chat/completions（詳細は一次情報の IOC 節）</li>
+      </ul>
+    </td></tr>
+    <tr><th>導いた観点（推論）</th><td>
+      <ul>
+        <li>「Python プロセスが LLM の API に定期的に（ここでは300秒周期で）ホスト情報を送る」という周期性とペイロードの組み合わせは、汎用的な AI 利用と分ける際の観点になる。正規の AI ツールでも周期送信はありうるため、送信先サービスの組み合わせ（メッセージング＋LLM）とプロセスの出所（署名なしスクリプト等）と重ねて判定する前提</li>
+        <li>SystemHelper のような「正規らしい汎用名＋スクリプト実体」の永続化は、名前のリストではなく、Run キー・タスク・サービスの3点が同じ実体を指す束として検出する方が外しにくい</li>
+        <li>LLM 支援開発のスタブ量産型マルウェアでは、機能名の派手さ（SCADA、ドローン等）で優先度を付けると外す。実際に動く古典機能（暗号化、永続化、認証情報、Defender 改変）から評価する</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>裏付け</h2>
+  <ul>
+    <li>Broadcom（Symantec）プロテクション速報（2026-12-02）: Neural Override の存在と概要（Telegram 制御、OpenRouter の LLM が次の行動を決める、対象業種・地域なし）を確認。検出名は Trojan.Gen.MBT / Trojan.Gen.NPE / WS.Malware.2 等。ただし技術詳細と IOC は速報側にはない</li>
+    <li>二次報道複数（GBHackers、CybersecurityNews、Brandefense 等）が Unit 42 レポートの内容を報じているが、いずれも同じ一次情報に基づくため、技術分析としての裏付けは単一ソースのまま</li>
+  </ul>
+  <p>関連レコード: <a href="record-xise-rat.html">XiSe RAT</a>（正規ツールの悪用が軸で、本件とは別系統。ただし「LLM が絡む攻撃側の実装」という点では対照的な2件になる）</p>
+
+  <h2>出典</h2>
+  <ul>
+    <li>一次情報: Unit 42 — Neural Override: The Evolution of a Python RAT That Uses AI to Plan Its Own Attacks and Target SCADA Systems（2026-12-02）: <a href="https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/">unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/</a></li>
+    <li>裏付け: Broadcom（Symantec）— Neural Override RAT, Protection Bulletin（2026-12-02）: <a href="https://www.broadcom.com/support/security-center/protection-bulletin/neural-override-rat">broadcom.com</a></li>
+    <li>取り込み経路: X @threatintel の投稿（2026-12-03）: <a href="https://x.com/threatintel/status/2128284457853694239">x.com/threatintel/status/2128284457853694239</a></li>
+  </ul>
+  <p class="note">確度について: 技術分析は Unit 42 の一次レポートに基づく単一ソースの記録です。Broadcom 速報で存在と概要の裏付けがあります。</p>
+
+  <div class="footer">TTP Watch — Jawfish Lab.</div>
+</div>
+</body>
+</html>

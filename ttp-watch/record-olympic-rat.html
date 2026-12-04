@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olympic RAT — エクスプローラーのアドレスバーを使う ClickFix とブラウザキャッシュ・スマグリング | TTP Watch</title>
+<style>
+  body { font-family: "Optimistic AI VF", system-ui, sans-serif; margin: 0; background: #fff; color: #1c1e21; line-height: 1.7; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 64px; }
+  .site { font-size: 13px; color: #606770; border-bottom: 2px solid #1c1e21; padding-bottom: 8px; }
+  .site b { color: #1c1e21; }
+  h1 { font-size: 24px; line-height: 1.4; margin: 20px 0 8px; }
+  .meta { font-size: 13px; color: #606770; border-bottom: 1px solid #ddd; padding-bottom: 12px; }
+  nav { font-size: 13.5px; margin: 12px 0 24px; }
+  nav a { margin-right: 16px; }
+  .tag { display: inline-block; font-size: 12px; border: 1px solid #999; border-radius: 999px; padding: 1px 9px; margin: 2px 3px 2px 0; color: #333; }
+  .tag.status { border-color: #2e7d32; color: #2e7d32; background: #eef7ee; }
+  .tag.tactic { border-color: #5b7fa6; color: #2f4d6d; }
+  h2 { font-size: 17px; margin: 28px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .chain { border: 1px solid #ddd; padding: 12px 16px; font-size: 14px; background: #fafafa; }
+  .chain .arrow { color: #888; padding: 0 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid #e3e3e3; text-align: left; padding: 6px 8px; vertical-align: top; }
+  th { width: 180px; color: #606770; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; background: #f2f2f2; padding: 0 4px; border-radius: 3px; word-break: break-all; }
+  .note { font-size: 13px; color: #606770; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; font-size: 14.5px; }
+  a { color: #1a5fb4; }
+  .footer { margin-top: 40px; border-top: 1px solid #ddd; font-size: 12.5px; color: #888; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b>Jawfish Lab.</b> / TTP Watch</div>
+  <nav>
+    <a href="index.html">一覧</a>
+    <a href="matrix.html">ATT&amp;CK マトリックス</a>
+    <a href="reports.html">統合レポート</a>
+    <a href="about.html">方法について</a>
+  </nav>
+
+  <h1>Olympic RAT — エクスプローラーのアドレスバーを使う ClickFix とブラウザキャッシュ・スマグリング</h1>
+  <div class="meta">
+    観測: 2026-12-03（ノート日付。キャンペーンはアクティブと記載）　報告: 2026-12-03　取り込み: 2026-12-04<br>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Unit 42</span>
+    <span class="tag">Olympic RAT（OlympicProject）</span>
+    <span class="tag">ClickFix</span>
+    <span class="tag">ブラウザキャッシュ・スマグリング</span>
+  </div>
+
+  <h2>手順の流れ</h2>
+  <div class="chain">
+    ドイツ語フィッシング <span class="arrow">→</span> 偽ポータルがブラウザキャッシュにペイロードを仕込む <span class="arrow">→</span> 「ファイルパス」をエクスプローラーのアドレスバーに貼って実行（ClickFix） <span class="arrow">→</span> PowerShell がキャッシュから Stage 1 を復元（ネットワークリクエストなし） <span class="arrow">→</span> EDR列挙・UAC回避・Defender除外 <span class="arrow">→</span> Stage 2（Olympic RAT）を取得
+  </div>
+
+  <h2>要約</h2>
+  <p>Unit 42 の速報ノート。ドイツ語のフィッシング（銀行・税務ポータルの「マスターデータ確認」ルアー）から、ClickFix の変種で Olympic RAT を入れるキャンペーン。目新しいのは2点ある。1つは実行のさせ方で、偽ポータルのポップアップが「ファイルパス」をエクスプローラーのアドレスバーに貼らせる（Win+E → Ctrl+L → Ctrl+V → Enter）。powershell.exe は explorer.exe の子として起動する。もう1つはブラウザキャッシュ・スマグリングで、ポータルのページが Base64 化したペイロードをブラウザキャッシュに静かに残し、PowerShell はネットワークリクエストを一切せず、ローカルのキャッシュファイル（主要6ブラウザ、600〜800KB のファイル）からマーカー文字列の間を切り出して Stage 1 を復元する。</p>
+  <p>ネットワークに出ないためダウンロードクレードルの検知が効かず、観測された複数ホストではスクリプトエンジンのブロック制御をすり抜け、レポートのみのアラートで止まらなかった。Stage 1 は141種の EDR／AV カーネルドライバを列挙し、PEB 偽装と COM 昇格モニカで UAC を回避し、WMI で Defender の除外（APPDATA、LOCALAPPDATA、TEMP）を追加してから Stage 2 を取得する。Stage 2 の Olympic RAT は WebRTC の画面視聴、隠しデスクトップ、キーロギング、メモリ内モジュール読み込みを持つフル機能の RAT だった。</p>
+
+  <h2>観測・推論・仮説</h2>
+  <table>
+    <tr><th>観測（一次情報）</th><td>
+      <ul>
+        <li>ルアー: ドイツ語のフィッシングメール。件名は「Action needed: Master data confirmation essential for your banking」。サービス制限を避けるためのマスターデータ確認を急がせる内容で、被害者は税務／文書ポータルを装う abgabenportal[.]de へ誘導される。ポータルはデコイ PDF をダウンロードさせ、「Document cannot be opened?」の案内ポップアップで、コピーした「ファイルパス」をエクスプローラーのアドレスバーで実行させる</li>
+        <li>ClickFix 実行: 被害者が Win+E → Ctrl+L → Ctrl+V → Enter の操作を行うと、難読化された PowerShell コマンドが explorer.exe から直接 powershell.exe を起動する形で実行される</li>
+        <li>ブラウザキャッシュ・スマグリング: ポータルの Web ページが、Base64 エンコードしたペイロードをブラウザキャッシュ内に静かにキャッシュする。PowerShell ローダーはネットワークリクエストをゼロにし、.NET リフレクション（System.IO.File::WriteAllBytes、Convert::FromBase64String）を使ってローカルキャッシュから Stage 1 を切り出す。対象は Chromium の Cache_Data と Firefox の cache2（主要6ブラウザ）、600KB から 800KB のファイルに絞り新しい順に走査し、開始マーカー bTgQcBpv と終了マーカー mX6o0lBw に挟まれた Base64 を取り出す。難読化は ASCII 文字配列などで行われる</li>
+        <li>Stage 1 の配置: %LOCALAPPDATA%\Microsoft\Windows\csc.exe または fsc.exe として落として実行し、ドイツ語の安心メッセージ「Systempruefung abgeschlossen. Dokumentfreigabe erteilt.」（システムチェック完了。文書の承認が下りた）を表示する。ステータスマーカーとして %APPDATA%\Roaming\k3byy7aj に {"status":"ok"} を残す</li>
+        <li>スクリプトエンジン回避: 複数のホストで観測された活動では、このキャッシュ・スマグリングの難読化により、有効化されていた Script Engine のブロック制御をすり抜け、ブロックではなくレポートのみのアラートが生成され、手動の封じ込めが必要になった</li>
+        <li>Stage 1（fsc.exe／csc.exe、64ビット C 製 PE ローダー）: 反解析として Sleep(1200ms) のタイミングチェック、AES-256-CTR の文字列、djb2 による API ハッシュ、DLL 名の XOR。dbghelp.dll のシンボル API で ntoskrnl.exe をマッピングして読み込まれたカーネルドライバを調べ、暗号化された141件のセキュリティ製品（Defender、CrowdStrike、SentinelOne 等）のリストと突き合わせる。UAC 回避は PEB を書き換えて explorer.exe に偽装し、COM Elevation Moniker を使う。WMI（MSFT_MpPreference.Add）で APPDATA、LOCALAPPDATA、TEMP を Windows Defender の除外に追加する。Stage 2 は WinHTTP（HTTPS）で、カスタムヘッダ X-Storage-Key を付けて取得する</li>
+        <li>Stage 2（antwan.exe、Olympic RAT）: 64ビット C++ 製、内部ブランドは OlympicProject（Olympic 0.1.0、ビルドタグ dope）。MSVC 14.52 でコンパイルされ、OpenSSL、libdatachannel、libjuice、usrsctp を静的リンク。設定は専用 PE セクション .olcfg（マジック OCFG）に埋め込まれる。デバイス ID とトークンは DPAPI で暗号化して HKCU\Software\OlympicProject\Identity に保存し、ミューテックスは Global\OlympicIdentity-&lt;UserSID&gt;</li>
+        <li>C2: ポート8080（フォールバック8787）の永続 WebSocket（/ws/publisher）と証明書ピニング付き TLS。Stage 2 の C2 は 193.32.204[.]47、Stage 1 のペイロード配置は unostroagesdeel[.]cc</li>
+        <li>RAT の収集と機能: ハードウェア ID、OS バージョン、ジオロケーション（国単位のブロックポリシー付き）、ブラウザの全インベントリを収集。機能は WebRTC によるライブ画面視聴と隠しデスクトップ操作、入力ロギング（キーロガー）、クリップボードアクセス、対話型リモートターミナル、ファイルマネージャと転送、URL からのダウンロード、プロセス管理、メモリ内モジュールローダー（/api/modules/catalog と /api/modules/pins、ハッシュ検証付きモジュールをメモリに直接取得）、自己削除</li>
+        <li>IOC: ハッシュは Stage 1 が SHA-256 で 05398780800e72e083c2f7c05004d075eef8539aea2c240481d3e95ee5f9912d、Stage 2（antwan.exe）が 4e32cebb40568d4c1475c9464bbea58ba90fac915f4eb8a4e2e5378d68117860。X-Storage-Key の値も一次情報の IOC に掲載されている（ここには転記しない）</li>
+      </ul>
+    </td></tr>
+    <tr><th>推論</th><td>
+      <ul>
+        <li>こちらの推論: このチェーンの防御上の肝は、ペイロードの受け渡しが「ネットワーク」から「ローカルファイルの読み取り」に移ったことにある。PowerShell のダウンロード文字列や URL で見る検知は構造的に効かず、代わりに explorer.exe を親に持つ powershell.exe、ブラウザキャッシュファイルを開く PowerShell、%LOCALAPPDATA%\Microsoft\Windows 配下の csc.exe／fsc.exe というホスト側の痕跡が主戦場になる</li>
+        <li>こちらの推論: ClickFix の貼り付け先がファイルエクスプローラーのアドレスバーである点も、Win+R（ファイル名を指定して実行）を警戒させる訓練や制御を外す狙いと読める。ユーザーに手で実行させる以上、最後は「貼って実行させる案内自体を疑う」教育の側が残る</li>
+        <li>こちらの推論: Stage 1 がドライバ列挙で EDR の有無を数えてから Defender 除外を入れる順序は、環境を見てから無力化に入る慎重な作りで、Stage 2 の国別ブロックポリシーと合わせて、無差別ではなく運用を意識した配布であることを示す</li>
+      </ul>
+    </td></tr>
+    <tr><th>仮説（未確認）</th><td>
+      <ul>
+        <li>ジオロケーションの国別ブロックポリシーが具体的にどの国を除外しているかは一次情報に書かれていない</li>
+        <li>キャンペーンの規模、被害組織、開始時期は一次情報に記載がない。「アクティブに配布中」との表現に留まる</li>
+        <li>投稿添付の画像3点は未確認のため、図にだけ載っている情報は本レコードに含めていない</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>ATT&amp;CK タグ（後付け・暫定）</h2>
+  <p class="note">一次情報に ATT&amp;CK 表はないため、本基盤側のタグ付け（後付け）。</p>
+  <p>
+    <span class="tag tactic">Initial Access</span><span class="tag tactic">Execution</span><span class="tag tactic">Defense Evasion</span><span class="tag tactic">Privilege Escalation</span><span class="tag tactic">Discovery</span><span class="tag tactic">Collection</span><span class="tag tactic">Command and Control</span>
+  </p>
+  <ul>
+    <li>T1566.002 Spearphishing Link（ポータルへの誘導リンク）</li>
+    <li>T1204.004 User Execution: Malicious Copy and Paste（ClickFix によるユーザー自身の貼り付け実行。現行 ATT&amp;CK に ClickFix を名指しする専用のサブテクニックがある）</li>
+    <li>T1059.001 PowerShell（explorer.exe から起動、難読化、.NET リフレクション）</li>
+    <li>T1027.007 Dynamic API Resolution（djb2 API ハッシュ、リフレクションによる呼び出し）</li>
+    <li>T1036.005 Match Legitimate Resource Name or Location（csc.exe／fsc.exe の名乗り、PEB での explorer.exe 偽装）</li>
+    <li>T1497.003 Time Based Checks（Sleep 1200ms のタイミングチェック）</li>
+    <li>T1548.002 Bypass User Account Control（PEB 偽装＋COM Elevation Moniker）</li>
+    <li>T1562.001 Disable or Modify Tools（WMI による Defender 除外の追加）</li>
+    <li>T1105 Ingress Tool Transfer（Stage 2 の WinHTTP 取得）</li>
+    <li>T1071.001 Web Protocols（WebSocket／HTTPS の C2）</li>
+    <li>T1056.001 Keylogging</li>
+    <li>T1113 Screen Capture（WebRTC 画面視聴、隠しデスクトップ）</li>
+    <li>T1115 Clipboard Data</li>
+    <li>T1082 System Information Discovery（ハードウェア ID、OS バージョン、ブラウザインベントリ）</li>
+    <li>T1614 System Location Discovery（ジオロケーションと国別ポリシー）</li>
+  </ul>
+
+  <h2>検知</h2>
+  <table>
+    <tr><th>ソース記載</th><td>
+      <ul>
+        <li>Script Engine のブロック制御が実際に有効化されていた環境で、複数ホストの実行がブロックされずレポートのみのアラートになった、という観測そのものが一次情報の指摘。制御の「有効化」ではなく「ブロックできたか」で見る必要がある</li>
+        <li>IOC 一式: ドメイン2件（abgabenportal[.]de、unostroagesdeel[.]cc）、IP 1件（193.32.204[.]47）、URL、SHA-256 ハッシュ2件、X-Storage-Key ヘッダ、.olcfg セクションと OCFG マジック、レジストリキー HKCU\Software\OlympicProject\Identity、ミューテックス名、キャッシュ切り出しのマーカー文字列2件、デコイ文言</li>
+      </ul>
+    </td></tr>
+    <tr><th>導いた観点（推論）</th><td>
+      <ul>
+        <li>explorer.exe を親プロセスに持つ powershell.exe の起動は、通常業務ではほぼ現れない親子関係で、ClickFix 系の最優先のハンティング観点になる</li>
+        <li>PowerShell がブラウザの Cache_Data／cache2 を読みに行く振る舞いは、ダウンロード検知の代替になるホスト側の信号。キャッシュファイルへのアクセスと、その直後の %LOCALAPPDATA% 配下への PE 書き込みを組み合わせて見る</li>
+        <li>MSFT_MpPreference による除外追加（特に APPDATA／LOCALAPPDATA／TEMP のようなユーザーが書ける範囲）は、WMI 経由でもイベントとして追う価値が高い</li>
+        <li>csc.exe／fsc.exe という名前のプロセスが %LOCALAPPDATA%\Microsoft\Windows から起動したら、それ自体で異常（正規の csc.exe はその場所にはいない）</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>裏付け</h2>
+  <p>Unit 42 の一次ノートのみ。ノート内の REFERENCES に LinkedIn の関連投稿が挙がっているが未確認。</p>
+  <p>関連レコード: <a href="record-xise-rat.html">XiSe RAT</a>（同じ Unit 42 Timely Threat Intel シリーズのノートが一次情報）</p>
+
+  <h2>出典</h2>
+  <ul>
+    <li>一次情報: Unit 42, Timely Threat Intel ノート（2026-12-03、ClickFix Activity for Olympic RAT）— <a href="https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-03-ClickFix-Activity-for-Olympic-RAT.txt">GitHub: PaloAltoNetworks/Unit42-timely-threat-intel</a></li>
+    <li>告知ポスト: @unit42_intel（2026-12-04 JST）: <a href="https://x.com/unit42_intel/status/2128597669211787733">x.com/unit42_intel/status/2128597669211787733</a></li>
+  </ul>
+  <p class="note">確度について: Unit 42 の一次ノートを精読した単一ソースの記録です。</p>
+
+  <div class="footer">TTP Watch — Jawfish Lab.</div>
+</div>
+</body>
+</html>

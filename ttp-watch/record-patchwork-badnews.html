@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patchwork／BADNEWS — 公開状態だったワークスペースから辿るフィッシングキャンペーン | TTP Watch</title>
+<style>
+  body { font-family: "Optimistic AI VF", system-ui, sans-serif; margin: 0; background: #fff; color: #1c1e21; line-height: 1.7; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 64px; }
+  .site { font-size: 13px; color: #606770; border-bottom: 2px solid #1c1e21; padding-bottom: 8px; }
+  .site b { color: #1c1e21; }
+  h1 { font-size: 24px; line-height: 1.4; margin: 20px 0 8px; }
+  .meta { font-size: 13px; color: #606770; border-bottom: 1px solid #ddd; padding-bottom: 12px; }
+  nav { font-size: 13.5px; margin: 12px 0 24px; }
+  nav a { margin-right: 16px; }
+  .tag { display: inline-block; font-size: 12px; border: 1px solid #999; border-radius: 999px; padding: 1px 9px; margin: 2px 3px 2px 0; color: #333; }
+  .tag.status { border-color: #2e7d32; color: #2e7d32; background: #eef7ee; }
+  .tag.tactic { border-color: #5b7fa6; color: #2f4d6d; }
+  h2 { font-size: 17px; margin: 28px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .chain { border: 1px solid #ddd; padding: 12px 16px; font-size: 14px; background: #fafafa; }
+  .chain .arrow { color: #888; padding: 0 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid #e3e3e3; text-align: left; padding: 6px 8px; vertical-align: top; }
+  th { width: 180px; color: #606770; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; background: #f2f2f2; padding: 0 4px; border-radius: 3px; word-break: break-all; }
+  .note { font-size: 13px; color: #606770; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; font-size: 14.5px; }
+  a { color: #1a5fb4; }
+  .footer { margin-top: 40px; border-top: 1px solid #ddd; font-size: 12.5px; color: #888; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b>Jawfish Lab.</b> / TTP Watch</div>
+  <nav>
+    <a href="index.html">一覧</a>
+    <a href="matrix.html">ATT&amp;CK マトリックス</a>
+    <a href="reports.html">統合レポート</a>
+    <a href="about.html">方法について</a>
+  </nav>
+
+  <h1>Patchwork／BADNEWS — 公開状態だったワークスペースから辿るフィッシングキャンペーン</h1>
+  <div class="meta">
+    観測: 2026年を通じて（フィッシングキャンペーンとワークスペースの活動。1件は2026年11月のキャンペーン）　報告: 2026-12-03　取り込み: 2026-12-03<br>
+    帰属: Patchwork（Group-IB の評価、HIGH confidence。本基盤ではアクターは参考情報として扱い、軸は TTPs）<br>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Group-IB</span>
+    <span class="tag">BADNEWS</span>
+    <span class="tag">Protego</span>
+    <span class="tag">LNK + PowerShell</span>
+    <span class="tag">DLL サイドローディング</span>
+  </div>
+
+  <h2>手順の流れ</h2>
+  <div class="chain">
+    侵害済みメールボックスから本物の内部文書をデコイにフィッシング <span class="arrow">→</span> パスワード付きRAR内のLNK <span class="arrow">→</span> 難読化 PowerShell <span class="arrow">→</span> 正規EXE＋悪性DLLを配置 <span class="arrow">→</span> 毎分実行のタスクでDLLサイドローディング <span class="arrow">→</span> BADNEWS をメモリ内だけで実行 <span class="arrow">→</span> 被害者の選別はサーバー側 <span class="arrow">→</span> 選別先には GoProxy 証明書でHTTPS傍受
+  </div>
+
+  <h2>要約</h2>
+  <p>Group-IB が、インド系 APT「Patchwork」の作業環境がオープンディレクトリとして公開状態になっていた2件のワークスペースを発見した。大きい方（Workspace_A）には偵察・認証情報攻撃・悪用試行のためのスクリプト数百件（probe2.sh から probe64.sh まで連番の使い回しを含む）が平置きされ、小さい方（Workspace_B）には単一組織向けのパスワードスプレー用リストだけがあった。帰属の決め手は、ワークスペース内に残っていたメール配送失敗通知と、同じ差出人・件名で6分後に実際に届いたフィッシングメールが一致したことで、Group-IB は HIGH confidence で Patchwork に帰属させている。</p>
+  <p>フィッシングの感染チェーンは一貫していて、侵害済みメールボックスから本物の内部文書をデコイに使い、パスワード付き RAR 内の LNK が難読化 PowerShell を実行し、正規 EXE と悪性 DLL を C:\Users\Public 等に落として「1分ごと」に回るスケジュールタスクで DLL サイドローディングし、BADNEWS をメモリ内だけで実行する。ペイロードの隠し方は DLL 内の AES-256 暗号化、PNG の画像データ後方への埋め込み（XOR＋RC4）、別データファイルの3通り。BADNEWS は2.5秒と3.5秒の2系統のビーコンを並行して打ち、分析中 C2 からコマンドは返らなかったため、被害者の選別はサーバー側で行われていると Group-IB は評価している。選別された被害者には GoProxy のルート証明書を信頼ストアに入れてプロキシを差し替え、HTTPS を傍受する後続活動も観測された。標的はパキスタンの政府・通信・ISP が中心で、中国とスリランカへの関連キャンペーンも確認されている。</p>
+
+  <h2>観測・推論・仮説</h2>
+  <table>
+    <tr><th>観測（一次情報）</th><td>
+      <ul>
+        <li>ワークスペースの発見: 別々のサーバー上の2件のオープンディレクトリ。Group-IB はアクセス制御を回避せず、公開状態のデータだけを分析したと明記し、関係者への通知も行った</li>
+        <li>Workspace_A の中身: シェル／Python スクリプト、偵察・スキャン結果、保存された Web ページ、アプリケーション応答、サーバーログ、パスワードリスト、Android アプリ、パケットキャプチャが1つのフラットなディレクトリに混在。同じツールのコピーが複数フォルダにあり、probe2.sh から probe64.sh のように旧版の変種が大量にある。活動は短期間に集中し、1日に数百ファイルが生成される日と無活動の期間が混在する</li>
+        <li>認証情報攻撃: 一般的・デフォルト・組織名由来のパスワードを Web メール、SSH、コントロールパネル、データベースへ投入。1つのパスワードを同一組織の複数アカウントで試す、回収した認証情報を他の認証画面で再利用する、といった運用</li>
+        <li>偽 IMAP サービス: fake_imap.py がポート143と993で待ち受け、LOGIN／AUTHENTICATE をすべて受理して投入された認証情報を表示する。公開サーバー上でそのグリーティングが観測され、実際に稼働していたことが確認された。multi_target_attack.sh は Roundcube の <code>_host</code> パラメータをこのサービスに向けて、Web メールサーバーに認証情報を転送させる試行を行った</li>
+        <li>セッション偽造: 公開されていた Roundcube の設定ファイル（バックアップ）から暗号鍵を取得し、その直後に session_forgery.py を書いて roundcube_sessauth クッキーの候補を生成、元のメール基盤と固定リストの他の Roundcube サーバーへ投入した。Control Web Panel の autologin 値も、ログ回収から数分以内にリプレイ自動化が組まれた。どちらの試行でも認証済みセッションが得られた証拠はなかった</li>
+        <li>悪用試行: Roundcube、Zimbra、Control Web Panel、GeoServer、WordPress プラグイン、ASP.NET アプリを対象に、HTTP PUT、WebDAV、アップロードフォーム経由の Web シェル（PHP／JSP）投入を試行。スクリプト名やコメント内の CVE 番号は運用者自身のラベルであり、脆弱性の存在や悪用成功の証拠として Group-IB は扱っていない。特権昇格ツール GodPotato のコピーがあったが使用の証拠はない。ネットワーク機器に対しては Cisco Smart Install を悪用し、機器から機密性の高い設定データを取得したことが確認された</li>
+        <li>認証なしデータ収集: モバイルアプリから抽出した API ルートに対し、dump_all.sh が認証なしでリクエストし、アプリケーションデータ等の取得が確認された</li>
+        <li>Workspace_B: 2ファイルのみのパスワードリストで、単一のパキスタン組織が対象。全メールボックス×全候補パスワードの組み合わせで、小さいリストは大きいリストに含まれる。パスワードの8割超が組織名の変種、約3分の2が数字・記号なしの小文字のみで、漏洩認証情報ではなく推測ベースの大量スプレーと Group-IB は見ている</li>
+        <li>帰属の証拠: Workspace_A 内の配送失敗通知（受信者数上限で拒否、10:33）と、同じメールボックスから同じ件名で届いた実メール（10:39、pakonline[.]org へのリンク付き）が一致。感染チェーンの手口、BADNEWS、共有インフラ、2017年から Patchwork が使う java.exe＋jli.dll の組み合わせの再現も補強材料</li>
+        <li>フィッシングメール: 侵害済みメールボックスから通常業務を装って送信され、本文に RAR のパスワードを記載。アーカイブは添付よりステージングサーバーに置かれてリンクされる場合が多い。暗号化されているため中の LNK の自動検査が効きにくい。ルアーは公的文書・通知、サイバーセキュリティ勧告、内部報告、イベント招待、職員制度の申請書など。中国向けには研究・会議・エネルギー分野の文書、スリランカ向けには軍関係者宛の文書</li>
+        <li>LNK の実行順序: デコイ PDF をダウンロードして開く、正規 EXE・悪性 DLL・VC++ ランタイム2件（msvcp140.dll、vcruntime140.dll）を C:\Users\Public または C:\Windows\Tasks に落とす、デコイ PDF をカレントフォルダにコピーする、EXE を毎分実行するスケジュールタスクを作る、自分の名前の末尾文字から作ったワイルドカード（例 <code>*6.?n?</code>）で LNK 自身を削除し、跡地にデコイ PDF が残る形にする</li>
+        <li>難読化の3変種: (1) PowerShell 直接実行。cmdlet エイリアスを空クォートで分割（iw''r、s''ap''s 等）、schtasks は文字列として書かず <code>&amp;(g''cm sch*)</code> で実行時解決。URL は変数に分割され完全な形では現れず、ファイルは2文字名で保存後にリネーム。(2) cmd.exe／conhost.exe 経由で <code>where p*s*ll.?x?</code> のワイルドカード検索で PowerShell を特定（文字列 powershell.exe は現れない）。ダウンロードは wg''et、拡張子に詰め物文字（.ezxzez 等）を付けて後で剥がす。(3) PowerShell 付属の Pester.bat をプロキシ実行し、wget に <code>john</code> というエイリアスを付け、タスク作成は PowerShell のタスク用 cmdlet で行う（1分後に開始し毎分繰り返し）</li>
+        <li>永続化とサイドローディング: タスク名は GoogleReport、MicrosoftEdgeUpdateTask、GoogleUpdateTaskMachineBA、GoogleUpdateTask、GoogleTaskMachineQ、GoogleErrorReport など更新サービス風。EXE は Tencent や NVIDIA の署名付き正規プログラム、または馴染みのあるコンポーネント名のファイルで、同一フォルダの悪性 DLL を読み込む。観測された組み合わせは cef_frame.exe／cef_frame.dll、NVIDIA_Share.exe／libcef.dll（＋Nvidia.png）、java.exe／jli.dll、vlc.exe／libvlc.dll、Cortana.exe／cortana.dll、SystemSettings.exe／SystemSettings.dll、dpapimig.exe／SAMLIB.dll、Fondue.exe／APPWIZ.cpl 等。DLL は MinGW 製ローダーで、正規ライブラリのエクスポート名を借りる場合がある</li>
+        <li>ペイロードの格納3通り: (1) DLL 内に埋め込み AES-256 で暗号化し CryptDecrypt で復号、(2) PNG の画像データの後方に隠し XOR と RC4 で復号、(3) 別データファイルを EXE がメモリに読み DLL が復号。いずれも復号されたバックドアはメモリ内でのみ実行され、読み取り可能な形でディスクに書かれない場合が大半</li>
+        <li>BADNEWS: 起動時にコンピュータ名、マシン GUID、ファームウェア情報を収集し、myexternalip[.]com で公開 IP、api.iplocation[.]net で国を照会。通信は HTTPS POST で、パスはランダムな12文字×2セグメント＋<code>.php</code>。ビーコンは2系統並行で、uid= パラメータ（Base64 の6フィールドを独自区切りで連結）を2.5秒ごと、cuud= と couth= を3.5秒ごとに送る。機能は cmd.exe 経由のコマンド実行と出力返送、ディレクトリ一覧、ファイルのアップロード、ダウンロードと実行、スクリーンショット、キーボードフックによるキーロギング</li>
+        <li>改変ビルド（他国向け）: ローダーがデータファイルをシェルコードに復号してバックドアを直接メモリにマッピング。位置照会は api.ipify[.]org と ip2c[.]org、通信の暗号化は Salsa20、パスは <code>.php</code> で終わらないディレクトリ風。コマンドセットとコード構造は旧来の BADNEWS と共通</li>
+        <li>Protego: 1キャンペーンでは第1ペイロードが .NET ダウンローダーの Protego（msdtc32.exe、msdtctm.dll、editor.dat）。api.ipify[.]org で IP 確認、WMI でハードウェア ID とインストール済みソフト一覧を収集し、「Optional update delivery is not working」という偽のエラーメッセージを表示して wtechnote[.]org へ POST。この偽エラーメッセージは後の BADNEWS キャンペーンでも表示され、キャンペーン間の運用上の結びつきの指標になった</li>
+        <li>C2 の振る舞い: 分析中、C2 はビーコンを受け付け空の応答を返すだけで、コマンドは発行されなかった。別のキャンペーン（2026年11月）で回収された暗号化ペイロードは、ビーコンの宛先とは別の C2（asiannetmark[.]org）で設定されていた</li>
+        <li>選別後の後続活動: 選ばれた被害者では、オープンソースのプロキシツール GoProxy のルート証明書を信頼済みルートストアに入れ、システムプロキシ設定を変更してポート8080のプロキシ経由にし、HTTPS 通信の復号（認証情報やセッションの読み取り）を可能にしていた。TrustedInstaller.exe と systeminfo.exe のコピーも実行されずに置かれており、後続活動の準備と見られる</li>
+        <li>インフラ: ステージング用ドメイン（paksecure[.]org、pakonline[.]org、paksecurity[.]org、pakdigital[.]org 等、政府・セキュリティ・エネルギー・学術を思わせる名前）と C2 用ドメイン（中立的なビジネス風の名前、Namecheap／Spaceship 登録、プライバシーサービス経由あり、Cloudflare の背後）は役割が分かれる。オリジンサーバー15件が特定され、正規サイトの複製（大学、小規模ソフト会社、旅行会社、産業機器サプライヤー等、無関係な組織のサイトの無断コピー）がカバーとして置かれていた。SSL 証明書の共有からステージング側の関連ドメインも追加で特定された。インフラの重なりからは、まだ攻撃活動と結びついていない新しい C2 サーバー（coolight[.]org、technomod[.]org、webzcraft[.]org、seainfoweb[.]org 等）も見つかった</li>
+        <li>被害の範囲: Workspace_A が言及するパキスタンの組織は100超で、約5分の3が連邦・州政府、約4分の1が民間、残りが ISP・通信。ただし言及は関心の表明に過ぎず、侵害を意味しない。確認されたアクセスは記事で説明された件に限られる。フィッシングの標的もパキスタンの政府・通信・ISP が中心で、中国では大学・研究機関、航空宇宙、エネルギー、スリランカでは軍関係者。トルコの防衛技術企業を模したドメインもあったが使用したキャンペーンは観測されていない</li>
+      </ul>
+    </td></tr>
+    <tr><th>推論</th><td>
+      <ul>
+        <li>Group-IB の評価（一次情報内の推論として明示されているもの）: 初回ビーコンで IP と国を報告し結果によらず打ち続ける設計から、被害者の選別はサーバー側で行われ、選ばれた被害者にだけ追加ツールを送る運用だと評価している</li>
+        <li>こちらの推論: 感染チェーンの部品（LNK、難読化、タスク名、サイドローディング対、ダウンロードの型）はキャンペーンをまたいでほぼ固定で、変わるのはルアー文書とドメインと EXE/DLL の対だけである。つまり運用は「型の再利用」で回っており、検知側も個別のファイルではなく型の不変部分（1分間隔タスク、Public／Tasks への書き込みとそこからの DLL 読み込み、12文字×2の .php パス）に寄せる方が外しにくい</li>
+        <li>こちらの推論: ワークスペースの平置きと使い回し、確認されたアクセスの少なさは、洗練された単一の侵入というより、量と繰り返しで当てる運用の姿を示す。ただし「下手だから危険でない」ではなく、侵害済みメールボックスと本物の文書という信頼の材料を握っている点が実際の到達力を作っている</li>
+      </ul>
+    </td></tr>
+    <tr><th>仮説（未確認）</th><td>
+      <ul>
+        <li>まだ攻撃に使われていない新しい C2 サーバー群が今後のキャンペーンに使われるかは未確認（準備段階の可能性は Group-IB も示唆するが、時期や標的は不明）</li>
+        <li>セッション偽造や資格情報攻撃の成否は、一部を除き確認されていない。試行の記録があることと、侵入できたことは分けて扱う</li>
+        <li>Patchwork という帰属は Group-IB の HIGH confidence 評価であり、本基盤ではアクターは参考情報として扱う（軸は TTPs）</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>ATT&amp;CK タグ（後付け・暫定）</h2>
+  <p class="note">一次情報に Group-IB 自身の ATT&amp;CK 表があるため、それを土台に本レコードで中心となるものを選んだ。</p>
+  <p>
+    <span class="tag tactic">Reconnaissance</span><span class="tag tactic">Resource Development</span><span class="tag tactic">Initial Access</span><span class="tag tactic">Execution</span><span class="tag tactic">Persistence</span><span class="tag tactic">Defense Evasion</span><span class="tag tactic">Credential Access</span><span class="tag tactic">Discovery</span><span class="tag tactic">Lateral Movement</span><span class="tag tactic">Command and Control</span><span class="tag tactic">Exfiltration</span>
+  </p>
+  <ul>
+    <li>T1595.001 Active Scanning: Scanning IP Blocks / T1595.002 Active Scanning: Vulnerability Scanning（IP レンジ走査、脆弱性スキャン）</li>
+    <li>T1586.002 Compromise Accounts: Email Accounts（侵害済みメールボックスの再利用）</li>
+    <li>T1190 Exploit Public-Facing Application（公開システムへの悪用試行。成功が確認されたのは Cisco Smart Install 経由の設定取得等の一部）</li>
+    <li>T1566.001 Spearphishing Attachment / T1566.002 Spearphishing Link（パスワード付き RAR の添付とリンク）</li>
+    <li>T1204.002 User Execution: Malicious File（LNK の実行）</li>
+    <li>T1059.001 PowerShell / T1059.003 Windows Command Shell（難読化コマンド、cmd／conhost 経由）</li>
+    <li>T1027.010 Command Obfuscation（空クォート分割、ワイルドカード解決）</li>
+    <li>T1202 Indirect Command Execution / T1216 System Script Proxy Execution（Pester.bat 経由の実行）</li>
+    <li>T1564.003 Hidden Window（-w 1 によるウィンドウ非表示）</li>
+    <li>T1053.005 Scheduled Task（毎分実行、更新サービス風の名前）</li>
+    <li>T1036.004 Masquerade Task or Service（タスク名の偽装）</li>
+    <li>T1574.001 Hijack Execution Flow: DLL（正規 EXE＋悪性 DLL のサイドローディング。現行 ATT&amp;CK では旧 T1574.002 がここに統合されている）</li>
+    <li>T1620 Reflective Code Loading（メモリ内のみの実行、シェルコードからの直接マッピング）</li>
+    <li>T1027.003 Steganography（PNG 画像データ後方へのペイロード格納）</li>
+    <li>T1070.004 File Deletion（LNK 自身の削除）</li>
+    <li>T1110.001 Password Guessing / T1110.003 Password Spraying（Workspace_B のリスト、認証情報攻撃全般）</li>
+    <li>T1552.001 Credentials In Files（設定ファイル・ログからの認証情報や鍵の回収）</li>
+    <li>T1557 Adversary-in-the-Middle（偽 IMAP サービスによる認証情報の受け取り）</li>
+    <li>T1550.004 Web Session Cookie（roundcube_sessauth の偽造試行）</li>
+    <li>T1553.004 Install Root Certificate（GoProxy 証明書の信頼ストア追加）</li>
+    <li>T1082 System Information Discovery（BADNEWS の初期収集、Protego の WMI 収集）</li>
+    <li>T1071.001 Web Protocols（HTTPS POST ビーコン）</li>
+    <li>T1090 Proxy（GoProxy 経由へのプロキシ変更）</li>
+    <li>T1105 Ingress Tool Transfer（ペイロードやツールのダウンロード）</li>
+    <li>T1665 Hide Infrastructure（C2 上の複製サイトによるカバー）</li>
+    <li>T1048.003 Exfiltration Over Unencrypted Non-C2 Protocol（Group-IB 表に基づく。偽 IMAP 等の非 C2 経路での情報の受け渡しを指すものと解釈）</li>
+  </ul>
+
+  <h2>検知</h2>
+  <table>
+    <tr><th>ソース記載</th><td>
+      <p class="note">Group-IB の Recommendations に基づく。</p>
+      <ul>
+        <li>C2 リクエストのパターン <code>/&lt;12文字&gt;/&lt;12文字&gt;.php</code> への通信のハンティング</li>
+        <li>BADNEWS とサイドローディング用 DLL に対する YARA ルールと EDR 検知の統合</li>
+        <li>更新サービスを装うスケジュールタスク名（GoogleReport、MicrosoftEdgeUpdateTask、GoogleUpdateTaskMachineBA、GoogleErrorReport、GoogleTaskMachineQ、GoogleUpdateTask）の監視、特に C:\Users\Public や C:\Windows\Tasks から毎分実行されるもの</li>
+        <li>C:\Users\Public と C:\Windows\Tasks への EXE／DLL の書き込みと、そのフォルダから DLL を読み込む署名付き正規プログラムへのアラート</li>
+        <li>PowerShell のスクリプトブロックログを有効化し、LNK ファイル・cmd.exe・conhost.exe から起動される PowerShell、難読化された cmdlet 名、<code>where p*s*ll.?x?</code> のようなワイルドカード検索を検出</li>
+        <li>信頼済みルートストアへの新規証明書の追加と、システムプロキシ設定の変更の監視</li>
+        <li>記事内のドメイン／IP のブロックと、公開 IP 照会サービス（myexternalip[.]com、api.iplocation[.]net、api.ipify[.]org、ip2c[.]org）への照会の直後に、最近登録されたドメインへ POST を送るホストの監視</li>
+        <li>Cisco Smart Install の無効化（no vstack）と TCP 4786 の管理システムへの制限</li>
+        <li>IOC: ドメイン65件、IP 10件、URL、SHA1 ハッシュ多数（詳細は一次情報の IOC 節）</li>
+      </ul>
+    </td></tr>
+    <tr><th>導いた観点（推論）</th><td>
+      <ul>
+        <li>「1分間隔で回るスケジュールタスク」は単独でもかなり強い信号で、タスク名の偽装に左右されない周期性で見るのがよい。正規の更新タスクに1分間隔のものは通常ない</li>
+        <li>LNK の自己削除は、展開フォルダに「LNK がなくデコイ PDF だけが残る」という痕跡の消え方として現れる。アーカイブ展開後のファイル構成の変化（LNK の消失）をイベントとして追う観点</li>
+        <li>偽 IMAP のような「認証をすべて受理するサービス」は、防御側からは自組織のメール基盤の <code>_host</code> パラメータ等、外部サービスへ認証情報を向けさせる設定変更やリクエストの監視が観点になる</li>
+        <li>C2 のカバーサイトは、ドメインの見た目ではなく証明書の共有とオリジンの同一性で束ねられている。単一ドメインの評判判定ではなく、証明書・オリジン単位のクラスタリングがこの種のインフラには効く</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>裏付け</h2>
+  <p>Group-IB の一次レポートのみで分析。他ベンダーの裏付けは現時点で確認していない。</p>
+  <p>関連レコード: <a href="record-xise-rat.html">XiSe RAT</a>（DLL サイドローディングと PNG ステガノグラフィを使う点で手順が重なる。XiSe の PNG は赤チャネルへの埋め込み、こちらは画像データ後方への追加＋XOR／RC4 と方式は異なる）</p>
+
+  <h2>出典</h2>
+  <ul>
+    <li>一次情報: Group-IB — Patchwork Exposed（2026-12-03）: <a href="https://www.group-ib.com/blog/patchwork-exposed/">group-ib.com/blog/patchwork-exposed/</a></li>
+    <li>告知ポスト: @GroupIB（2026-12-03）: <a href="https://x.com/GroupIB/status/2128472893617025120">x.com/GroupIB/status/2128472893617025120</a></li>
+  </ul>
+  <p class="note">確度について: Group-IB の一次レポートを精読した単一ソースの記録です。Patchwork への帰属は Group-IB の HIGH confidence 評価として記載しています。</p>
+
+  <div class="footer">TTP Watch — Jawfish Lab.</div>
+</div>
+</body>
+</html>

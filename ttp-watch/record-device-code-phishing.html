@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Device Code Phishing — 正規の承認から不正デバイス登録と PRT へ | TTP Watch</title>
+<style>
+  body { font-family: "Optimistic AI VF", system-ui, sans-serif; margin: 0; background: #fff; color: #1c1e21; line-height: 1.7; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 64px; }
+  .site { font-size: 13px; color: #606770; border-bottom: 2px solid #1c1e21; padding-bottom: 8px; }
+  .site b { color: #1c1e21; }
+  h1 { font-size: 24px; line-height: 1.4; margin: 20px 0 8px; }
+  .meta { font-size: 13px; color: #606770; border-bottom: 1px solid #ddd; padding-bottom: 12px; }
+  nav { font-size: 13.5px; margin: 12px 0 24px; }
+  nav a { margin-right: 16px; }
+  .tag { display: inline-block; font-size: 12px; border: 1px solid #999; border-radius: 999px; padding: 1px 9px; margin: 2px 3px 2px 0; color: #333; }
+  .tag.status { border-color: #2e7d32; color: #2e7d32; background: #eef7ee; }
+  .tag.tactic { border-color: #5b7fa6; color: #2f4d6d; }
+  h2 { font-size: 17px; margin: 28px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .chain { border: 1px solid #ddd; padding: 12px 16px; font-size: 14px; background: #fafafa; }
+  .chain .arrow { color: #888; padding: 0 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid #e3e3e3; text-align: left; padding: 6px 8px; vertical-align: top; }
+  th { width: 180px; color: #606770; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; background: #f2f2f2; padding: 0 4px; border-radius: 3px; word-break: break-all; }
+  .note { font-size: 13px; color: #606770; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; font-size: 14.5px; }
+  a { color: #1a5fb4; }
+  .footer { margin-top: 40px; border-top: 1px solid #ddd; font-size: 12.5px; color: #888; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b>Jawfish Lab.</b> / TTP Watch</div>
+  <nav>
+    <a href="index.html">一覧</a>
+    <a href="matrix.html">ATT&amp;CK マトリックス</a>
+    <a href="reports.html">統合レポート</a>
+    <a href="about.html">方法について</a>
+  </nav>
+
+  <h1>Device Code Phishing — 正規の承認から不正デバイス登録と PRT へ</h1>
+  <div class="meta">
+    観測: 2026年11月を通じて（キャンペーンは継続中と記載）　報告: 2026-12-03　取り込み: 2026-12-04<br>
+    情報源: Huntress ブログ（一次情報）、BleepingComputer 記事（二次報道）<br>
+    <span class="tag status">分析済み（二次報道と一致）</span>
+    <span class="tag">Huntress</span>
+    <span class="tag">ROADtools（公開ツールの悪用）</span>
+    <span class="tag">GraphSpy（Operation C）</span>
+    <span class="tag">Entra ID</span>
+    <span class="tag">Microsoft 365</span>
+  </div>
+
+  <h2>手順の流れ</h2>
+  <div class="chain">
+    デバイスコードのルアー <span class="arrow">→</span> 被害者が正規ページでコードを入力・承認 <span class="arrow">→</span> 攻撃者がトークンをデバイス登録サービスで即座に償還 <span class="arrow">→</span> 被害者テナントに自分のデバイスを登録し PRT を取得 <span class="arrow">→</span> Microsoft 365 リソースへ SSO でアクセス
+  </div>
+
+  <h2>要約</h2>
+  <p>Huntress が追跡する、進行中のデバイスコード・フィッシングキャンペーン。被害者に Microsoft の正規サインインページで攻撃者のデバイスコードを入力・承認させ、Microsoft Authentication Broker 向けのアクセストークンとリフレッシュトークンを得ると、攻撃者は即座にそれをデバイス登録サービスで償還し、被害者テナントに自分の Windows デバイスを登録して Primary Refresh Token（PRT）を得る。PRT はパスワードで得たトークンではないため、パスワードリセットでは無効化されず、「登録済みデバイス必須」の条件付きアクセスも満たしてしまう。恒久化の本体はマルウェアではなくテナント内のデバイス登録そのものなので、対処の順序はパスワードリセットではなく、デバイス削除→セッション失効→資格情報リセットになる。</p>
+  <p>2026年11月だけで468件の登録、326 ID、305組織（いずれも Huntress の顧客テレメトリ内）。デバイス名の大半は <code>MH-</code>＋16桁の大文字16進という型で、対象デバイスは ROADtools のデフォルトである Windows ビルド 10.0.19041.928 を報告し、ハードウェア識別子を持たなかったため、横断ハンティングが可能な形で残った。Huntress はインフラと手口から3つのオペレーションに分け、名前のあるアクターへの帰属はしていない。</p>
+
+  <h2>観測・推論・仮説</h2>
+  <table>
+    <tr><th>観測（一次情報）</th><td>
+      <ul>
+        <li>規模（Huntress の顧客テレメトリ内、2026年11月）: 不正なデバイス登録468件、侵害された ID 326件、影響組織305件。攻撃者は平日に活動し、週末の登録はごく少ない。最初の2週間の平日だけで276件の登録が168組織で発生した（この内訳の数値は BleepingComputer の報道による。Huntress 本文には Figure 1 の図中に示されるのみで、本文の明記はない）</li>
+        <li>デバイスの型: 名前は <code>MH-</code> の後に16桁の大文字16進文字（例 <code>MH-51FB898341CEA47A</code>）。全件が Entra ID に参加（join）し、Windows ビルド 10.0.19041.928 を報告した。このビルドは公開ツールキット ROADtools にハードコードされたデフォルトで、Windows 10 バージョン2004に相当し、2021年に Microsoft のサービスイングを終了しているため、正規のパッチ適用済みマシンがこのビルドを報告することはない。全件、ハードウェア識別子がなかった</li>
+        <li>名前の再利用: <code>MH-</code> 名46件が複数の組織で登録され、同じ名前が無関係な組織に現れる。<code>MH-51FB898341CEA47A</code> は24組織で10日間使われた。名前の生成方法や再利用の理由は Huntress にも分かっていない</li>
+        <li>攻撃チェーン: 被害者はデバイスコード認証フローに誘導され（ルアーは Adobe で保護された秘密保持契約書を装うものが確認されている）、Microsoft の正規ページでコードを入力して承認すると、Microsoft Authentication Broker アプリ向けのアクセス／リフレッシュトークンが攻撃者に渡る。攻撃者は即座にそのトークンをデバイス登録サービスに対して償還し、不正デバイスを登録して PRT を得る。PRT は被害者の Microsoft 365 アプリへの SSO を可能にし、パスワードリセット後も動き続ける。Microsoft がパスワード変更で PRT を無効化するのはトークンがパスワードで得られた場合だけで、今回はフィッシングで得たトークン由来のため無効化されない。PRT は「登録済みデバイスを要求する」条件付きアクセス ポリシーも満たし得る。アクセスを断つにはデバイスの削除が必要で、Huntress の推奨順序は、デバイス削除→ユーザーのセッション失効→資格情報リセット</li>
+        <li>サインインの様相: 侵害されたアカウントの大多数で、コールバックプロキシとしてフラグされた住宅用プロキシ IP からのサインイン成功が確認された。デバイスコードのサインインは Microsoft Authentication Broker 経由で、主に米国と英国の住宅・業務用ブロードバンドから。IP の多くは商用住宅プロキシ網（DataImpulse、Oxylabs、NodeMaven、IPRoyal、Shifter）に属し、1つの IP が使われた被害者は最大2件までだったため、IP ブロックリストは効かないと Huntress は述べる</li>
+        <li>ログ上の並び（Huntress が分析した1件の侵入）: 対話型サインインの最初の2件で、被害者が Microsoft Authentication Broker にサインインしようとしていることを示す CMSI 割り込みエラー <code>AADSTS50199</code> が出る。続いて攻撃者がトークンを償還し、非対話型ログではサインインが新しい IP（ポーランド）と新しい場所、自動化されたユーザーエージェント（python-requests）に移る。その後、新しい PRT で Azure Active Directory と Microsoft Office にログインし、OneDrive、SharePoint、Exchange 等へアクセスした</li>
+        <li>スクリプト化されたバックエンド: 攻撃者は悪性の Python スクリプトでもサインインし、ユーザーエージェントは <code>python-requests/2.32.5</code>、接続元はデータセンター IP。直近の期間は一度に1つの IP を使い、数日ごとに切り替えていた。5つの IP（181.214.147.42、92.62.251.249、37.252.11.196、146.103.38.149、193.109.193.166）の使用順・ホスティング・日数・アカウント数・組織数は一次情報の表に整理されている。この5 IP 合計で361アカウント／337組織に対してサインイン（試行含む）があり、成功197件に対して失敗1,186件。成功セッションのうち38件で追加の <code>DESKTOP-</code> デバイスが登録され、71件で他の不審なサインイン活動があった。リースの経緯（10月7日に同じ秒に割り当てられた2ブロック、11月9日朝のリース終了と2時間以内の次 IP への切り替え）から、IP とホスティングをローテーションする計画性がうかがえるが、そのホスティング顧客が攻撃者本人か再販業者かは分からない</li>
+        <li>Defender の観測: <code>MH-</code> デバイスがあった組織のうち Huntress に Defender が接続されていたのは36組織で、被害者47件中25件で Defender がインシデントを上げた。タイトルは全件「User session compromised by device code phishing (attack disruption)」で重要度は高、attack disruption によりアカウントの自動封じ込め（無効化やセッション失効）が行われた。全インシデントに「Suspicious Entra device join or registration」のアラートが含まれ、5件には「Possible use of a stolen session cookie」もあった。ある事例ではデバイス登録（02:39:15 UTC）の約5分後に Defender がインシデントを上げている。執筆時点で Microsoft はどのインシデントも分類（classification）を付けていない</li>
+        <li>3つのオペレーション（Huntress のグルーピング）:
+          <ul>
+            <li>Operation A: <code>MH-</code>＋16桁16進と、一部の <code>DESKTOP-</code>＋8文字。ROADtools のビルドを使い、スクリプトサインインは python-requests/2.32.5。住宅プロキシ経由のデバイスコード・フィッシングと、両方のデバイス集合に同じ10分以内に使われたローテーションするデータセンター IP が結びつき。確度は <code>MH-</code> が高、<code>DESKTOP-</code> 側は中程度</li>
+            <li>Operation B: 被害者のユーザー名＋メールドメインで名付けたデバイスの後に、<code>DESKTOP-</code>＋6文字（ROADtools のデフォルト8文字ではない）の2台目を登録。同じ13アカウントで、2台目は28分以内（大半は1分以内）。ユーザー名で名付けたデバイスの半数超ではサインインが Linux 上のヘッドレス Chrome からで、2台目のビルドは 10.0.19045.2006、スクリプトは python-requests/2.34.2。独自のスクリプト用 IP を持ち、確度は高</li>
+            <li>Operation C: <code>Device-</code>＋8桁16進と、公開ツール GraphSpy のデフォルト名 <code>GraphSpy-Device</code>。ビルドは 10.0.26100 で、サインインは住宅プロキシではなくデータセンター IP から。他のグループと共有インフラはなく、確度は低（手口が似ているだけ）</li>
+          </ul>
+        </li>
+        <li>ツールの指紋: ROADtools はデフォルトでビルド 10.0.19041.928 を報告し、名前は <code>DESKTOP-</code>＋8文字（大文字と数字のランダムで、16進ではない）、ユーザーエージェントは <code>Dsreg/10.0 (Windows 10.0.19041.928)</code>。<code>MH-</code> の運用者はビルドをそのままに名前だけを変えており、この変更は意図的なものと Huntress は見ている</li>
+        <li>帰属: いずれのオペレーションも、名前のあるアクターには結びつけられていない。同じチェーン（デバイスコード→デバイス登録→PRT）は Microsoft が2025年2月に Storm-2372 について文書化し、Unit 42 も同じビルドと python-requests による ROADtools 登録を文書化している。ただし ROADtools も GraphSpy も公開ツールのため、デフォルト値の重なりだけではこのキャンペーンを Storm-2372 等に確定的には結びつけられない、と Huntress は明記する</li>
+      </ul>
+    </td></tr>
+    <tr><th>推論</th><td>
+      <ul>
+        <li>こちらの推論: 攻撃者の目的は OneDrive、SharePoint、Exchange 等の企業リソースからのデータ窃取にある、という見立ては BleepingComputer の要約の言い回しに由来する。一次情報の Huntress は当該リソースへのアクセスの観測までで、目的をデータ窃取と評価する明示文はない。アクセスの事実から目的を推すのはこちらの推論として扱い、窃取の成否と量は未確認のままである</li>
+        <li>こちらの推論: このキャンペーンの防御上の肝は、永続化がエンドポイントではなく ID 基盤の側にあることにある。端末の駆除やパスワードリセットという通常の初動では断ち切れず、Entra のデバイス一覧こそが「感染端末の一覧」に当たる。初動手順書で資格情報リセットを先に置いている組織ほど、順序の入れ替えが必要になる</li>
+        <li>こちらの推論: 攻撃側の型（名前の規則、古いビルド、ハードウェア識別子の欠落）がここまで均一に残ったのは、規模を優先して運用を自動化した代償と読める。検知側にとっては、振る舞いの複雑さではなく「登録イベントの属性の不自然さ」で拾える、比較的恵まれたキャンペーンである。逆に言えば、この型を変えられたら同じ手口でも発見は一段難しくなる</li>
+      </ul>
+    </td></tr>
+    <tr><th>仮説（未確認）</th><td>
+      <ul>
+        <li>Operation A／B／C が同一主体か別主体かは未確定（C は手口の類似のみ）。3つを1つのキャンペーンとして数えるのは Huntress のテレメトリ上の括りである</li>
+        <li>データ窃取の成否と量は未確認。観測されたのはリソースへのアクセスまで</li>
+        <li>キャンペーンは継続中とされ、今後も登録が増える可能性がある（305組織という数も Huntress の顧客範囲内の観測値で、全体像ではない）</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>ATT&amp;CK タグ（後付け・暫定）</h2>
+  <p class="note">一次情報に Huntress 自身の ATT&amp;CK 対応表があるため、それをそのまま土台にした。</p>
+  <p>
+    <span class="tag tactic">Resource Development</span><span class="tag tactic">Initial Access</span><span class="tag tactic">Persistence</span><span class="tag tactic">Defense Evasion</span><span class="tag tactic">Credential Access</span><span class="tag tactic">Lateral Movement</span><span class="tag tactic">Command and Control</span>
+  </p>
+  <ul>
+    <li>T1583 Acquire Infrastructure（数日ごとに切り替えるデータセンター IP 5件のローテーション基盤）</li>
+    <li>T1588.002 Obtain Capabilities: Tool（公開ツール ROADtools の取得と悪用）</li>
+    <li>T1566 Phishing（Adobe 保護の NDA を装うデバイスコード・ルアー）</li>
+    <li>T1684.001 Social Engineering: Impersonation（Microsoft と Adobe のブランドと実在の送信者名の詐称）</li>
+    <li>T1528 Steal Application Access Token（デバイスコード承認による Authentication Broker のアクセス／リフレッシュトークンの取得）</li>
+    <li>T1078.004 Valid Accounts: Cloud Accounts（侵害したクラウド ID そのものでの活動。監査ログ上は正規のユーザー操作に見える）</li>
+    <li>T1098.005 Account Manipulation: Device Registration（不正デバイス登録による PRT の確保と、パスワードリセットを生き延びる永続化）</li>
+    <li>T1550.001 Use Alternate Authentication Material: Application Access Token（盗んだトークンの即時償還と、PRT による各リソースへのアクセス）</li>
+    <li>T1090.002 Proxy: External Proxy（住宅・コールバックプロキシ経由の認証トラフィック）</li>
+  </ul>
+
+  <h2>検知</h2>
+  <table>
+    <tr><th>ソース記載</th><td>
+      <p class="note">Huntress の「What to do」に基づく。</p>
+      <ul>
+        <li>ハント: Entra サインインログ（対話型・非対話型）で不審なデバイスコード認証を探す。非対話型では、通常のユーザーエージェントから <code>node</code> や <code>python-requests</code> のようなプログラム的なユーザーエージェントへの切り替わりが手がかりになる。不審なセッション ID を追うのが最も簡単な追跡方法</li>
+        <li>ハント: Entra 監査ログで、デバイス名が <code>MH-</code>＋16桁16進に一致する登録、またはビルドが 10.0.19041.928、10.0.19045.2006、10.0.19045.0、10.0.26100 でハードウェア識別子がない登録を探す</li>
+        <li>ハント: 一次情報に挙がった5つのデータセンター IP からのサインインを探す</li>
+        <li>ハント: 侵害された ID の登録済みデバイスと MFA 手段を監査し、見覚えのないものを除去する。不審な受信トレイルールも監査する</li>
+        <li>見つけた場合の順序: Entra ID でデバイスを削除→ユーザーのセッションを失効→資格情報をリセット</li>
+        <li>予防（一次情報の Prevention と、BleepingComputer 経由の Microsoft 推奨）: デバイスを登録・参加できるユーザーの制限と台数制限、デバイス登録時の MFA 要求、条件付きアクセスでのデバイスコード認証フローのブロック（不要な組織では Microsoft も推奨）、管理・準拠デバイスの要求、リスクベースの条件付きアクセス</li>
+        <li>IOC: デバイス名パターン <code>^MH-[0-9A-F]{16}$</code>、データセンター IP 5件、ユーザーエージェント文字列群（python-requests 系、Dsreg/10.0 系、HeadlessChrome 系等）、複数組織で観測された <code>MH-</code> デバイス名の一覧（一次情報の IOC 表）</li>
+      </ul>
+    </td></tr>
+    <tr><th>導いた観点（推論）</th><td>
+      <ul>
+        <li>「パスワードをリセットしたのにアクセスが続く」という報告は、この手口では異常ではなく想定内の帰結である。ID 侵害の初動チェックリストに「登録済みデバイスの棚卸し」を資格情報リセットより前に置くかどうかが、そのまま被害の長さに効く</li>
+        <li>デバイス登録イベントは、名前・ビルド・ハードウェア識別子の有無という属性の組み合わせで見るのがよい。とりわけ「サービスイング終了済みの古いビルド＋ハードウェア識別子なし」は、正規利用ではほぼ現れない組み合わせとして単独でも強い</li>
+        <li>Defender のインシデントが出たのは被害者の半数程度（接続済み組織に限れば25／47）で、しかも自動封じ込めはアカウント側の措置に留まる。デバイス削除という決定打は ID ログ側にしかない、という一次情報の対比は、検知製品の有無と初動の完全性が別物であることを示す</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>裏付け</h2>
+  <ul>
+    <li>BleepingComputer（2026-12-03）: Huntress の調査を二次報道。数値（468登録、326 ID、305組織、最初の2週間で276件／168組織、46のデバイス名、最大24組織・10日間）は一次情報と一致。対処（デバイス削除が先）と Microsoft のデバイスコード認証ブロック推奨も併記</li>
+  </ul>
+  <p>本基盤で ID 基盤を対象にしたレコードはこれが初めて。</p>
+
+  <h2>出典</h2>
+  <ul>
+    <li>一次情報: Huntress ブログ（2026-12-03）: <a href="https://www.huntress.com/blog/device-code-phishing-m365-registrations">huntress.com/blog/device-code-phishing-m365-registrations</a></li>
+    <li>取り込み経路: BleepingComputer の記事へのリンクを含む X 投稿 @BleepinComputer（2026-12-03）: <a href="https://x.com/bleepincomputer/status/2128493166189818153">x.com/bleepincomputer/status/2128493166189818153</a></li>
+  </ul>
+  <p class="note">確度について: Huntress の一次レポートを精読し、BleepingComputer の二次報道とも一致した記録です。数値はいずれも Huntress の顧客テレメトリ内の観測値です。</p>
+
+  <div class="footer">TTP Watch — Jawfish Lab.</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TTP Watch | Jawfish Lab.</title>
+<style>
+  body { font-family: "Optimistic AI VF", system-ui, sans-serif; margin: 0; background: #fff; color: #1c1e21; line-height: 1.7; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 64px; }
+  .site { font-size: 13px; color: #606770; border-bottom: 2px solid #1c1e21; padding-bottom: 8px; }
+  .site b { color: #1c1e21; }
+  h1 { font-size: 24px; margin: 20px 0 4px; }
+  .sub { color: #606770; font-size: 14px; margin-bottom: 20px; }
+  nav { font-size: 13.5px; margin: 12px 0 24px; }
+  nav a { margin-right: 16px; }
+  .rec { border-bottom: 1px solid #e3e3e3; padding: 14px 0; }
+  .rec .date { font-size: 12.5px; color: #888; }
+  .rec .title { font-size: 16.5px; font-weight: 600; }
+  .rec .sum { font-size: 14px; color: #333; margin: 4px 0; }
+  .tag { display: inline-block; font-size: 12px; border: 1px solid #999; border-radius: 999px; padding: 1px 9px; margin: 2px 3px 2px 0; color: #333; }
+  .tag.status { border-color: #2e7d32; color: #2e7d32; background: #eef7ee; }
+  .tag.tactic { border-color: #5b7fa6; color: #2f4d6d; }
+  .note { font-size: 13px; color: #606770; background: #fafafa; border: 1px solid #ddd; padding: 10px 14px; }
+  a { color: #1a5fb4; }
+  .footer { margin-top: 40px; border-top: 1px solid #ddd; font-size: 12.5px; color: #888; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b>Jawfish Lab.</b> / TTP Watch</div>
+  <h1>TTP Watch</h1>
+  <div class="sub">海外の一次情報を読み解き、攻撃手順（TTPs）を観測・推論・仮説に分けて蓄積します。</div>
+  <nav>
+    <a href="index.html">一覧</a>
+    <a href="matrix.html">ATT&amp;CK マトリックス</a>
+    <a href="reports.html">統合レポート</a>
+    <a href="about.html">方法について</a>
+  </nav>
+
+  <div class="rec">
+    <div class="date">報告日 2026-12-03 / 取り込み 2026-12-04</div>
+    <div class="title"><a href="record-olympic-rat.html">Olympic RAT — エクスプローラーのアドレスバーを使う ClickFix とブラウザキャッシュ・スマグリング</a></div>
+    <div class="sum">偽ポータルのポップアップが「ファイルパス」をエクスプローラーのアドレスバーに貼らせて PowerShell を実行させる。ペイロードはブラウザキャッシュから復元され、PowerShell はネットワークリクエストを一切せずに Stage 1 を組み上げる。</div>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Unit 42</span>
+    <span class="tag">Olympic RAT</span>
+    <span class="tag">ClickFix</span>
+    <span class="tag tactic">Execution</span>
+    <span class="tag tactic">Defense Evasion</span>
+  </div>
+
+  <div class="rec">
+    <div class="date">報告日 2026-12-03 / 取り込み 2026-12-04</div>
+    <div class="title"><a href="record-device-code-phishing.html">Device Code Phishing — 正規の承認から不正デバイス登録と PRT へ</a></div>
+    <div class="sum">被害者が Microsoft の正規ページでデバイスコードを入力・承認すると、攻撃者はトークンを即座にデバイス登録サービスで償還し、被害者テナントに自分のデバイスを登録して Primary Refresh Token（PRT）を得る。パスワードリセットでは無効化されない、ID 側の永続化。2026年11月だけで468件の登録、326 ID、305組織（Huntress の顧客テレメトリ内）。</div>
+    <span class="tag status">分析済み（二次報道と一致）</span>
+    <span class="tag">Huntress</span>
+    <span class="tag">ROADtools 悪用</span>
+    <span class="tag">Entra ID</span>
+    <span class="tag tactic">Credential Access</span>
+    <span class="tag tactic">Persistence</span>
+  </div>
+
+  <div class="rec">
+    <div class="date">報告日 2026-12-03 / 取り込み 2026-12-03</div>
+    <div class="title"><a href="record-patchwork-badnews.html">Patchwork／BADNEWS — 公開状態だったワークスペースから辿るフィッシングキャンペーン</a></div>
+    <div class="sum">インド系 APT「Patchwork」の作業環境がオープンディレクトリとして公開状態になっていた2件のワークスペースを Group-IB が発見。侵害済みメールボックスと本物の内部文書を使い、パスワード付き RAR 内の LNK → 難読化 PowerShell → DLL サイドローディングで BADNEWS をメモリ内だけで実行する。</div>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Group-IB</span>
+    <span class="tag">Patchwork</span>
+    <span class="tag">BADNEWS</span>
+    <span class="tag tactic">Initial Access</span>
+    <span class="tag tactic">Defense Evasion</span>
+  </div>
+
+  <div class="rec">
+    <div class="date">報告日 2026-12-02 / 取り込み 2026-12-03</div>
+    <div class="title"><a href="record-neural-override.html">Neural Override RAT — LLM が次の攻撃を決める自律型 Telegram RAT</a></div>
+    <div class="sum">300秒ごとにホスト情報を OpenRouter の LLM に送り、返ってきた JSON 計画をそのまま実行するオートパイロットを持つ Python 製 RAT。機能は1か月で8→61に膨らんだが、約3分の2はスタブか LLM 丸投げで、実際に動くのはランサムウェアや永続化などの古典機能。SCADA 攻撃の呼び出し口はあるが実モジュールは未発見。</div>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Unit 42</span>
+    <span class="tag">Neural Override</span>
+    <span class="tag">Telegram C2</span>
+    <span class="tag">LLM autopilot</span>
+    <span class="tag tactic">Command and Control</span>
+    <span class="tag tactic">Impact</span>
+  </div>
+
+  <div class="rec">
+    <div class="date">報告日 2026-12-02 / 取り込み 2026-12-03</div>
+    <div class="title"><a href="record-xise-rat.html">XiSe RAT — ディスクイメージ経由のDLLサイドロードとステガノグラフィ、正規RMMの悪用</a></div>
+    <div class="sum">.img のマウントで Mark-of-the-Web を回避し、正規の署名付きEXEのサイドロード、PNGの赤チャネルに隠したシェルコードを経て RAT をメモリ内で実行。数秒以内に正規の ManageEngine RMM を攻撃者の設定で導入する。</div>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Unit 42</span>
+    <span class="tag">XiSe RAT</span>
+    <span class="tag">ManageEngine（RMM悪用）</span>
+    <span class="tag tactic">Defense Evasion</span>
+    <span class="tag tactic">Command and Control</span>
+  </div>
+
+  <div class="rec">
+    <div class="date">報告日 2026-11-26 / 取り込み 2026-12-04</div>
+    <div class="title"><a href="record-miou-beretta.html">偽 MCP サーバーと Beretta スティーラ — GitHub 検索を操作して AI エージェント経由で配る暗号資産窃取（オペレーション MIOU）</a></div>
+    <div class="sum">暗号資産取引所の MCP サーバーを装い、利用者が git clone して AI コーディングエージェントに設定すると、起動時のデコレータが最初のツール呼び出しより前に暗号化ペイロードを取得する。展開されるのは未報告のプライベートスティーラ Beretta と、コピーした暗号資産アドレスを差し替えるクリッパー。配布側はファームアカウント1,222件と約27分ごとの自動コミットで GitHub 検索の上位を製造していた。</div>
+    <span class="tag status">分析済み（二次報道と一致）</span>
+    <span class="tag">Apiiro</span>
+    <span class="tag">Beretta</span>
+    <span class="tag">悪性 MCP サーバー</span>
+    <span class="tag tactic">Initial Access</span>
+    <span class="tag tactic">Credential Access</span>
+  </div>
+
+  <div class="rec">
+    <div class="date">報告日 2026-06-29 / 取り込み 2026-12-04</div>
+    <div class="title"><a href="record-dfir-bumblebee-akira.html">Bumblebee／AdaptixC2 から Akira へ — トロイ化インストーラから始まるランサムウェア侵入事例</a></div>
+    <div class="sum">Bing 検索の SEO ポイズニングでトロイ化 MSI を IT 管理者に実行させ、DLL サイドローディングで Bumblebee、プロセス注入で AdaptixC2 の第2の C2 へ。wbadmin で ntds.dit を抜き、Veeam や LSASS から資格情報を集め、逆向き SSH トンネルと FileZilla の SFTP で約77GB を持ち出して、初回アクセスから約44時間後に Akira を展開した。</div>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">The DFIR Report</span>
+    <span class="tag">Bumblebee</span>
+    <span class="tag">AdaptixC2</span>
+    <span class="tag">Akira</span>
+    <span class="tag tactic">Credential Access</span>
+    <span class="tag tactic">Impact</span>
+  </div>
+
+  <p class="note">掲載されるのは、一次情報の精読に加えて機械チェックと独立レビューを通し、人間が承認したレコードだけです。各レコードでは観測・推論・仮説を分けて表示し、確度ステータスもそのまま出します。詳しくは<a href="about.html">方法について</a>をご覧ください。</p>
+
+  <div class="footer">TTP Watch — Jawfish Lab.</div>
+</div>
+</body>
+</html>

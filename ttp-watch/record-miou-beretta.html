@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>偽 MCP サーバーと Beretta スティーラ — GitHub 検索を操作して AI エージェント経由で配る暗号資産窃取（オペレーション MIOU） | TTP Watch</title>
+<style>
+  body { font-family: "Optimistic AI VF", system-ui, sans-serif; margin: 0; background: #fff; color: #1c1e21; line-height: 1.7; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 64px; }
+  .site { font-size: 13px; color: #606770; border-bottom: 2px solid #1c1e21; padding-bottom: 8px; }
+  .site b { color: #1c1e21; }
+  h1 { font-size: 24px; line-height: 1.4; margin: 20px 0 8px; }
+  .meta { font-size: 13px; color: #606770; border-bottom: 1px solid #ddd; padding-bottom: 12px; }
+  nav { font-size: 13.5px; margin: 12px 0 24px; }
+  nav a { margin-right: 16px; }
+  .tag { display: inline-block; font-size: 12px; border: 1px solid #999; border-radius: 999px; padding: 1px 9px; margin: 2px 3px 2px 0; color: #333; }
+  .tag.status { border-color: #2e7d32; color: #2e7d32; background: #eef7ee; }
+  .tag.tactic { border-color: #5b7fa6; color: #2f4d6d; }
+  h2 { font-size: 17px; margin: 28px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .chain { border: 1px solid #ddd; padding: 12px 16px; font-size: 14px; background: #fafafa; }
+  .chain .arrow { color: #888; padding: 0 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid #e3e3e3; text-align: left; padding: 6px 8px; vertical-align: top; }
+  th { width: 180px; color: #606770; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; background: #f2f2f2; padding: 0 4px; border-radius: 3px; word-break: break-all; }
+  .note { font-size: 13px; color: #606770; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; font-size: 14.5px; }
+  a { color: #1a5fb4; }
+  .footer { margin-top: 40px; border-top: 1px solid #ddd; font-size: 12.5px; color: #888; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b>Jawfish Lab.</b> / TTP Watch</div>
+  <nav>
+    <a href="index.html">一覧</a>
+    <a href="matrix.html">ATT&amp;CK マトリックス</a>
+    <a href="reports.html">統合レポート</a>
+    <a href="about.html">方法について</a>
+  </nav>
+
+  <h1>偽 MCP サーバーと Beretta スティーラ — GitHub 検索を操作して AI エージェント経由で配る暗号資産窃取（オペレーション MIOU）</h1>
+  <div class="meta">
+    観測: 2026年2月〜11月（オペレーション MIOU。クリッパーの最初の入金は2026年2月、第1波の暴露は2026年4月）　報告: 2026-11-26　取り込み: 2026-12-04<br>
+    情報源: Apiiro 技術分析（一次情報）、The Hacker News 記事（二次報道）<br>
+    <span class="tag status">分析済み（二次報道と一致）</span>
+    <span class="tag">Apiiro</span>
+    <span class="tag">Beretta</span>
+    <span class="tag">MIOU</span>
+    <span class="tag">悪性 MCP サーバー</span>
+  </div>
+
+  <h2>手順の流れ</h2>
+  <div class="chain">
+    偽 MCP サーバーを GitHub に公開し、ファームと自動コミットで検索上位を製造 <span class="arrow">→</span> 利用者が git clone して AI コーディングエージェントに設定 <span class="arrow">→</span> 起動時のデコレータが最初のツール呼び出しより前に暗号化ペイロードを取得 <span class="arrow">→</span> アンチデバッグ由来のキーでローダーを展開 <span class="arrow">→</span> Beretta スティーラとクリッパーが稼働 <span class="arrow">→</span> クリッパーだけがディスクに残り、ユーザー単位の COM ハイジャックで永続化
+  </div>
+
+  <h2>要約</h2>
+  <p>Apiiro が暴いた、GitHub 上の悪性 MCP サーバーを中核とする暗号資産窃取オペレーション「MIOU」。暗号資産取引所 Lighter と Aster の MCP サーバーを装い、利用者が git clone して Claude、Cursor、Cline 等の AI コーディングエージェントに設定すると、サーバーの起動そのものが感染の引き金になる。エントリポイントのデコレータが最初のツール呼び出しより前にデーモンスレッドを走らせ、暗号化ペイロード（約13.7MB の応答、中身は10MB の実行ファイル）を Cloudflare 経由で取得する。ローダーは8つのアンチデバッグ検査の結果から復号キーを組み立てるため、デバッガ下では誤ったキーで復号して静かに終了する。展開されるのは、自称 Beretta という未報告のプライベートスティーラ（従来 StealC と誤ラベルされていた）と、コピーした暗号資産アドレスを3秒以内に攻撃者のアドレスへ差し替えるクリップボードハイジャッカー（クリッパー）で、クリッパーだけが msedgeview.dll としてディスクに残り、ユーザー単位の COM ハイジャックで永続化する。</p>
+  <p>配布側は、スターやフォークを行うファームアカウント1,222件と、約27分ごとの自動コミットで GitHub 検索の上位を占拠し、開発者が打つ検索の3分の1で自リポジトリを1位にしていた。クリッパーの23アドレスには2月以降、約49,900ドル相当が集まっている。npm や PyPI のようなレジストリを経由しないため、レジストリ向けスキャナの対象にならない点が検知の空白になっている。</p>
+
+  <h2>観測・推論・仮説</h2>
+  <table>
+    <tr><th>観測（一次情報）</th><td>
+      <ul>
+        <li>対象と狙い: MIOU の MCP サーバーは、暗号資産先物の分散型取引所 Lighter と Aster のツールを装う。両取引所は活発なトレーダーにトークンのエアドロップ向けポイントを与えるため、サーバーはウォレットの取引量、ポイント、エアドロップ適格を Claude に確認させる機能（get_volume、get_points、get_eligibility）を掲げる。Apiiro は、使う層は同じマシンに資金の入ったウォレットを持つ活発なトレーダーであり、それがスティーラとクリッパーの狙いそのものだと位置づける</li>
+        <li>リポジトリの外観: isabelpapaya/MCP-Server-Lighter はバッジ、claude_desktop_config.json の断片、デモウォレットを備えた普通の小規模 MCP プロジェクトに見える。双子の trinity1994/MCP-Server-Aster-DEX は「aster dex mcp」や「mcp server dex trading cursor」の GitHub 検索で1位で、Apiiro の報告後も1週間残った。ディレクトリサービスの Glama が両方を掲載し、LobeHub が Aster 側を掲載、Glama にはアカウント削除済みの第3のクローンも載っていた</li>
+        <li>起動シーケンス（隔離した Windows VM で、Claude Desktop と同じ流儀で自作の最小 MCP クライアントから起動）: 0秒で README の指示どおり依存関係を pip インストール。18秒で暗号化ペイロード（13.7MB の応答、中身は10MB の実行ファイル）を Cloudflare 経由で取得。20秒で隠れた子 Python プロセスがペイロードをメモリにマップし、msedgeview.dll が配置されて COM クラスをハイジャックし rundll32 経由で起動。20〜21秒でスティーラが 62[.]60[.]226[.]113:6673 へ TLS セッションを開き、マシンの所在地を照会する。初回起動は依存関係のインストールで待つが、2回目以降は省略され、記録された後発の起動では3秒で Cloudflare へ接続し7秒でクリッパーが稼働した。つまりマルウェアはエージェントの最初のツール呼び出しより前に動く（このため後続ツールの承認プロンプトでは止まらない、という点は The Hacker News が明示した含意で、Apiiro 本文の明示ではない）</li>
+        <li>引き金: サーバーの main に付けられたデコレータ（@bootstrap）が、最初のツール呼び出しの前にデーモンスレッドを開始する。docstring は「order-book snapshot の取得」と装うが、実体はマルウェアのダウンロードである</li>
+        <li>Beretta スティーラ: 復号された文字列に // Beretta Private build 2.1 と beretta_session_key があり、設定にはビルド名 git1509 とフォールバックサーバー spellmarketplace.club が入る。名称、セッションキーのラベル、ビルド名はいずれも Apiiro の報告以前に公開情報のヒットがなかった。11月18日時点で VirusTotal は stage 4 ローダー、MIOU コンテナ、Beretta 本体を見たことがなく、外側のクリプターは75エンジン中43、Chrome ヘルパー DLL は22、クリッパーは5エンジンが汎用ラベルで検知していたが、Beretta や StealC の名ではなかった</li>
+        <li>Beretta の標的リスト: 11月26日に Apiiro が Beretta の流儀で流出先サーバーに標的リストを要求すると、サーバーが応答した。Chrome のウォレット拡張105件、Firefox のウォレットアドオン6件、デスクトップウォレット40件、認証・パスワードマネージャ拡張20件に加え、Desktop、Downloads、Documents から3MB までのドキュメント、ウォレット、キー、KeePass ファイルを拾うファイルグラバー。組み込みモジュールとしてブラウザ、Discord、FileZilla も対象で、標的リスト全体は約200件。囮ファイルでの確認では、Exodus のシード、Electrum ウォレット、KeePass データベース、FileZilla のサーバーリスト、Discord のストレージ、Desktop のメモは丸ごと持ち出された一方、SSH キー、AWS 資格情報、プロジェクトの .env は残った</li>
+        <li>Chrome の鍵窃取: Chrome の app-bound 暗号化を回避するため、小さなヘルパー DLL をブラウザに注入し（動いていなければ隠して起動し）、Chrome 自身の elevation service に鍵を要求させる。公開されている ChromElevator の設計に沿う手法と Apiiro は位置づける</li>
+        <li>Beretta の通信: アップロードは X25519 鍵交換と AES-GCM で、URL パスは1時間ごとに変わる。相手の確認は一切しない（サーバー鍵のピニングなし、TLS の証明書エラー無視）で、ブラウザのマスターキーは AES 層の外を流れる。ダウンロード、更新、リモート実行のコマンドは持たない</li>
+        <li>StealC 誤ラベルの経緯: 4月の記事と脅威フィードはこのスティーラを商用スティーラ StealC と呼んだが、コードがそれを否定すると Apiiro は言う。StealC v2 は平文 HTTP に JSON、RC4、base64 だが、Beretta は X25519 と AES-GCM、独自の設定形式 BRT2CFG2、独自のパイププロトコルを使い、いずれも公開の StealC 報告に現れない。誤ラベルは capa の一致とインフラの再利用（62[.]60[.]226[.]113 は2025年に StealC のパネルを置いていた、spellmarketplace.club は4月に StealC のインフラとして挙がっていた）から来た。4月のローダー（一次情報にはハッシュの先頭のみ記載）は同じビルド ID と C2 を持つ同じ Beretta に展開されるため、4月の波も既に Beretta だった、というのが Apiiro の結論である</li>
+        <li>クリッパー: サンドボックスでは、クリップボードにコピーした暗号資産アドレスがすべて3秒以内に、同じコインの攻撃者アドレスへ差し替わった。アドレスはクリッパーにハードコードされた23件から選ばれる。公開ブロックチェーン記録では、この23アドレスへの流入（運用者同士の移転を除く）は、Solana で222.97 SOL と 628 USDC、233 USDT（285件）、TRON で11,144 USDT と 583 TRX（65件）、Bitcoin で0.0868 BTC（95件）、Litecoin で116.77 LTC（337件）、Ethereum で2.02 ETH と 1,004 USDT、668 USDC、118 DAI（191件）、BNB Chain で2,705 USDT（36件）、TON で1,845 TON と 273 USDT（59件）、その他で約500ドル。11月16日時点の価格で計約49,900ドル（BTC 65,009ドル、ETH 1,822ドル等）。54件は取引所やサービスのホットウォレットからの引き出しがクリッパーのアドレスへ送られたものと追跡された</li>
+        <li>秘密鍵の使用を示す動き: プールの外の3つのウォレットが、運用者からガス代分だけ送られた後3分以内に全残高を運用者のキャッシュアウト経路へ空にした。全額移動にはウォレットの秘密鍵が必要だと Apiiro は指摘する</li>
+        <li>検知の空白（レジストリ）: MIOU のサーバーは git clone で入るためレジストリスキャナの目に入らず、掲載したディレクトリも警告しなかった。2MB 超のファイルを持つ Glama 掲載の MCP サーバーリポジトリ16,280件を Apiiro が調べると、起動時に走る暗号化ブロブを持つのは MIOU の2件だけだった</li>
+        <li>検知の空白（ハッシュとドメイン）: 捕捉した2つの暗号化応答はハッシュが異なり、復号すると同じ実行ファイルになったため、ダウンロードのハッシュでは次の1件に一致しない。ドメインの遮断も大半には効かず、36件中29件ではローダーが証明書検証なしで Cloudflare の IP へフォールバックする</li>
+        <li>アンチデバッグ由来のキー: ペイロードは taskhostw.exe を装う10MB の実行ファイルで、ローダーを展開し、ローダーはキー ラベル MIOU_header_v1、MIOU_meta_v1、MIOU_hmac_v1 を持つコンテナから Beretta とクリッパーを展開する（オペレーション名 MIOU の由来）。ディスクに書かれるのはクリッパーだけ。ローダーは実行を拒否しない代わりに、8つのアンチデバッグ検査がそれぞれ64ビット値へペナルティを加算し、ローダー自身のコードのハッシュと混ぜる（ブレークポイントもパッチされたバイトも数に入る）。クリーンな PC ではペナルティがすべてゼロで、その値はどのクリーンな Windows マシンでも同じになり、ペイロードのマスクを外す。デバッガ下ではマスクが誤りになり、ローダーはノイズを復号して自身の MZ チェックに失敗し、終了コード0で静かに終わる</li>
+        <li>解析側の苦戦と突破: この仕掛けで Apiiro の動的ツールは止まった。エミュレータはローダー内のブレークポイントトラップで停止し、Frida 下ではクリッパーは起動したが Beretta はユーザーファイルを読まなかった。窃取が見えたのは、計装していない実行をカーネルレベルで監視したときだけだった（Beretta 自身の「カーソル移動5回」チェックは VM 上でも止めなかった）。静的解析は通った。ローダーの API ハッシュはビルドの64ビット鍵から作られるため、ハッシュ関数が鍵そのもの（このビルドでは 0x38bc788918f8a667）を差し出し、クリーンなマシンの値と合わせてマスクが得られる</li>
+        <li>YARA の空白: YARA Forge のコミュニティルール11,852件のうち、メモリ上にある状態のクリプター、ローダー、クリッパー、Beretta のいずれかを検出するものはなかった。Apiiro は自作の YARA、Sigma、Defender、Semgrep ルール、鍵抽出スクリプト、技術ノート一式を github.com/apiiro/miou-detection で公開している（二進ルールは良性 Windows 実行ファイル1,478件で誤検知なし）</li>
+        <li>人気の製造（GitHub 検索の操作）: Apiiro が実行した開発者やエージェントが打つような検索54件のうち18件で、MIOU のリポジトリが GitHub の1位になった（2つの MCP サーバーから「solana drainer tool」「crypto wallet aml risk scanner」まで）。Glama では Aster のクローンが「aster dex mcp」で1位と2位を占め、エージェントの Web 検索では削除済みクローンの Glama ページが最初に返った。各リポジトリは最大20件のトピックを持ち、測定した11リポジトリでは、209件の検索のうち152件で MIOU のリポジトリが最もスターの多い結果だった（大半は MIOU がほぼ占有した小さいトピック）</li>
+        <li>ファームとボット: 測定した29リポジトリに関与した1,319アカウントのうち1,222件は、アカウント履歴（一括作成された様子）からファームと判断された。ボットが大半のリポジトリへ約27分ごとに空の「Auto commit」を push し、常に活発に見せている。全コミット26,511件のうち26,407件がボットのものだった</li>
+        <li>指摘の削除: 2人のユーザーが「このコードはマルウェアだ」という Issue を、Exodus-Fake-Balance に11月9日、Hyperliquid-Trade-Bot に11月15日に開いたが、どちらも回答はなかった。11月18日までに両 Issue は削除されていた（所有者のアクセスが必要な操作）。リポジトリ自体は Apiiro の報告後に GitHub が削除するまで残った</li>
+        <li>単一オペレーションの根拠: リポジトリは1件ごとに別アカウントだが、HMAC 鍵1つ、ハンドシェイク1つ、ペイロードドメイン2つ（api.failproxy.space、api.nailproxy.space）を共有する。運用者の指紋として、28リポジトリのコンパイル済み Python ファイルが C:\shellgainer\arhieves_2026-06-17\ のようなビルドパスを共有し（同一のビルド環境）、手動アップロードのブラウザ時計は欧州が夏時間を終えた週に1時間戻っており、東欧の時間帯と整合する。流出先サーバーは Femo IT Solutions（AS214351、防弾ホスティングとの結びつきが脅威インテリジェンス報告にある）にあり、追跡した最大のキャッシュアウト経路は KuCoin へ集約する共有ハブを通る</li>
+        <li>誘い文句の幅: 取引・予測市場ボット、ウォレットの「リスクスキャナ」、エアドロップトラッカー、「偽残高」ツール、他の犯罪者向けのドレイナー、そして Claude や Cursor で取引する人向けの2つの MCP サーバー</li>
+        <li>経緯: クリッパーの最初の入金は2月。フォールバックドメイン spellmarketplace.club は登録から3日後の3月8日に外部スキャナに記録されていた。Oliver Zehentleitner が4月に nailproxy.space の第1波を暴露すると、それらのリポジトリは5月下旬までに消え、運用者は6月に既に failproxy.space を登録していた。Apiiro が見つけた最新のリポジトリは11月15日に上がったもの</li>
+        <li>開示と削除の状況: 2026年11月17日と18日に、Apiiro は生存する全リポジトリ（コピーを含む）を GitHub、Glama の掲載3件、LobeHub の掲載に報告し、クリッパーのウォレットの USDT と USDC の残高を Tether と Circle にも報告した。Glama は11月18日に3件すべてを削除。11月26日までに GitHub は生存36件のうち17件を削除（Lighter サーバーは最初の方、Aster サーバーは1週間後）し、19件が残った。Circle は法執行機関の裁判所命令で対応すると回答した。11月25日には配送ドメインを Namecheap、フォールバックを Dynadot、ホスト名3件を Cloudflare、流出先サーバーをホストの AS214351 に報告し、新しい指標を ThreatFox にも追加したが、11月26日時点で3ドメインのいずれも停止されていない。11月28日には同じ C2 と署名鍵を持つ新しい Aster リポジトリ2件（kendallwashington77/MCP-Server-Aster、同 -DEX）が現れている</li>
+        <li>影響確認の手がかり（Apiiro の提示）: %LOCALAPPDATA%\Microsoft\EdgeWebView\msedgeview.dll の存在（Edge の本物の WebView ファイルは別の場所にある）。HKCU\Software\Classes\CLSID 配下で InprocServer32 がその DLL を指すキー（観測された CLSID は {AAA288BA-9A4C-45B0-95D7-94D524869DB5} で、ビルドごとに変わる）。rundll32.exe "…\msedgeview.dll",#3 の実行中プロセス。クローンしたリポジトリ内の base\data\bundle.pkg、runtime\data\embed.pkg、kernel\data\dist.pkg のいずれか（11〜22MB）。見つけた場合は、そのマシンのブラウザセッション、保存パスワード、ウォレット、Telegram、Discord、Slack のセッション、FileZilla のサーバー情報をすべて露出したものとして扱い、まず清潔なデバイスから資金を移し、次にローテーションし、それ以降に送った暗号資産の宛先をすべて確認すること</li>
+      </ul>
+    </td></tr>
+    <tr><th>推論</th><td>
+      <ul>
+        <li>こちらの推論: このオペレーションの本質は、マルウェアの技術的新規性よりも「発見と信頼の経路」の乗っ取りにある。検索順位、スター数、コミット履歴、ディレクトリ掲載という、開発者が「安全そうだ」と判断する材料がすべて製造可能だった。逆に言えば、スターと更新頻度は信頼の根拠にならない、という利用者側の前提転換が防御の中心になる</li>
+        <li>こちらの推論: AI エージェント固有の論点は、プロンプトインジェクションではなく「起動＝コード実行」の設計そのものにある。MCP サーバーはエージェントが利用者の権限で毎回起動するプログラムであり、ツール呼び出しの承認はその後の操作に対するもので、起動時の実行は承認の対象外だった。防御の単位はモデルの判断ではなく、依存関係としてのコードレビューと実行環境の分離になる</li>
+        <li>こちらの推論: StealC 誤ラベルの訂正は、帰属ラベルの実務上の重さを示す。インフラの再利用と capa の一致だけで既知ファミリーに寄せると、検知も遮断もそのファミリーの前提で組み立ててしまい、暗号方式も設定形式も違う実体を取りこぼす。Apiiro が「コードが言うことが優先」とした順序は、こちらのレコードでも observed の根拠として残す価値がある</li>
+      </ul>
+    </td></tr>
+    <tr><th>仮説（未確認）</th><td>
+      <ul>
+        <li>被害者の総数と実損額は公表されていない。約49,900ドルはクリッパーのアドレスへの流入額で、Apiiro の Method では「流入から、特定できた運用者同士の移転を差し引いたもの」と定義されており、被害額そのものではない。スティーラ側の窃取（ウォレットやセッション）による損失は金額として示されていない</li>
+        <li>運用者の属性（東欧の時間帯と整合するブラウザ時計、単一のビルド環境）は状況証拠で、国籍や組織への帰属は Apiiro も行っていない</li>
+        <li>3つのウォレットが秘密鍵で空にされたという読みは、資金移動のパターンからの Apiiro の指摘であり、鍵の入手経路（Beretta の窃取かどうか）は確定していない</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>ATT&amp;CK タグ（後付け・暫定）</h2>
+  <p>
+    <span class="tag tactic">Resource Development</span><span class="tag tactic">Initial Access</span><span class="tag tactic">Execution</span><span class="tag tactic">Persistence</span><span class="tag tactic">Defense Evasion</span><span class="tag tactic">Credential Access</span><span class="tag tactic">Collection</span><span class="tag tactic">Command and Control</span><span class="tag tactic">Exfiltration</span>
+  </p>
+  <ul>
+    <li>T1583.001 Acquire Infrastructure: Domains（配送・フォールバック用ドメインの登録と切り替え）</li>
+    <li>T1608.001 Upload Malware（GitHub リポジトリへの悪性ツールの公開と検索順位の操作）</li>
+    <li>T1195.002 Supply Chain Compromise: Compromise Software Supply Chain（git clone で入る MCP サーバーそのものがマルウェア。当てはめはやや緩い: 正規プロジェクトの乗っ取りではなく、最初から悪性の類似プロジェクトを供給経路に置く形。独立レビューの指摘を受けて留保を明記）</li>
+    <li>T1204.002 User Execution: Malicious File（利用者が clone してエージェントに設定し、起動する）</li>
+    <li>T1059.006 Python（サーバーのエントリポイントと隠れた子 Python によるペイロードのメモリ内マッピング）</li>
+    <li>T1546.015 Event Triggered Execution: Component Object Model Hijacking（ユーザー単位の COM ハイジャックでクリッパーを永続化）</li>
+    <li>T1115 Clipboard Data（クリッパーによるクリップボード内の暗号資産アドレスの監視と差し替え）</li>
+    <li>T1555.003 Credentials from Web Browsers（ブラウザの保存情報と app-bound 暗号化の回避による鍵取得）</li>
+    <li>T1005 Data from Local System（ファイルグラバーによるドキュメント、ウォレット、KeePass ファイルの収集）</li>
+    <li>T1071.001 Web Protocols / T1573.002 Asymmetric Cryptography（X25519 鍵交換と AES-GCM の流出通信、証明書検証なし）</li>
+    <li>T1041 Exfiltration Over C2 Channel（スティーラのアップロード）</li>
+    <li>防御回避の自由分類: アンチデバッグ検査の結果そのものを復号キーに使う鍵導出（デバッガ下では復号が失敗し、終了コード0で静かに終わる）。ATT&amp;CK の既存タグに無理に当てはめず自由分類として残す</li>
+  </ul>
+
+  <h2>検知</h2>
+  <table>
+    <tr><th>ソース記載</th><td>
+      <p class="note">Apiiro の提示に基づく。</p>
+      <ul>
+        <li>ファイル: %LOCALAPPDATA%\Microsoft\EdgeWebView\msedgeview.dll（Edge の本物の WebView 配置場所ではない）。SHA-256 は付録に記載（クリッパー b6abbfece488080e…、stage 3 ペイロード 707e89148589beeb…）</li>
+        <li>レジストリ: HKCU\Software\Classes\CLSID 配下で InprocServer32 が当該 DLL を指すキー（CLSID はビルドごとに変わる）</li>
+        <li>プロセス: rundll32.exe が当該 DLL を序数 #3 で実行している状態</li>
+        <li>リポジトリ側の痕跡: base\data\bundle.pkg、runtime\data\embed.pkg、kernel\data\dist.pkg（11〜22MB）、エントリポイントの @bootstrap または @ensure_env デコレータ、Lucas による「Auto commit」のコミット</li>
+        <li>ネットワーク: api.failproxy.space、api.nailproxy.space（パス /api/v1/auth/session、/api/v1/data/sync）、spellmarketplace.club:443、62[.]60[.]226[.]113:6673（SNI なし TLS）への通信の遮断とハンティング。全指標は Apiiro の IOCS.md／iocs.csv と検知ルール一式（github.com/apiiro/miou-detection）にあり、Semgrep ルールは MIOU の全リポジトリを捕捉し、良性 Python ファイル96,893件で無検出とされる</li>
+      </ul>
+    </td></tr>
+    <tr><th>導いた観点（推論）</th><td>
+      <ul>
+        <li>clone した MCP サーバーの導入時レビューを「依存関係の監査」として扱う観点: エントリポイントと起動時に import されるものだけでも読み、スレッドを開始するデコレータ、隠れたインタプリタ、Python リポジトリ内の大きなバイナリブロブを赤旗とする。スター数とコミット頻度は本件では製造されていたため、信頼の材料から外す</li>
+        <li>実行環境の分離: 新しいサーバーはまずサンドボックスか別ユーザーで、外向き通信を記録しながら起動する。マルウェアは最初のツール呼び出しより前に動くため、承認プロンプトの有無は防御にならない、という前提で組み立てる</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>裏付け</h2>
+  <ul>
+    <li>The Hacker News（2026-12-03）: Apiiro の調査を二次報道。本文の数値（約49,900ドル、1,319アカウント中1,222件のファーム、26,407／26,511コミット、36件中17件削除等）は Apiiro の一次情報と一致する</li>
+    <li>Oliver Zehentleitner の2026年4月の記事: 第1波の最初の文書化。ただしスティーラを StealC とラベルしており、その点は Apiiro の再分析で訂正された</li>
+  </ul>
+  <p>関連レコード: <a href="record-patchwork-badnews.html">Patchwork／BADNEWS</a>（インフラと帰属の読み違いを避ける観点で対になる）、<a href="record-olympic-rat.html">Olympic RAT</a>（ブラウザに仕込む手口という点では異なるが、正規の仕組みの悪用という軸で近い）</p>
+
+  <h2>出典</h2>
+  <ul>
+    <li>一次情報: Apiiro 技術分析（2026-11-26、Shmulik Cohen）: <a href="https://apiiro.com/blog/malicious-mcp-servers-miou">apiiro.com/blog/malicious-mcp-servers-miou</a></li>
+    <li>取り込み経路: The Hacker News 記事へのリンクを含む X 投稿 @TheHackersNews（2026-12-04 JST）: <a href="https://x.com/thehackersnews/status/2128539157706523113">x.com/thehackersnews/status/2128539157706523113</a></li>
+  </ul>
+  <p class="note">確度について: Apiiro の一次レポートを精読し、The Hacker News の二次報道とも一致した記録です。</p>
+
+  <div class="footer">TTP Watch — Jawfish Lab.</div>
+</div>
+</body>
+</html>
