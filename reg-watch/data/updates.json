@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T02:01:08Z",
-  "item_count": 61,
-  "filtered_out_count": 335,
+  "generated_at": "2026-12-05T08:50:09Z",
+  "item_count": 62,
+  "filtered_out_count": 344,
   "sources": [
     {
       "source_id": "mas_sg",
@@ -202,6 +202,31 @@
         "Category: OperationalResilience",
         "Category: AML",
         "Category: FinancialCrime",
+        "Domain: Compliance"
+      ]
+    },
+    {
+      "id": "rbi_in-525a009ae56932c8",
+      "source_id": "rbi_in",
+      "country_code": "IN",
+      "country_name": "India",
+      "regulator": "RBI",
+      "title": "Governor’s Statement, December 4, 2026",
+      "title_ja": null,
+      "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64117",
+      "published_at": "2026-12-04",
+      "collected_at": "2026-12-05T08:50:09Z",
+      "updated_at": "2026-12-05T08:50:09Z",
+      "topics": [
+        "ai"
+      ],
+      "stage": "unknown",
+      "summary_ja": "My best wishes to all for the year-end festivities and the forthcoming new year. This is the last policy statement of an eventful and challenging year. Looking back, we can take satisfaction that the Indian economy has remained resilient amidst a turbulent global environment and elevated uncertaint…",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegReporting",
+        "Category: Supervision",
         "Domain: Compliance"
       ]
     },

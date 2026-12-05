@@ -5,7 +5,7 @@
     <link>https://jawfishlab.com/reg-watch/</link>
     <description>APACの金融規制当局および関連政府機関による公式公表のうち、サイバーセキュリティ／AI／個人情報保護に関するものの一覧</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 04 Dec 2026 02:01:08 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 08:50:09 GMT</lastBuildDate>
     <item>
       <title>[AU/APRA] APRA and ASIC host Superannuation CEO Roundtables – October 2026</title>
       <link>https://www.apra.gov.au/news-and-publications/apra-and-asic-host-superannuation-ceo-roundtables-october-2026</link>
@@ -13,6 +13,14 @@
       <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
       <description>APRA and ASIC recently hosted two joint Superannuation CEO Roundtables on 22 and 28 October 2026, attended by superannuation chief executive officers representing a broad cross-section of the industry (see Appendix I for attendees). The roundtables focused on geopolitical preparedness, cyber risk a…</description>
       <category>cyber_security</category>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>[IN/RBI] Governor’s Statement, December 4, 2026</title>
+      <link>https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64117</link>
+      <guid isPermaLink="false">rbi_in-525a009ae56932c8</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description>My best wishes to all for the year-end festivities and the forthcoming new year. This is the last policy statement of an eventful and challenging year. Looking back, we can take satisfaction that the Indian economy has remained resilient amidst a turbulent global environment and elevated uncertaint…</description>
       <category>ai</category>
     </item>
     <item>
@@ -413,14 +421,6 @@
       <description>1 The Cyber Security Agency of Singapore (CSA) will be releasing the updated Cybersecurity Code of Practice (CCoP) for Critical Information Infrastructure (CII) [1] and a new CCoP for Cloud Services in the later part of this year. This was announced by Mrs Josephine Teo, Minister for Digital Develo…</description>
       <category>cyber_security</category>
       <category>ai</category>
-    </item>
-    <item>
-      <title>[TH/BOT] MOF-BOT Joint Press Conference on Thailand Readiness to Host the 2026 Annual Meetings of the International Monetary Fund and the World Bank Group</title>
-      <link>https://www.bot.or.th/en/news-and-media/news/news-20260714.html</link>
-      <guid isPermaLink="false">bot_th-80d2c0447d41551d</guid>
-      <pubDate>Tue, 14 Jul 2026 00:00:00 GMT</pubDate>
-      <description>The Ministry of Finance and the Bank of Thailand jointly proclaimed Thailand’s readiness to host the "2026 Annual Meetings of the International Monetary Fund and the World Bank Group" . This premier global economic and financial forum—often referred to as the "Olympics of Finance" —will take place…</description>
-      <category>cyber_security</category>
     </item>
   </channel>
 </rss>
