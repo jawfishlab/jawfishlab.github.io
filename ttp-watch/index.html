@@ -63,6 +63,54 @@
 
   <div class="rec">
     <div class="date">報告日 2026-12-03 / 取り込み 2026-12-04</div>
+
+  <div class="rec">
+    <div class="date">報告日 2026-12-04 / 取り込み 2026-12-05</div>
+    <div class="title"><a href="record-veeam-vspc.html">Veeam Service Provider Console の脆弱性チェーン — エージェントなりすましから RCE への悪用開始</a></div>
+    <div class="sum">MSP が使う Veeam Service Provider Console の2件の脆弱性が悪用開始。エージェントの GUID を自己申告で通して本物の証明書を発行させ、任意ファイル書込から RCE へ。8月に修正済みだったが、発行済み証明書は失効しない。</div>
+    <span class="tag status">分析済み（複数ソース）</span>
+    <span class="tag">カナダ・サイバーセキュリティセンター</span>
+    <span class="tag">Veeam</span>
+    <span class="tag">VSPC</span>
+    <span class="tag tactic">Initial Access</span>
+  </div>
+
+  <div class="rec">
+    <div class="date">報告日 2026-12-04 / 取り込み 2026-12-05</div>
+    <div class="title"><a href="record-artex-exposed-servers.html">ARTEX の露出サーバー — 韓国金融機関侵害で使われた AI 攻撃スキル19種と運用の記録</a></div>
+    <div class="sum">韓国の金融機関7社への侵入で使われた AI エージェント基盤 ARTEX の運用者サーバーがオープンディレクトリで露出。スキル19種と呼び出し147件、モデルルーティング用シム、逆向き SSH トンネル、資格情報ファイルまで読める状態だった。運用者は中国語話者の単独個人・金銭目的というのが CrowdStrike の評価。</div>
+    <span class="tag status">分析済み（複数ソース）</span>
+    <span class="tag">Hunt.io</span>
+    <span class="tag">ARTEX</span>
+    <span class="tag">AI スキル</span>
+    <span class="tag tactic">Initial Access</span>
+    <span class="tag tactic">Command and Control</span>
+  </div>
+
+  <div class="rec">
+    <div class="date">報告日 2026-12-04 / 取り込み 2026-12-05</div>
+    <div class="title"><a href="record-eagerbee-hivemind.html">EAGERBEE の新プラグイン HiveMind と ShadowRelay／HelloNet／PhantomNet の接続</a></div>
+    <div class="sum">ロシアとベラルーシの組織数十件で見つかった EAGERBEE 感染。C2 から落とす新プラグイン HiveMind は52コマンドを持つ本格バックドアでメモリ内にだけ載る。ShadowRelay の C2 が ViPNet 更新機構を悪用した HelloNet と共通し、新版 PhantomNet が先行する場面も。</div>
+    <span class="tag status">分析済み（一次情報）</span>
+    <span class="tag">Kaspersky</span>
+    <span class="tag">EAGERBEE</span>
+    <span class="tag">HiveMind</span>
+    <span class="tag">ShadowRelay</span>
+    <span class="tag tactic">Persistence</span>
+    <span class="tag tactic">Defense Evasion</span>
+  </div>
+
+  <div class="rec">
+    <div class="date">報告日 2026-12-03 / 取り込み 2026-12-05</div>
+    <div class="title"><a href="record-acronis-cve-2026-87887.html">Acronis Backup プラグインのゼロデイ CVE-2026-87887 — cPanel／Plesk の認可不備、実悪用あり</a></div>
+    <div class="sum">Acronis の cPanel／Plesk 向け Backup プラグインの認可不備（CVSS 7.5）で、未認証・遠隔から機密情報を漏えいさせられる。ベンダーは「限定的で標的型」の実悪用を確認し、CISA も KEV に掲載。同プラグインのゼロデイは3か月で2件目。1.9.4 系は修正が間に合わず、1.9.3 へのダウングレードが当面の策。</div>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Acronis</span>
+    <span class="tag">cPanel &amp; WHM</span>
+    <span class="tag">CVE-2026-87887</span>
+    <span class="tag tactic">Initial Access</span>
+  </div>
+
     <div class="title"><a href="record-clickfix-evolution.html">ClickFix の進化 — ドメインコントローラーへの横移動、IT ソフト風 RAT、PNG ステガノ、キャッシュ事前配置の4チェーン</a></div>
     <div class="sum">Huntress が束ねた ClickFix の進化形。偽 Cloudflare の検証体験の先に、WinRM と逆向き SSH で DC へ横移動する例、RustDesk に名寄せした RAT「DuskDesk」、PNG ピクセルへの埋め込み、17,635 バイトちょうどのファイルのキャッシュ事前配置が続く。</div>
     <span class="tag status">分析済み（単一ソース）</span>
@@ -123,6 +171,19 @@
 
   <div class="rec">
     <div class="date">報告日 2026-12-02 / 取り込み 2026-12-03</div>
+
+  <div class="rec">
+    <div class="date">報告日 2026-12-02 / 取り込み 2026-12-05</div>
+    <div class="title"><a href="record-overlord-campaign.html">OverLord キャンペーンの内側 — 偽造 GitHub コミット、GitLab デッドドロップ、運用者コンソールの3週間の観測</a></div>
+    <div class="sum">侵害した開発者アカウントで正規リポジトリに偽造コミットを force-push し、npm の prebuild フックでローダを実行させる。C2 は GitLab の公開 config を読むデッドドロップ方式。研究者が運用者コンソールに3週間入り、20〜30台の被害ロスターを観測した。</div>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">veryserious.systems</span>
+    <span class="tag">OverLord</span>
+    <span class="tag">サプライチェーン</span>
+    <span class="tag tactic">Initial Access</span>
+    <span class="tag tactic">Credential Access</span>
+  </div>
+
     <div class="title"><a href="record-neural-override.html">Neural Override RAT — LLM が次の攻撃を決める自律型 Telegram RAT</a></div>
     <div class="sum">300秒ごとにホスト情報を OpenRouter の LLM に送り、返ってきた JSON 計画をそのまま実行するオートパイロットを持つ Python 製 RAT。機能は1か月で8→61に膨らんだが、約3分の2はスタブか LLM 丸投げで、実際に動くのはランサムウェアや永続化などの古典機能。SCADA 攻撃の呼び出し口はあるが実モジュールは未発見。</div>
     <span class="tag status">分析済み（単一ソース）</span>
@@ -172,6 +233,19 @@
 
   <div class="rec">
     <div class="date">報告日 2026-06-29 / 取り込み 2026-12-04</div>
+
+  <div class="rec">
+    <div class="date">報告日 2026-11-13 / 取り込み 2026-12-05</div>
+    <div class="title"><a href="record-geovision-xmrig.html">GeoVision カメラソフトの悪用 — BYOVD と IFEO ハイジャックを経て XMRig へ</a></div>
+    <div class="sum">公開露出していた GeoVision のカメラ管理ソフトを起点に、BYOVD と IFEO ハイジャックを経て Go 製ローダが XMRig を配置。13組織で観測され、活動の大半は 11月8〜10日に集中した。</div>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Huntress</span>
+    <span class="tag">GeoVision</span>
+    <span class="tag">XMRig</span>
+    <span class="tag tactic">Initial Access</span>
+    <span class="tag tactic">Impact</span>
+  </div>
+
     <div class="title"><a href="record-dfir-bumblebee-akira.html">Bumblebee／AdaptixC2 から Akira へ — トロイ化インストーラから始まるランサムウェア侵入事例</a></div>
     <div class="sum">Bing 検索の SEO ポイズニングでトロイ化 MSI を IT 管理者に実行させ、DLL サイドローディングで Bumblebee、プロセス注入で AdaptixC2 の第2の C2 へ。wbadmin で ntds.dit を抜き、Veeam や LSASS から資格情報を集め、逆向き SSH トンネルと FileZilla の SFTP で約77GB を持ち出して、初回アクセスから約44時間後に Akira を展開した。</div>
     <span class="tag status">分析済み（単一ソース）</span>

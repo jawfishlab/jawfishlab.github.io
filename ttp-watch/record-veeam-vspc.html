@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veeam Service Provider Console の脆弱性チェーン — エージェントなりすましから RCE への悪用開始 | TTP Watch</title>
+<style>
+  body { font-family: "Optimistic AI VF", system-ui, sans-serif; margin: 0; background: #fff; color: #1c1e21; line-height: 1.7; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 64px; }
+  .site { font-size: 13px; color: #606770; border-bottom: 2px solid #1c1e21; padding-bottom: 8px; }
+  .site b { color: #1c1e21; }
+  h1 { font-size: 24px; line-height: 1.4; margin: 20px 0 8px; }
+  .meta { font-size: 13px; color: #606770; border-bottom: 1px solid #ddd; padding-bottom: 12px; }
+  nav { font-size: 13.5px; margin: 12px 0 24px; }
+  nav a { margin-right: 16px; }
+  .tag { display: inline-block; font-size: 12px; border: 1px solid #999; border-radius: 999px; padding: 1px 9px; margin: 2px 3px 2px 0; color: #333; }
+  .tag.status { border-color: #2e7d32; color: #2e7d32; background: #eef7ee; }
+  .tag.tactic { border-color: #5b7fa6; color: #2f4d6d; }
+  h2 { font-size: 17px; margin: 28px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .chain { border: 1px solid #ddd; padding: 12px 16px; font-size: 14px; background: #fafafa; }
+  .chain .arrow { color: #888; padding: 0 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid #e3e3e3; text-align: left; padding: 6px 8px; vertical-align: top; }
+  th { width: 180px; color: #606770; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; background: #f2f2f2; padding: 0 4px; border-radius: 3px; word-break: break-all; }
+  .note { font-size: 13px; color: #606770; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; font-size: 14.5px; }
+  a { color: #1a5fb4; }
+  .footer { margin-top: 40px; border-top: 1px solid #ddd; font-size: 12.5px; color: #888; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b>Jawfish Lab.</b> / TTP Watch</div>
+  <nav>
+    <a href="index.html">一覧</a>
+    <a href="matrix.html">ATT&amp;CK マトリックス</a>
+    <a href="reports.html">統合レポート</a>
+    <a href="about.html">方法について</a>
+  </nav>
+
+  <h1>Veeam Service Provider Console の脆弱性チェーン — エージェントなりすましから RCE への悪用開始</h1>
+  <div class="meta">
+    報告: 2026-12-04　取り込み: 2026-12-05<br>
+    <span class="tag status">分析済み（複数ソース）</span>
+    <span class="tag">カナダ・サイバーセキュリティセンター</span>
+    <span class="tag">Veeam</span>
+    <span class="tag">VSPC</span>
+  </div>
+
+  <h2>手順の流れ</h2>
+  <div class="chain">
+    ConnectionHub（TCP/9999）または Cloud Connect ゲートウェイ（TCP/6180）に到達 <span class="arrow">→</span> 自己申告のエージェント GUID でハンドシェイク <span class="arrow">→</span> 本物のエージェント証明書を発行（CVE-2026-58073） <span class="arrow">→</span> 任意ファイル書込（CVE-2026-58072） <span class="arrow">→</span> 管理サーバーでコード実行
+  </div>
+
+  <h2>要約</h2>
+  <p>Veeam Service Provider Console（MSP が顧客のバックアップを集中管理する Windows コンソール）の2件の脆弱性が悪用され始めたと、カナダ・サイバーセキュリティセンターが 2026-12-02 に警告した。チェーンの核は認証前に相手の自己申告を信じる ConnectionHub のハンドシェイクで（機構は BishopFox の公開分析による）、未認証の攻撃者が管理エージェントの GUID を自分の証明書に書いて名乗ると、コンソールが本物のエージェント証明書を発行してしまう（CVE-2026-58073、CVSS v4 9.5）。得たエージェント身份で管理サーバーへの任意ファイル書込（CVE-2026-58072、同 9.0）に届き、コード実行につながる。両方とも 2026-08-04 に 9.3.0.35057 で修正済みだった。ただし悪用の主体・対象・手口の詳細も IOC も、どの情報源からも公表されていない。</p>
+
+  <h2>観測・推論・仮説</h2>
+  <table>
+    <tr><th>観測（一次情報）</th><td>
+      <ul>
+        <li>カナダ・サイバーセキュリティセンターの AV26-777 Update 1（2026-12-02）: "Open-source reporting indicates that CVE-2026-58072 and CVE-2026-58073 are being exploited in the wild." 悪用の根拠はオープンソース報告への言及で、主体・対象・方法は示されていない</li>
+        <li>影響は VSPC 9.2.1.33875 およびそれ以前の全ての version 9 ビルド。修正は 9.3.0.35057（2026-08-04、KB4893 で計4件の脆弱性を修正、9.2.x へのバックポートなし）</li>
+        <li>到達経路は ConnectionHub の TCP/9999（エージェントネットワーク向け）と、Veeam Cloud Connect ゲートウェイ経由の TCP/6180（設計上インターネットに面する）</li>
+        <li>CVE-2026-58073 は CWE-288（代替経路による認証バイパス）。CVE-2026-58072 は CWE-22（パストラバーサル）で、単体では PR:L（低権限が必要）と評価され、その権限を 58073 が供給する形でチェーンになる</li>
+        <li>Veeam の8月のアドバイザリ自体は、この2件を「悪用されている」とは表示していない（BleepingComputer の指摘）。CISA KEV にはカタログ 2026.11.30 時点で未掲載（Ostorlab の確認）</li>
+        <li>アップグレードしても、既に発行されたエージェント証明書は失効しない。悪用が先行していたコンソールでは、攻撃者が保持する証明書が残りうる（Ostorlab の注意喚起）</li>
+        <li>公開された悪用の IOC はない。Veeam、カナダ・センター、BishopFox のいずれもログ行・ハッシュ・アドレスを公表していない（Ostorlab）</li>
+        <li>Field Effect のブログによれば、ENISA の脆弱性データベースは 2026-11-23 に CVE-2026-58073 を悪用済みとして掲載していた</li>
+      </ul>
+    </td></tr>
+    <tr><th>推論</th><td>
+      <ul>
+        <li>根本原因は BishopFox の公開分析による: ConnectionHub は認証や TLS より前にクライアントのハンドシェイクを読み、認可の判断を「相手が自分の証明書に書いた GUID」で行う。GUID は所有の証明ではなく自己申告であり、コンソールは申告者に本物のエージェント証明書を発行する。Veeam のアドバイザリが確認するのは影響・修正ビルドと結果までで、このコード経路自体はベンダー未確認（Ostorlab が BishopFox の検出器 README 由来と明示）</li>
+        <li>修正版で観測できる変化は ConnectionHub がプロトコルバージョン7を受け付けるようになった点で、BishopFox の検出器はこれをパッチ状態の判別に使う（セキュリティ修正そのものではない、と Ostorlab）</li>
+        <li>VSPC は MSP が複数テナントのバックアップを束ねる位置にあり、1台のコンソールの侵害が多数の顧客環境への波及点になりうる。Veeam 製品がランサムウェア集団に狙われてきた経緯（後述）と合わせ、悪用の動機としてバックアップ基盤の掌握は整合的</li>
+      </ul>
+    </td></tr>
+    <tr><th>仮説（未確認）</th><td>
+      <ul>
+        <li>実際に悪用している主体、標的（MSP か、その先のテナントか）、侵入後の行動（ランサムウェア展開か、情報窃取か）は一切公表されておらず未確認</li>
+        <li>「オープンソース報告」が具体的に何を指すかも未公表で、悪用の規模・時期は不明</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>ATT&amp;CK タグ（後付け・暫定）</h2>
+  <p class="note">一次情報に ATT&amp;CK 表はないため、本基盤側のタグ付け（後付け）。侵入後の振る舞いは公表情報がなく、タグ付けは初期アクセスの連鎖に限る。</p>
+  <p>
+    <span class="tag tactic">Initial Access</span>
+  </p>
+  <ul>
+    <li>T1190 Exploit Public-Facing Application（設計上インターネットに面する Cloud Connect ゲートウェイ TCP/6180 経由の到達。TCP/9999 からもありうる）</li>
+    <li>T1078 Valid Accounts（発行された本物のエージェント証明書・身份の悪用）</li>
+    <li>自由分類: 証明書発行の悪用 — 認証前に相手の自己申告（自分の証明書に書いたエージェント GUID）を信じ、本物のエージェント証明書を発行してしまう</li>
+  </ul>
+
+  <h2>検知</h2>
+  <table>
+    <tr><th>ソース記載</th><td>
+      <ul>
+        <li>ConnectionHub.log を確認し、説明のつかないエージェント接続を探す。あわせてコンソールのエージェント一覧と証明書を見直し、自分が発行していない証明書や想定外のアドレスから接続したエージェントがないか確認する（Ostorlab／Field Effect。ファイルは %ProgramData%\Veeam\Veeam Availability Console\Log\Server\ConnectionHub.log）。Field Effect はログの遡及範囲を修正公開日（2026-08-04）まで戻すよう助言している</li>
+        <li>侵害の有無ではなくパッチ状態の判別には BishopFox の検出器（プロトコルバージョン7のハンドシェイクへの応答有無）が使える。検出器自身の bf-probe- 行は攻撃ではない（Ostorlab）</li>
+        <li>ネットワーク側の緩和として、TCP/9999 を管理エージェントのサブネットに限定し、TCP/6180 は既知の Cloud Connect ゲートウェイとパートナーに絞る（Ostorlab）</li>
+      </ul>
+    </td></tr>
+    <tr><th>導いた観点（推論）</th><td>
+      <ul>
+        <li>「アップグレードで終わり」ではなく「発行済み証明書の棚卸し」が要る点がこの件の実務的な核。パッチ適用と資格情報の失効確認を分けて扱う観点は、証明書を身份に使う他の管理基盤にも一般化できる（推論）</li>
+        <li>ログの遡及は、悪用報告が出てからではなくパッチ公開時点から晒されていた前提で見るのが安全側（推論としての一般化）</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>裏付け</h2>
+  <p>カナダ・サイバーセキュリティセンター AV26-777 Update 1（2026-12-02、悪用報告の出所）、Ostorlab の技術解説（2026-12-03、BishopFox の公開分析を整理）、Field Effect のブログ（2026-12-04 更新、ENISA の 11-23 掲載とログ確認の助言）。BleepingComputer 記事はこれらを束ねた報道。</p>
+  <p>文脈として、Veeam の脆弱性はランサムウェア文脈で繰り返し悪用されてきた（CVE-2024-40711 を Akira／Fog／Frag が悪用、Cuba、FIN7、CISA が 2022年12月以降 VBR の4件をランサムウェア悪用として警告。いずれも BleepingComputer 記事の整理で、本件のキャンペーンとは別）。</p>
+  <p>留意: 悪用の主張は政府機関のアドバイザリに基づくが、その根拠は名指しされていない「オープンソース報告」で、一次の観測データ（IOC、被害組織、タイムライン）はどの情報源にもない。確度は「悪用されている公算が高いが、詳細は未検証」として扱う。</p>
+
+  <h2>出典</h2>
+  <ul>
+    <li>一次情報: カナダ・サイバーセキュリティセンター「Veeam security advisory (AV26-777) – Update 1」（2026-12-02 更新）— <a href="https://www.cyber.gc.ca/en/alerts-advisories/veeam-security-advisory-av26-777">cyber.gc.ca</a></li>
+    <li>報道: BleepingComputer, Sergiu Gatlan「Hackers now exploiting critical Veeam flaws patched in August」（2026-12-04）— <a href="https://www.bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august/">bleepingcomputer.com</a></li>
+    <li>技術解説: Ostorlab「Veeam Service Provider Console RCE (CVE-2026-58073)」（2026-12-03）— <a href="https://blog.ostorlab.co/veeam-service-provider-console-rce-cve-2026-58073.html">blog.ostorlab.co</a></li>
+    <li>整理: Field Effect「Threat actors exploit Veeam Service Provider Console vulnerabilities」（2026-12-04 更新）— <a href="https://fieldeffect.com/blog/veeam-service-provider-console-vulnerabilities">fieldeffect.com</a></li>
+    <li>告知ポスト: @BleepinComputer（2026-12-04）: <a href="https://x.com/bleepincomputer/status/2128804303741567284">x.com/bleepincomputer/status/2128804303741567284</a></li>
+  </ul>
+  <p class="note">確度について: カナダ・サイバーセキュリティセンターの警告と BishopFox／Ostorlab の技術分析、Field Effect の整理を突き合わせた記録です。悪用の根拠は名指しされていない「オープンソース報告」で、IOC・被害組織・侵入後の行動はどの情報源にもありません。CISA KEV には 2026年11月30日時点で未掲載です。</p>
+
+  <div class="footer">TTP Watch — Jawfish Lab.<br>
+  このサイトのレコードは AI（LLM）を使って生成・レビューし、人間が承認したものです。内容の正確性は保証しませんので、必ず一次情報で確認してください。詳しくは<a href="about.html">方法について</a>をご覧ください。</div>
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a9208190812d4511813a12aa4ed51229"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

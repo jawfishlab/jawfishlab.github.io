@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OverLord キャンペーンの内側 — 偽造 GitHub コミット、GitLab デッドドロップ、運用者コンソールの3週間の観測 | TTP Watch</title>
+<style>
+  body { font-family: "Optimistic AI VF", system-ui, sans-serif; margin: 0; background: #fff; color: #1c1e21; line-height: 1.7; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 64px; }
+  .site { font-size: 13px; color: #606770; border-bottom: 2px solid #1c1e21; padding-bottom: 8px; }
+  .site b { color: #1c1e21; }
+  h1 { font-size: 24px; line-height: 1.4; margin: 20px 0 8px; }
+  .meta { font-size: 13px; color: #606770; border-bottom: 1px solid #ddd; padding-bottom: 12px; }
+  nav { font-size: 13.5px; margin: 12px 0 24px; }
+  nav a { margin-right: 16px; }
+  .tag { display: inline-block; font-size: 12px; border: 1px solid #999; border-radius: 999px; padding: 1px 9px; margin: 2px 3px 2px 0; color: #333; }
+  .tag.status { border-color: #2e7d32; color: #2e7d32; background: #eef7ee; }
+  .tag.tactic { border-color: #5b7fa6; color: #2f4d6d; }
+  h2 { font-size: 17px; margin: 28px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .chain { border: 1px solid #ddd; padding: 12px 16px; font-size: 14px; background: #fafafa; }
+  .chain .arrow { color: #888; padding: 0 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid #e3e3e3; text-align: left; padding: 6px 8px; vertical-align: top; }
+  th { width: 180px; color: #606770; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; background: #f2f2f2; padding: 0 4px; border-radius: 3px; word-break: break-all; }
+  .note { font-size: 13px; color: #606770; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; font-size: 14.5px; }
+  a { color: #1a5fb4; }
+  .footer { margin-top: 40px; border-top: 1px solid #ddd; font-size: 12.5px; color: #888; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b>Jawfish Lab.</b> / TTP Watch</div>
+  <nav>
+    <a href="index.html">一覧</a>
+    <a href="matrix.html">ATT&amp;CK マトリックス</a>
+    <a href="reports.html">統合レポート</a>
+    <a href="about.html">方法について</a>
+  </nav>
+
+  <h1>OverLord キャンペーンの内側 — 偽造 GitHub コミット、GitLab デッドドロップ、運用者コンソールの3週間の観測</h1>
+  <div class="meta">
+    報告: 2026-12-02　取り込み: 2026-12-05<br>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">veryserious.systems</span>
+    <span class="tag">OverLord</span>
+    <span class="tag">サプライチェーン</span>
+  </div>
+
+  <h2>手順の流れ</h2>
+  <div class="chain">
+    侵害した開発者アカウントで偽造コミットを force-push <span class="arrow">→</span> npm の prebuild フックでローダ実行 <span class="arrow">→</span> GitLab の config.json から C2 を解決 <span class="arrow">→</span> スティーラが資格情報・ウォレットを窃取 <span class="arrow">→</span> Google アップデートを装う Go エージェント常駐 <span class="arrow">→</span> スクリーンショット命令などで運用者が直接操作
+  </div>
+
+  <h2>要約</h2>
+  <p>侵害した開発者の GitHub アカウントで正規リポジトリに偽造コミットを force-push し、npm の prebuild フック経由でローダを開発者に実行させるサプライチェーン型のキャンペーン。ローダは公開 GitLab リポジトリの config.json をデッドドロップとして現在の C2 を引き、スティーラがブラウザ資格情報・ウォレット・SSH 鍵・.npmrc 等を盗んだうえで、Google のアップデートを装う Go 製エージェントを常駐させる（後段の挙動は SafeDep の解析による）。研究者はマルウェア内のアクセストークンを使って運用者のコンソールに3週間入り込み、20〜30台規模の被害端末ロスターと、スクリーンショット命令を中心とする運用の実態を観測した。盗む資格情報がそのまま次のリポジトリ侵害に使える構造で、帰属は Genians が Kimsuky としたキャンペーンとの工芸品の一致から、北朝鮮系というのが研究者の評価である。</p>
+
+  <h2>観測・推論・仮説</h2>
+  <table>
+    <tr><th>観測（一次情報）</th><td>
+      <ul>
+        <li>偽造コミット: nanxiaobei/antd-img-crop（500 stars）で、正規の 4.30.0（2026年3月中旬に公開済み）と同一メタデータのコミットに scripts/prebuild.js と package.json のフック行だけを足し、10月31日に main へ force-push した。GitHub の活動ログが push した認証アカウントと時刻を残しており、研究者は nanxiaobei のアカウント侵害と判断した</li>
+        <li>同じ手口が同アカウントの nanxiaobei/hugo-paper でも8月に使われた。こちらは GitHub 署名付きマージコミットの複製で、偽造側は未署名・親が1つ・committer に GitHub 本人を名乗る。正規側は Verified バッジ付き・親2つ</li>
+        <li>3件目の madlabsinc/mevn-cli では別の侵害アカウント scriptonist が push し、デフォルトブランチが develop のリポジトリに 10月31日に新しい main ブランチが作られた</li>
+        <li>prebuild フックは icagllmbt.space から OS 別のローダ（Windows／macOS、約1KBの JS）を落とす。次段の install_guard.js は C2 を直書きせず、公開 GitLab リポジトリ drop-indexings/tasks の config.json を読む。リポジトリは 10月23日 21:31 UTC に作成され、全コミットは "Silvio Silva" &lt;silvia.ittech1129@gmail.com&gt;。初版は api.gaganata.ink と api.fallgganata.ink を指し、api.chestoi.ink という綴り間違いが11分間 live だった後、api.chestsoi.ink に修正され現在もそのまま</li>
+        <li>C2 コンソールのログイン画面は "Subtensor Sign In"、初期世代のパネルは dashboard.gaganata.ink の TailAdmin テンプレート</li>
+        <li>勧誘ファーム: キャンペーンの2つの IP に同居する他38ドメインは求人・「private invitation」ポータルで、18件が実在の暗号資産／Web3 企業（Mantle、Berachain、Linea、Animoca Brands 等）を名乗り、7件は創作ブランド、1件は実在風の求人（Surge Group）。全て NameCheap で 9月17日〜10月23日に登録。SafeDep が見つけていた偽 Amber Group 求人サイトはこの一部で、PhishDestroy が10月下旬に2件を暗号資産フィッシングとして警告していた</li>
+        <li>被害像（コンソールのロスター、11月10日から1時間ごとのスナップショットで観測）: 常時接続は通常20〜30台（十数台〜40台弱）。大半は DESKTOP-* 名の Windows 開発機と、所有者名の個人 MacBook で、管理者アカウントで稼働。企業フリートらしいものは見えない。週次の離脱は2割〜4分の1程度</li>
+        <li>後段の挙動（SafeDep の解析として研究者が引用）: スティーラはブラウザのパスワードと Cookie、キーチェーン、OS ごとに約36種のデスクトップウォレットとブラウザのウォレット拡張、SSH 鍵、.env、.npmrc を盗む。続いて Google のアップデートを装う Go 製エージェントを常駐させる（macOS は launchd の com.google.UpdateSupporter、Linux は google-agent.service、Windows はスケジュールタスク GoogleUpdateSupporterNode）</li>
+        <li>運用者の動き（コンソールから直接観測）: 数時間ごとに端末群へスクリーンショット命令を掃引する（1台あたり1〜3件、観測期間で数百件。新規 MacBook はチェックインから94秒で最初の撮影命令を受けた）。被害者ごとのタスクリスト（ホームディレクトリの一覧、/Applications の一覧等）を端末の離脱をまたいで続きから再開する。エージェント設定には bank、password、admin のキーワード監視（最小間隔8秒）が入っている</li>
+        <li>帰属の手がかり: GitLab のコミッターのメール silvia.ittech1129@gmail.com を GitHub で引くと diobenu2silva の 3,198 コミットに行き着く。同メールは yuki-devtek/diobenuDoc1 にも現れ、同リポジトリには偽プロジェクト「PumpGuard (Pumpfun-AI-Attack-Defence)」の20ページ仕様書 view.pdf と、&lt;IP&gt;-&lt;MMDD_HHMM&gt;-0956_info.txt という命名の報告ファイル24件のフォルダがある</li>
+      </ul>
+    </td></tr>
+    <tr><th>推論</th><td>
+      <ul>
+        <li>帰属: Genians が2026年8月に Kimsuky と帰属した GitHub-C2 キャンペーンの収集スクリプトは同じ -0956 の定数、同じ Pumpfun のルアー文書を使い、テストアップロード元は 172.16.11.141 で diobenuDoc1 の報告の 172.16.11.140 と同じ /24。Fortinet は diobenuDoc1 のテストアップロード先アカウント brandonleeodd93-blip を、北朝鮮関連キャンペーンの攻撃者アカウント6件の1つに挙げる。研究者は「項目ごとに一致する」として、OverLord とそのインフラが北朝鮮系（より大きな組織の中の小さなアクター）であることに高い確度を置く</li>
+        <li>自己増殖の構造: このチェーンが盗むのはブラウザセッション、SSH 鍵、.npmrc という「他人のリポジトリへコミットを push するのに必要な資格情報」そのもので、nanxiaobei と scriptonist はともに開発者である。両アカウントの侵害は、この同じチェーンの先行被害で説明できるというのが研究者の見立て（侵害経路自体は未確認と研究者も明記）</li>
+        <li>ファームとマルウェアの結びつき: 同居だけでは証拠にならないが、同一レジストラ、同一の構築パターン、3週間に集中した登録期間、そしてマルウェアのダウンロード元 icagllmbt.space 自身に勧誘ページが載っていることが結びつきの根拠、と研究者は述べる</li>
+        <li>本基盤の既存レコード11（Cisco Talos の Overlord／UAT-12643）との関係: マルウェア名（OverLord／Overlord）と Go 製エージェントという点は重なるが、Talos 側の届け方は LNK／HTA／MSBuild で C2 解決は Solana の取引メモ、本件はサプライチェーン経由で C2 解決は GitLab の config と、観測された姿は異なる。同一ファミリーかどうかは本レポートも Talos も言及しておらず、断定しない（なお Talos 側の記述は既存レコード11に基づくもので、本レポートからは検証できない）。北朝鮮系という評価は両者で独立に（Talos は低い確度で）出ている</li>
+      </ul>
+    </td></tr>
+    <tr><th>仮説（未確認）</th><td>
+      <ul>
+        <li>侵害された開発者アカウントの当初の侵入経路は未確認（研究者自身が未解決としている）</li>
+        <li>運用の目的（暗号資産の窃取が主か、開発者経由のさらなるサプライチェーン侵害の足場作りか）の切り分けはレポートでも確定していない</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>ATT&amp;CK タグ（後付け・暫定）</h2>
+  <p class="note">一次情報に ATT&amp;CK 表はないため、本基盤側のタグ付け（後付け）。</p>
+  <p>
+    <span class="tag tactic">Initial Access</span><span class="tag tactic">Execution</span><span class="tag tactic">Persistence</span><span class="tag tactic">Credential Access</span><span class="tag tactic">Discovery</span><span class="tag tactic">Collection</span><span class="tag tactic">Command and Control</span>
+  </p>
+  <ul>
+    <li>T1195.002 Supply Chain Compromise: Compromise Software Supply Chain（侵害アカウントによる正規リポジトリへの偽造コミットとビルドフック）</li>
+    <li>T1059.007 Command and Scripting Interpreter: JavaScript（prebuild フックとローダ）</li>
+    <li>T1105 Ingress Tool Transfer（ローダと次段スクリプトの取得）</li>
+    <li>T1102.001 Web Service: Dead Drop Resolver（GitLab の公開 config.json から C2 を引く）</li>
+    <li>T1071.001 Application Layer Protocol: Web Protocols（wss://api.chestsoi.ink へのチェックインとポート443の平文 HTTP）</li>
+    <li>T1555.003 Credentials from Web Browsers（ブラウザのパスワードと Cookie）</li>
+    <li>T1539 Steal Web Session Cookie（ブラウザセッションの窃取）</li>
+    <li>T1552.004 Credentials In Files: Private Keys（SSH 鍵）</li>
+    <li>T1552.001 Credentials In Files（.env、.npmrc）</li>
+    <li>T1053.005 Scheduled Task（Windows の GoogleUpdateSupporterNode）</li>
+    <li>T1543.001 Create or Modify System Process: Launch Agent（macOS の launchd ジョブ com.google.UpdateSupporter。Agent／Daemon の別は一次情報に明示がなく仮置き）</li>
+    <li>T1543.002 Create or Modify System Process: Systemd Service（Linux の google-agent.service）</li>
+    <li>T1113 Screen Capture（運用者のスクリーンショット命令）</li>
+    <li>T1083 File and Directory Discovery（ホームディレクトリや /Applications の一覧）</li>
+    <li>T1036 Masquerading（Google のアップデートを装うエージェント）</li>
+    <li>自由分類: 偽造コミットの見分け — 未署名なのに committer が GitHub を名乗るコミット、置き換えたコミットと重複する author／date／message、デフォルトブランチが develop のリポジトリに生えた main ブランチ</li>
+    <li>自由分類: 自己増殖する資格情報窃取 — 盗むのは他人のリポジトリへ push するのに必要な資格情報そのもの</li>
+  </ul>
+
+  <h2>検知</h2>
+  <table>
+    <tr><th>ソース記載</th><td>
+      <ul>
+        <li>偽造コミットの見分け（研究者の挙げる "Forge tells"）: 未署名なのに committer が GitHub &lt;noreply@github.com&gt; を名乗るコミット、置き換えたコミットと author／date／message が重複するコミット、デフォルトブランチが develop のリポジトリに新しく生えた main ブランチ、同一コミットで追加される prebuild／preinstall フックと scripts/*.js ローダ</li>
+        <li>ホスト側の痕跡: launchd の com.google.UpdateSupporter、systemd の google-agent.service、スケジュールタスク GoogleUpdateSupporterNode、/var/tmp/verify_m と /var/tmp/verify_w、stage-2 インストーラの deepfake_guard という見せかけ、Documents\.user_cached</li>
+        <li>振る舞いと文字列: ステージパス /verify_m、/verify_w（10月の波）と /check_m、/check_w（8月の波）、ルアーページのタイトル "Enter your invitation | ICAGLLMBT 2027"、コンソールの "Subtensor Sign In"、エージェントのチェックインは wss://api.chestsoi.ink とポート443の平文 HTTP</li>
+        <li>IOC: ドメイン icagllmbt.space、api.chestsoi.ink ほか、IP 207.241.172.222／193.160.32.10／208.84.100.64、GitLab の drop-indexings/tasks、偽造コミットの SHA 群とローダの SHA-256（レポートの Indicators 節）。綴り間違いドメイン api.chestoi.ink は未登録で、登録すればこのキャンペーンのトラフィックを横取りできる状態にある（研究者は "watch it" とする）</li>
+      </ul>
+    </td></tr>
+    <tr><th>導いた観点（推論）</th><td>
+      <ul>
+        <li>GitHub の「署名の有無」だけでは足りず、活動ログ側の pusher と force-push の発生自体を監査対象にする観点。Verified バッジの複製は見た目では見抜けない（推論）</li>
+        <li>開発者端末の .npmrc と SSH 鍵は「リポジトリへの書込権限そのもの」として、通常の資格情報より重く扱う観点。盗難＝サプライチェーン侵害の起点になる（推論）</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>裏付け</h2>
+  <p>SafeDep の2件の報告（antd-img-crop 侵害と、hugo-paper／mevn-cli への偽造コミット）が元々の報告で、本レポートはその追跡の発展。Genians の Kimsuky 分析（2026年8月）と Fortinet の北朝鮮関連キャンペーン整理が帰属の突き合わせ先。本レポート自体は独立研究者1名の追跡で、コンソール観測は本人のスナップショットに基づく。</p>
+  <p><a href="record-overlord-uat12643.html">Overlord RAT と UAT-12643</a>（Cisco Talos）とは、名前と Go エージェント、北朝鮮系評価の方向は重なるが、届け方と C2 解決が異なり、同一性の断定はしない。Operation ShadowCloud／GitDoor（GitHub を C2 に使う別キャンペーン、中国語話者の諜報作戦とされる）とは、プラットフォーム悪用の主題は重なるが別件。</p>
+
+  <h2>出典</h2>
+  <ul>
+    <li>一次情報: veryserious.systems「Inside the DPRK's Overlord campaign」（2026-12-02）— <a href="https://research.veryserious.systems/inside-the-dprks-overlord-campaign/">research.veryserious.systems</a></li>
+    <li>告知ポスト: @blackorbird（2026-12-04）: <a href="https://x.com/blackorbird/status/2128868860963250518">x.com/blackorbird/status/2128868860963250518</a></li>
+  </ul>
+  <p class="note">確度について: 独立研究者1名の1か月にわたる追跡レポートを精読した単一ソースの記録です。コンソール観測は研究者本人の記録に基づきます。Talos の Overlord／UAT-12643 との同一性は断定しておらず、関連付けのみとしています。</p>
+
+  <div class="footer">TTP Watch — Jawfish Lab.<br>
+  このサイトのレコードは AI（LLM）を使って生成・レビューし、人間が承認したものです。内容の正確性は保証しませんので、必ず一次情報で確認してください。詳しくは<a href="about.html">方法について</a>をご覧ください。</div>
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a9208190812d4511813a12aa4ed51229"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

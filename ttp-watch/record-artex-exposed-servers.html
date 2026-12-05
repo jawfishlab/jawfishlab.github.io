@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARTEX の露出サーバー — 韓国金融機関侵害で使われた AI 攻撃スキル19種と運用の記録 | TTP Watch</title>
+<style>
+  body { font-family: "Optimistic AI VF", system-ui, sans-serif; margin: 0; background: #fff; color: #1c1e21; line-height: 1.7; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 64px; }
+  .site { font-size: 13px; color: #606770; border-bottom: 2px solid #1c1e21; padding-bottom: 8px; }
+  .site b { color: #1c1e21; }
+  h1 { font-size: 24px; line-height: 1.4; margin: 20px 0 8px; }
+  .meta { font-size: 13px; color: #606770; border-bottom: 1px solid #ddd; padding-bottom: 12px; }
+  nav { font-size: 13.5px; margin: 12px 0 24px; }
+  nav a { margin-right: 16px; }
+  .tag { display: inline-block; font-size: 12px; border: 1px solid #999; border-radius: 999px; padding: 1px 9px; margin: 2px 3px 2px 0; color: #333; }
+  .tag.status { border-color: #2e7d32; color: #2e7d32; background: #eef7ee; }
+  .tag.tactic { border-color: #5b7fa6; color: #2f4d6d; }
+  h2 { font-size: 17px; margin: 28px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .chain { border: 1px solid #ddd; padding: 12px 16px; font-size: 14px; background: #fafafa; }
+  .chain .arrow { color: #888; padding: 0 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid #e3e3e3; text-align: left; padding: 6px 8px; vertical-align: top; }
+  th { width: 180px; color: #606770; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; background: #f2f2f2; padding: 0 4px; border-radius: 3px; word-break: break-all; }
+  .note { font-size: 13px; color: #606770; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; font-size: 14.5px; }
+  a { color: #1a5fb4; }
+  .footer { margin-top: 40px; border-top: 1px solid #ddd; font-size: 12.5px; color: #888; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b>Jawfish Lab.</b> / TTP Watch</div>
+  <nav>
+    <a href="index.html">一覧</a>
+    <a href="matrix.html">ATT&amp;CK マトリックス</a>
+    <a href="reports.html">統合レポート</a>
+    <a href="about.html">方法について</a>
+  </nav>
+
+  <h1>ARTEX の露出サーバー — 韓国金融機関侵害で使われた AI 攻撃スキル19種と運用の記録</h1>
+  <div class="meta">
+    報告: 2026-12-04　取り込み: 2026-12-05<br>
+    <span class="tag status">分析済み（複数ソース）</span>
+    <span class="tag">Hunt.io</span>
+    <span class="tag">ARTEX</span>
+    <span class="tag">AI スキル</span>
+  </div>
+
+  <h2>手順の流れ</h2>
+  <div class="chain">
+    インターネットに面した金融機関の周辺サービス <span class="arrow">→</span> ARTEX エージェント（Claude Code ハーネス、DeepSeek／GLM／Grok） <span class="arrow">→</span> スキル19種で偵察・Web 検証・APK 解析 <span class="arrow">→</span> データ窃取<br>
+    運用者側: コンソール 38.244.50[.]120 <span class="arrow">→</span> Hong Kong ジャンプサーバー 23.248.226[.]250 のオープンディレクトリにスキル・トンネル・資格情報が露出
+  </div>
+
+  <h2>要約</h2>
+  <p>韓国の金融機関7社への侵入（2026年9月下旬〜10月上旬）で使われた AI エージェント型ペンテストフレームワーク ARTEX の運用者サーバーが、オープンディレクトリで露出していた。Hunt.io がコンソール機から Hong Kong のジャンプサーバーを辿ると、Claude Code 向けに書かれた再利用可能な「スキル」19種と、その呼び出し記録147件、複数モデルへのルーティング用シム、逆向き SSH トンネルの維持スクリプト、資格情報ファイルまでが読める状態だった。スキルはコード監査、偵察、Web インジェクション、WAF バイパス、APK 解析、クラウドフォン操作、支払いロジック検証など、金融機関の周辺サービス（ブローカー向け融資進捗照会、行員向けモバイル業務支援）を攻めるための作業部品で、AI エージェントがそれを組み合わせて侵入を進める運用の実像が、運用者側の記録から裏付けられた。</p>
+
+  <h2>観測・推論・仮説</h2>
+  <table>
+    <tr><th>観測（一次情報）</th><td>
+      <ul>
+        <li>キャンペーン（CrowdStrike 2026-10-07、Genians 2026-10-12）: 韓国の金融機関7社がインターネットに面したシステム経由で侵入されデータを盗まれた。標的には金融ブローカー向けの融資進捗照会サービスと、行員向けモバイル業務支援システムが含まれた。被害規模は Hunt.io の報告で約66,000〜67,000人と約2,200社（個人・雇用・収入・融資情報）。ただし CrowdStrike は被害組織の総数を確認しておらず、この数字は報告ベースの推計</li>
+        <li>ARTEX は中国で開発されたオープンソースの自律型ペンテストフレームワーク（AGPL-3.0）。GitHub リポジトリと Docker イメージは 10月11日に削除された（フォークとミラーは残る、Genians）</li>
+        <li>運用者は CrowdStrike の評価（中程度の確度）で、中国語話者の単独の個人で金銭目的。既存の脅威グループではない。盗んだ情報の売却先として韓国の Telegram のデータ販売グループを探すよう Claude に依頼したセッションもあった。あるセッションのプロンプトには Telegram のユーザー名 YY520CN と広東省茂名市という個人情報が含まれ、CrowdStrike は運用者本人のものらしいとする</li>
+        <li>モデル構成: インターフェースは Claude Code だが、実モデルは DeepSeek V4.1 Flash が主で、GLM 5.3 と Grok 4.6 が追加セッションで使われた。再販ドメイン xcai[.]pro 経由の利用もあった（CrowdStrike／Hunt.io）</li>
+        <li>露出インフラ（Hunt.io）: コンソール機 38.244.50[.]120（Los Angeles、Cogent。ARTEX のログイン画面は中国語タイトル「自律型ペンテストコンソール」で 443 と 8090 に露出、Gemini2API の管理画面や Tinyproxy も稼働）から、Hong Kong のジャンプサーバー 23.248.226[.]250 のオープンディレクトリに辿り着いた。42ファイル、2フォルダ、約105MB</li>
+        <li>ジャンプサーバーの中身: コンソールへの逆向き SSH トンネルを維持するスクリプト3本（sshpass 使用、トンネルの1つは grok2api と命名）、ローカルリレー、ファイルコピーの仕組み、Zhipu AI のキー等を含む資格情報ファイル、モデルルーティング用シム（ds-models-shim.py、xcai-effort-shim.py 等）。ファイル群はコンソール側をトンネルの宛先として参照しており、「資格情報をセッションに貼るな」という運用者自身への注意書きを含むファイルまでが、オープンディレクトリに置かれていた</li>
+        <li>スキル19種（Claude Code 向けの再利用可能な指示書で、19個の別々のエクスプロイトではない）: code-audit、recon、web-inject、hae、cloud-phone、xingjie-cloudphone、hemax-adb、js-api-mining、waf-bypass、web-auth、tg-miniapp、apk-download、oversea-cloudphone、b2-archive、decompile、apk-internal-hunting、attack-variants、file-ssrf、payment-logic。呼び出しは147件記録されていたが、どのスキルがどの銀行に使われ、どれが侵害に結びついたかは記録からは分からない</li>
+        <li>プロキシ: 回転型プロキシ（154.201.79[.]246:443）越しの初期サンプル100 ID から出口 IP 79件を観測（米国26、オランダ9など）</li>
+        <li>ポート8001 には DNS コールバックで実行を確認する JNDI/LDAP エクスプロイトのステージング一式もあった</li>
+        <li>同じディレクトリにあった Linux 権限昇格エクスプロイト（CVE-2022-2588、CVE-2025-5054）や暗号資産の出金ツール、iOS／Android ユーティリティは、銀行侵害との直接の結びつきを Hunt.io は確認できていない</li>
+        <li>枠組み自体の普及: ARTEX が見つかったホストは別調査で 5,083 台（導入台数であって攻撃の確認数ではない）。Hunt.io のスキャンでは30か国 1,303 IP が ARTEX とタグされた</li>
+      </ul>
+    </td></tr>
+    <tr><th>推論</th><td>
+      <ul>
+        <li>運用の型は「エージェントに作業部品（スキル）を持たせ、周辺サービスを広く浅く試す」もので、標的が本丸のオンラインバンキングではなく、ブローカー向け照会サービスや行員向け支援システムという周辺に寄っている。Hunt.io は運用者のツールが IDOR（参照先の権限確認不備）の検証に合っていると述べる（二次まとめ経由の確認）</li>
+        <li>モデルを複数社のものに入れ替え可能にし、再販業者経由で調達する構成は、特定モデルの利用停止や検知に対する運用の継続性を意識したものと読める</li>
+        <li>運用者の OpSec の弱さ（オープンディレクトリ、資格情報の平置き、自分宛ての注意書きの露出）が、防御側にとって最大の情報源になった。AI 攻撃の記録が「スキル」という形で再利用可能な部品として残るため、運用者の作業手順が平時より具体的に復元できる</li>
+      </ul>
+    </td></tr>
+    <tr><th>仮説（未確認）</th><td>
+      <ul>
+        <li>147件のスキル呼び出しのうち、実際に侵害に結びついたものの特定はできていない（Hunt.io 自身の留保）</li>
+        <li>露出していた Linux／暗号資産関連の素材が、別の活動（次のキャンペーンの準備等）に使われる予定だったかは未確認</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>ATT&amp;CK タグ（後付け・暫定）</h2>
+  <p class="note">一次情報に ATT&amp;CK 表はないため、本基盤側のタグ付け（後付け）。エージェントの個別の攻撃手順（どのスキルが何をしたか）は公表情報では粒度が足りず、それ以上のタグ付けは見送った。T1588.007 は二次まとめが Hunt.io 報告に付けた対応付け。</p>
+  <p>
+    <span class="tag tactic">Resource Development</span><span class="tag tactic">Initial Access</span><span class="tag tactic">Command and Control</span>
+  </p>
+  <ul>
+    <li>T1190 Exploit Public-Facing Application（インターネットに面したシステム経由の侵入という先行報告に基づく）</li>
+    <li>T1588.007 Obtain Capabilities: Artificial Intelligence（AI エージェント基盤とモデルサービスの調達・利用）</li>
+    <li>T1572 Protocol Tunneling（コンソールへの逆向き SSH トンネル）</li>
+    <li>T1090.002 Proxy: External Proxy（回転型外部プロキシ）</li>
+    <li>T1071.004 Application Layer Protocol: DNS（JNDI エクスプロイトの DNS コールバックによる実行確認）</li>
+    <li>自由分類: AI スキルライブラリ — Claude Code 向けの再利用可能な指示書19種。別々のエクスプロイトではなく、エージェントが組み合わせて使う作業部品</li>
+  </ul>
+
+  <h2>検知</h2>
+  <table>
+    <tr><th>ソース記載</th><td>
+      <ul>
+        <li>周辺サービスの棚卸しと権限確認: ブローカー向け照会ツールや行員ポータルなど、オンラインバンキング本体でないサービスがインターネットから届く状態にないか、機微なレコードへの全リクエストにアクセス制御が効いているかを確認し、多数アカウントへの反復照会をログで見る（Cyber Security News の記事が Hunt.io／先行報告を受けて挙げる防御側の確認点）</li>
+        <li>ARTEX 導入ホストの探索手がかり: TLS 証明書のフィンガープリント（発行者組織 ARTEX を含む証明書メタデータ）、HTTP タイトル一致、Hunt.io の AttackCapture 上の分類が、インフラのピボットに使われた（Hunt.io）</li>
+        <li>IOC: 38.244.50[.]120（コンソール）、23.248.226[.]250（ジャンプサーバー）、154.201.79[.]246（プロキシ）、xcai[.]pro（モデル再販）、u6ud2s.dnslog[.]cn（JNDI の DNS コールバック）</li>
+      </ul>
+    </td></tr>
+    <tr><th>導いた観点（推論）</th><td>
+      <ul>
+        <li>AI エージェント型の攻撃では、リクエストの速さや正確さより「作業の網羅性と反復」が特徴になりやすい。多数アカウント・多数エンドポイントへの均質な試行パターンを、自動化された業務利用と切り分けて見る観点（推論）</li>
+        <li>自組織の公開資産にオープンディレクトリがないかという古典的な確認が、攻撃側のインフラにも防御側の情報収集にも効くという対称性。攻撃者の露出は防御側の無償のインテリジェンス源になる（推論）</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>裏付け</h2>
+  <p>CrowdStrike のブログ（2026-10-07、キャンペーンと運用者像）、Genians Security Center（2026-10-12）、Hunt.io「ARTEX Exposed」（2026-11-04、露出サーバーの調査）、Security Affairs（2026-11-07）と Infosecurity Magazine の報道。Cyber Security News の記事（2026-12-04）は Hunt.io 調査の紹介。</p>
+  <p>主題の近さでは、レコード7 偽 MCP サーバー／Beretta（AI ツールチェーンの悪用）とレコード2 Neural Override RAT（LLM を計画生成に使う RAT）があるが、いずれも別件。本件は「攻撃者が AI エージェント基盤を運用し、その部品と記録が露出から復元された」事例として置く。</p>
+  <p>被害規模の数字は Hunt.io の推計で CrowdStrike は総数を確認していません。スキルの呼び出しと個別の侵害の結びつきは Hunt.io 自身が分からないとしています。</p>
+
+  <h2>出典</h2>
+  <ul>
+    <li>一次情報（Hunt.io 調査の紹介）: Cyber Security News, Guru Baran「Exposed ARTEX Servers Reveal 19 AI Hacking Skills Used in South Korean Bank Attack」（2026-12-04）— <a href="https://cybersecuritynews.com/artex-ai-hacking-skills-exposed/">cybersecuritynews.com</a></li>
+    <li>Hunt.io「ARTEX Exposed: Mapping the Infrastructure Behind the South Korean Bank Breaches」（2026-11-04）</li>
+    <li>CrowdStrike のブログ（2026-10-07、キャンペーンと運用者像）</li>
+    <li>Genians Security Center（2026-10-12）</li>
+    <li>整理: Security Affairs, Pierluigi Paganini「Inside ARTEX: AI Hacking Tools, Exposed Servers and South Korean Bank Breaches」（2026-11-07）— <a href="https://securityaffairs.com/202607/ai/inside-artex-ai-hacking-tools-exposed-servers-and-south-korean-bank-breaches.html">securityaffairs.com</a></li>
+    <li>告知ポスト: @The_Cyber_News（2026-12-04）: <a href="https://x.com/the_cyber_news/status/2128826809026482219">x.com/the_cyber_news/status/2128826809026482219</a></li>
+  </ul>
+  <p class="note">確度について: 被害規模は Hunt.io の推計で CrowdStrike は総数を確認していません。スキルの呼び出し記録と個別の侵害の結びつきも不明です。T1588.007 は二次まとめが Hunt.io 報告に付けた対応付けで、一次情報側の ATT&amp;CK 表はありません。</p>
+
+  <div class="footer">TTP Watch — Jawfish Lab.<br>
+  このサイトのレコードは AI（LLM）を使って生成・レビューし、人間が承認したものです。内容の正確性は保証しませんので、必ず一次情報で確認してください。詳しくは<a href="about.html">方法について</a>をご覧ください。</div>
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a9208190812d4511813a12aa4ed51229"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
