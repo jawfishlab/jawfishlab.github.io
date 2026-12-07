@@ -62,9 +62,6 @@
   </div>
 
   <div class="rec">
-    <div class="date">報告日 2026-12-03 / 取り込み 2026-12-04</div>
-
-  <div class="rec">
     <div class="date">報告日 2026-12-04 / 取り込み 2026-12-05</div>
     <div class="title"><a href="record-veeam-vspc.html">Veeam Service Provider Console の脆弱性チェーン — エージェントなりすましから RCE への悪用開始</a></div>
     <div class="sum">MSP が使う Veeam Service Provider Console の2件の脆弱性が悪用開始。エージェントの GUID を自己申告で通して本物の証明書を発行させ、任意ファイル書込から RCE へ。8月に修正済みだったが、発行済み証明書は失効しない。</div>
@@ -111,6 +108,8 @@
     <span class="tag tactic">Initial Access</span>
   </div>
 
+  <div class="rec">
+    <div class="date">報告日 2026-12-03 / 取り込み 2026-12-04</div>
     <div class="title"><a href="record-clickfix-evolution.html">ClickFix の進化 — ドメインコントローラーへの横移動、IT ソフト風 RAT、PNG ステガノ、キャッシュ事前配置の4チェーン</a></div>
     <div class="sum">Huntress が束ねた ClickFix の進化形。偽 Cloudflare の検証体験の先に、WinRM と逆向き SSH で DC へ横移動する例、RustDesk に名寄せした RAT「DuskDesk」、PNG ピクセルへの埋め込み、17,635 バイトちょうどのファイルのキャッシュ事前配置が続く。</div>
     <span class="tag status">分析済み（単一ソース）</span>
@@ -257,9 +256,6 @@
   </div>
 
   <div class="rec">
-    <div class="date">報告日 2026-06-29 / 取り込み 2026-12-04</div>
-
-  <div class="rec">
     <div class="date">報告日 2026-11-13 / 取り込み 2026-12-05</div>
     <div class="title"><a href="record-geovision-xmrig.html">GeoVision カメラソフトの悪用 — BYOVD と IFEO ハイジャックを経て XMRig へ</a></div>
     <div class="sum">公開露出していた GeoVision のカメラ管理ソフトを起点に、BYOVD と IFEO ハイジャックを経て Go 製ローダが XMRig を配置。13組織で観測され、活動の大半は 11月8〜10日に集中した。</div>
@@ -271,6 +267,8 @@
     <span class="tag tactic">Impact</span>
   </div>
 
+  <div class="rec">
+    <div class="date">報告日 2026-06-29 / 取り込み 2026-12-04</div>
     <div class="title"><a href="record-dfir-bumblebee-akira.html">Bumblebee／AdaptixC2 から Akira へ — トロイ化インストーラから始まるランサムウェア侵入事例</a></div>
     <div class="sum">Bing 検索の SEO ポイズニングでトロイ化 MSI を IT 管理者に実行させ、DLL サイドローディングで Bumblebee、プロセス注入で AdaptixC2 の第2の C2 へ。wbadmin で ntds.dit を抜き、Veeam や LSASS から資格情報を集め、逆向き SSH トンネルと FileZilla の SFTP で約77GB を持ち出して、初回アクセスから約44時間後に Akira を展開した。</div>
     <span class="tag status">分析済み（単一ソース）</span>
