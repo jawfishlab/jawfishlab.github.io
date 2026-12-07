@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vinci RAT — Microsoft Store 公開の Electron アプリ「Setup Assistant」をバックドアに使うキャンペーン | TTP Watch</title>
+<style>
+  body { font-family: "Optimistic AI VF", system-ui, sans-serif; margin: 0; background: #fff; color: #1c1e21; line-height: 1.7; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 64px; }
+  .site { font-size: 13px; color: #606770; border-bottom: 2px solid #1c1e21; padding-bottom: 8px; }
+  .site b { color: #1c1e21; }
+  h1 { font-size: 24px; line-height: 1.4; margin: 20px 0 8px; }
+  .meta { font-size: 13px; color: #606770; border-bottom: 1px solid #ddd; padding-bottom: 12px; }
+  nav { font-size: 13.5px; margin: 12px 0 24px; }
+  nav a { margin-right: 16px; }
+  .tag { display: inline-block; font-size: 12px; border: 1px solid #999; border-radius: 999px; padding: 1px 9px; margin: 2px 3px 2px 0; color: #333; }
+  .tag.status { border-color: #2e7d32; color: #2e7d32; background: #eef7ee; }
+  .tag.tactic { border-color: #5b7fa6; color: #2f4d6d; }
+  h2 { font-size: 17px; margin: 28px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .chain { border: 1px solid #ddd; padding: 12px 16px; font-size: 14px; background: #fafafa; }
+  .chain .arrow { color: #888; padding: 0 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid #e3e3e3; text-align: left; padding: 6px 8px; vertical-align: top; }
+  th { width: 180px; color: #606770; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; background: #f2f2f2; padding: 0 4px; border-radius: 3px; word-break: break-all; }
+  .note { font-size: 13px; color: #606770; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; font-size: 14.5px; }
+  a { color: #1a5fb4; }
+  .footer { margin-top: 40px; border-top: 1px solid #ddd; font-size: 12.5px; color: #888; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b>Jawfish Lab.</b> / TTP Watch</div>
+  <nav>
+    <a href="index.html">一覧</a>
+    <a href="matrix.html">ATT&amp;CK マトリックス</a>
+    <a href="reports.html">統合レポート</a>
+    <a href="about.html">方法について</a>
+  </nav>
+
+  <h1>Vinci RAT — Microsoft Store 公開の Electron アプリ「Setup Assistant」をバックドアに使うキャンペーン</h1>
+  <div class="meta">
+    報告: 2026-11-23　取り込み: 2026-12-06<br>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">eSentire</span>
+    <span class="tag">Vinci RAT</span>
+    <span class="tag">Setup Assistant</span>
+    <span class="tag">Microsoft Store</span>
+    <span class="tag">Electron</span>
+  </div>
+
+  <h2>手順の流れ</h2>
+  <div class="chain">
+    偽 Snipping Tool サイト <span class="arrow">→</span> Microsoft 署名の Store インストーラ <span class="arrow">→</span> Store 公開の Electron アプリ「Setup Assistant」（バックドア） <span class="arrow">→</span> Downloads 監視や C2 主導の更新を契機に C2 供給コードを実行 <span class="arrow">→</span> AMSI 無効化とスケジュールタスク永続化のステージャ <span class="arrow">→</span> PowerShell 製 Vinci RAT
+  </div>
+
+  <h2>要約</h2>
+  <p>偽の Snipping Tool ダウンロードサイトから Microsoft 署名の Store インストーラを踏ませ、Microsoft Store 公開の Electron アプリ「Setup Assistant」（発行者 ETPS Ltd）自体をバックドアとして使うキャンペーン。アプリは C2 から設定とコードを受け取り、Downloads フォルダの監視や C2 主導の更新を契機に任意の PowerShell／JavaScript を実行する。その先で AMSI 無効化とスケジュールタスク永続化を行うステージャが、未報告の PowerShell 製 RAT「Vinci RAT」を取得した。eSentire が Microsoft の abuse フォームへ報告したが当初は「規約違反ではない」とされ、アプリは後に Store から削除された。</p>
+
+  <h2>観測・推論・仮説</h2>
+  <table>
+    <tr><th>観測（一次情報）</th><td>
+      <ul>
+        <li>侵入は2026年11月初旬。被害者がスニッピングツールを検索して偽サイト <code>snipp.codes-team[.]com</code> へリダイレクトされ、Microsoft 署名の Store インストーラ Snipping-Tool.exe をダウンロード・実行し、Microsoft Store から Setup Assistant がインストールされた（eSentire TRU の調査）</li>
+        <li>Setup Assistant は Electron 製で、エントリポイントの main.js が Obfuscator.io で強く難読化されていた。TRU はこれを Vinci Backdoor と呼ぶ。アプリ自体に RAT 本体は含まれず、C2 供給のコードを実行するバックドアとして設計されていた</li>
+        <li>被害者 ID は SHA-256（コンピュータ名 + ユーザー名 + 文字列「vinci」）で生成される。マルウェア名 Vinci は攻撃チェーン全体に繰り返し現れるこの文字列に由来する</li>
+        <li>設定は <code>https://setup-assistant[.]com/api/config</code> から JSON で取得する。解析時点の設定には Downloads フォルダの監視対象ファイル名 watchNames として MSTeamsSetup.exe と Reader_install.exe が含まれていた。一致すると C2 の /api/telemetry へ HTTP POST し、応答の JavaScript／PowerShell を実行する。ハートビートは /api/collect への POST、外部 IP は api.ipify[.]org で取得して報告、C2 指定 URL を既定ブラウザで開く動作（/api/content）も設定で制御される</li>
+        <li>もう1つの実行経路は C2 主導で、C2 が /api/update-status?device=&lt;victim_id&gt; の更新アクションを開始すると任意コードが実行される。PowerShell は <code>powershell.exe -NoProfile -NonInteractive -Command -</code>（標準入力経由）または -EncodedCommand で、JavaScript は Node.js の vm.runInNewContext で実行される</li>
+        <li>Vinci RAT ステージャはスケジュールタスク経由で動く PowerShell で、AMSI の ScanContent メソッドハンドルの Value を自前のものに差し替える方式で AMSI を無効化し、コンソールウィンドウを隠し、MachineGuid の末尾16桁の16進数から被害者 ID を生成する。C2 は <code>monkeysholder[.]info</code> の /api.php（ステージャ用。RAT 本体は /index.php を使う）で、WinHttp.WinHttpRequest.5.1 COM 経由、Chrome 131 を装う User-Agent を使う。RAT 本体の取得応答は16進数形式で、Trace-Id ヘッダー値から導出した XOR 鍵で復号される</li>
+        <li>永続化はステージャが初回実行時に作るスケジュールタスクで、トリガーは10分間隔。タスクがステージャを再実行し、Vinci RAT を取得・復号・実行する</li>
+        <li>Vinci RAT は約800行の PowerShell。機能はホスト指紋の収集（コンピュータ名、ユーザー名、Windows バージョン、アーキテクチャ、ロケール、タイムゾーン、稼働時間、ドメイン等）、HKLM\Software への書込み可否による権限確認、cmd.exe 経由のリモートシェル、攻撃者指定 TCP へのリバースシェル、C2 供給ファイルの ProgramData への配置、EXE の実行（%TEMP% への書出し、WMI 経由、メモリ内での PE 実行）、DLL の実行（rundll32.exe または LoadLibraryA）、ファイル／ファイルレスの PowerShell 実行、VirtualAlloc と VirtualProtect を使うシェルコードのメモリ内実行。セキュリティ製品18種の導入有無をインストールディレクトリ等で確認する</li>
+        <li>インフラ: ルートドメイン codes-team[.]com は 2026年3月21日登録。Microsoft Teams や Roblox のダウンロードページを装うサブドメイン（teams.codes-team[.]com 等）の DNS レコードがある。Setup Assistant の Store リリース日は 2026年6月1日で、少なくとも5か月間 Store に検出されず置かれていた</li>
+        <li>TRU が Microsoft Store の abuse フォームから報告したところ、Microsoft は「規約違反ではない」と回答した。TRU は、マルウェアが明確に難読化されバックドアとして機能しており、Microsoft 自身のマルウェア判定基準に合致すると反論している。2026年11月26日時点でアプリは Store から削除されている（削除した主体は一次情報に明記されていない）</li>
+        <li>IOC（eSentire 公開分）: ドメインは snipp.codes-team[.]com、setup-assistant[.]com、monkeysholder[.]info。Vinci RAT の C2 の A レコードは 67.43.239[.]139。Snipping-Tool.exe の SHA-256 は <code>8beaa8db7b85c08de59313a53c67e7ed0f1c62cd54991555d41561b68c49808f</code> で、バックドア、ステージャ、RAT の難読化版・解除版のハッシュも公開されている</li>
+      </ul>
+    </td></tr>
+    <tr><th>推論</th><td>
+      <ul>
+        <li>Electron の文脈での位置づけ: 本件は正規アプリの app.asar が改ざんされた事例ではない。eSentire のレポートに app.asar への言及はなく、アプリは発行者 ETPS Ltd が最初からバックドアとして Store に公開したもので、難読化はアプリ同梱の main.js に対するものだった。app.asar 改ざん型（G.SKILL／Twake 等）とは「信頼される配布経路＋Electron」という入口は共通するが、改ざんの有無という点では別系統として扱うべき事例</li>
+        <li>Downloads フォルダの監視対象が Teams と Adobe Reader のインストーラ名である点は、被害者が別の正規ソフトを入手しようとするタイミングを次の実行契機に使う設計と読める。ルートドメイン側の Teams／Roblox 偽装サブドメインとも整合する</li>
+        <li>Store の審査と abuse 対応の時間差（約5か月の掲載、報告後も当初は違反なしの回答）は、配布経路の信頼を攻撃側がそのまま使える期間を生んでいた</li>
+      </ul>
+    </td></tr>
+    <tr><th>仮説（未確認）</th><td>
+      <ul>
+        <li>攻撃者の素性、被害規模（インストール数、他に Vinci RAT まで到達した端末の数）は一次情報では不明</li>
+        <li>アプリを Store から削除したのが Microsoft か攻撃者側かは未確認</li>
+        <li>Teams／Roblox 偽装サブドメイン経由の別ルアーが実際に使われたかは、DNS の存在以上の裏付けがない</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>ATT&amp;CK タグ（後付け・暫定）</h2>
+  <p class="note">一次情報に ATT&amp;CK 表はないため、本基盤側のタグ付け（後付け）。</p>
+  <p>
+    <span class="tag tactic">Initial Access</span><span class="tag tactic">Execution</span><span class="tag tactic">Persistence</span><span class="tag tactic">Defense Evasion</span><span class="tag tactic">Discovery</span><span class="tag tactic">Command and Control</span>
+  </p>
+  <ul>
+    <li>T1204.002 User Execution: Malicious File（偽サイトからのインストーラのダウンロードと実行）</li>
+    <li>T1036 Masquerading（Snipping Tool や Microsoft 署名への偽装）</li>
+    <li>T1059.001 PowerShell（ステージャと RAT 本体）</li>
+    <li>T1059.003 Windows Command Shell（cmd.exe 経由のリモートシェル）</li>
+    <li>T1059.007 JavaScript（Node.js の vm.runInNewContext による C2 供給 JavaScript の実行）</li>
+    <li>T1027 Obfuscated Files or Information（Obfuscator.io 難読化と16進数＋XOR の符号化）</li>
+    <li>T1620 Reflective Code Loading（メモリ内での PE 実行）</li>
+    <li>T1053.005 Scheduled Task（10分間隔のスケジュールタスクによる永続化）</li>
+    <li>T1685 Disable or Modify Tools（ScanContent メソッドハンドル差し替えによる AMSI 無効化）</li>
+    <li>T1071.001 Application Layer Protocol: Web Protocols（HTTP の C2）</li>
+    <li>T1082 System Information Discovery（ホスト指紋の収集）</li>
+    <li>T1518.001 Software Discovery: Security Software Discovery（セキュリティ製品18種の列挙）</li>
+    <li>T1105 Ingress Tool Transfer（C2 からのペイロード取得）</li>
+  </ul>
+
+  <h2>検知</h2>
+  <table>
+    <tr><th>ソース記載</th><td>
+      <ul>
+        <li>eSentire TRU の「What can you learn」節: AMSI の ScanContent に対するメソッドハンドル差し替えは強い振る舞いシグナルで、不審な PowerShell コマンドライン（<code>powershell.exe -NoProfile -NonInteractive -Command -</code>、-EncodedCommand、-ExecutionPolicy Bypass -File、-NonI -W Hidden -enc）との併存で特に効く</li>
+        <li>同節の追加シグナル: 符号化・難読化された PowerShell を実行するスケジュールタスク、C2 パス（/api.php、/index.php、/api/config、/api/update-status、/api/telemetry）へのリクエスト、カスタム HTTP ヘッダー（Client-Id、Client-Version、Request-Id、Trace-Id、Trace-Session、Trace-Unique）</li>
+        <li>TRU の推奨: Microsoft Store で入手可能であることを安全の証明とみなさず、GPO、AppLocker、WDAC、Intune で Store アプリの導入を制限し、低採用・低評価のアプリはセキュリティレビューを通す</li>
+      </ul>
+    </td></tr>
+    <tr><th>導いた観点（推論）</th><td>
+      <ul>
+        <li>Store アプリの棚卸しでは発行者名と導入経路（Store 検索からか、外部サイトのインストーラ経由か）を併せて見る観点。外部の偽ダウンロードサイトから Store へ誘導する形は、Store 内検索だけの監視では見えない（推論）</li>
+        <li>Electron アプリについては、署名や Store 掲載の有無ではなく、同梱スクリプトの難読化の有無と外部設定取得（/api/config 型）の振る舞いで見る観点（推論）</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>裏付け</h2>
+  <p>一次情報は eSentire Threat Response Unit（TRU）のブログ単独。The Hacker News（2026-11-27）が eSentire 報告を紹介し、BetaNews 等の二次報道もあるが、いずれも eSentire の単一報告に基づき、独立した別ベンダーの裏付けは確認していない。</p>
+  <p>関連: Electron app.asar 改ざんの文脈では、本基盤の G.SKILL／Twake（署名済み正規アプリの app.asar 改ざん型）と対比される事例。本件は改ざん型ではなく、悪性 Electron アプリの正規ストア配布型。Unit 42 の Microsoft Store 系事例（STORESOCKS 等）との同一性は未照合。</p>
+
+  <h2>出典</h2>
+  <ul>
+    <li>一次情報: eSentire Threat Response Unit「Vinci RAT Lives in the Microsoft Store」（2026-11-23）— <a href="https://www.esentire.com/blog/vinci-rat-lives-in-the-microsoft-store">esentire.com</a></li>
+    <li>紹介: The Hacker News, Ravie Lakshmanan「Microsoft Store App Found Delivering Vinci RAT Capable of Remote System Control」（2026-11-27）— <a href="https://thehackernews.com/2026/11/microsoft-store-app-found-delivering.html">thehackernews.com</a></li>
+    <li>告知ポスト: @Huntio（2026-11-27）: <a href="https://x.com/Huntio/status/2126359135646077435">x.com/Huntio/status/2126359135646077435</a></li>
+  </ul>
+  <p class="note">確度について: 一次情報は eSentire 単独の報告で、攻撃者の素性や被害規模は未確認です。アプリを Store から削除した主体も一次情報に明記されていません。</p>
+
+  <div class="footer">TTP Watch — Jawfish Lab.<br>
+  このサイトのレコードは AI（LLM）を使って生成・レビューし、人間が承認したものです。内容の正確性は保証しませんので、必ず一次情報で確認してください。詳しくは<a href="about.html">方法について</a>をご覧ください。</div>
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a9208190812d4511813a12aa4ed51229"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

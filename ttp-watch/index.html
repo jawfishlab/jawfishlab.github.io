@@ -158,6 +158,19 @@
   </div>
 
   <div class="rec">
+    <div class="date">報告日 2026-12-02 / 取り込み 2026-12-06</div>
+    <div class="title"><a href="record-irahook.html">IRAHook — UNO を装う Electron アプリが起動する Java 製 RAT、C2 の発見は ENS 経由</a></div>
+    <div class="sum">UNO を装う Electron アプリ「UnoPlay」が、同梱 Java ランタイムを起動して難読化 JAR の Java 製 RAT を実行する。C2 の発見は Ethereum Name Service のテキストレコード経由で、接続後は WebSocket で HVNC やブラウザ資格情報の窃取を行う。Electron がペイロードではなくランチャーとして使われる型。</div>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">G DATA</span>
+    <span class="tag">IRAHook</span>
+    <span class="tag">UnoPlay</span>
+    <span class="tag">ENS</span>
+    <span class="tag tactic">Defense Evasion</span>
+    <span class="tag tactic">Command and Control</span>
+  </div>
+
+  <div class="rec">
     <div class="date">報告日 2026-12-02 / 取り込み 2026-12-05</div>
     <div class="title"><a href="record-gitdoor-shadowcloud.html">Operation ShadowCloud／GitDoor — GitHub のコミット履歴に残った2年分の諜報命令</a></div>
     <div class="sum">公開 GitHub リポジトリを C2 にした諜報作戦。運営者は命令を通常数時間で消していたが、削除も含めてコミット履歴に残り、Apiiro が2年分・80,409件の命令を復号した。23か国が標的で、Kaspersky の暴露後も活動は止まらなかった。</div>
@@ -217,6 +230,19 @@
     <span class="tag">悪性 MCP サーバー</span>
     <span class="tag tactic">Initial Access</span>
     <span class="tag tactic">Credential Access</span>
+  </div>
+
+  <div class="rec">
+    <div class="date">報告日 2026-11-23 / 取り込み 2026-12-06</div>
+    <div class="title"><a href="record-vinci-rat.html">Vinci RAT — Microsoft Store 公開の Electron アプリ「Setup Assistant」をバックドアに使うキャンペーン</a></div>
+    <div class="sum">偽 Snipping Tool サイトから Microsoft 署名の Store インストーラを踏ませ、Store 公開の Electron アプリ自体をバックドアとして使う。Downloads フォルダの監視や C2 主導の更新を契機に任意コードを実行し、AMSI 無効化とスケジュールタスク永続化のステージャを経て PowerShell 製 RAT へ。eSentire の報告に対し Microsoft は当初「規約違反ではない」と回答した。</div>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">eSentire</span>
+    <span class="tag">Vinci RAT</span>
+    <span class="tag">Setup Assistant</span>
+    <span class="tag">Microsoft Store</span>
+    <span class="tag tactic">Execution</span>
+    <span class="tag tactic">Persistence</span>
   </div>
 
   <div class="rec">

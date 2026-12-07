@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IRAHook — UNO を装う Electron アプリが起動する Java 製 RAT、C2 の発見は ENS 経由 | TTP Watch</title>
+<style>
+  body { font-family: "Optimistic AI VF", system-ui, sans-serif; margin: 0; background: #fff; color: #1c1e21; line-height: 1.7; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 64px; }
+  .site { font-size: 13px; color: #606770; border-bottom: 2px solid #1c1e21; padding-bottom: 8px; }
+  .site b { color: #1c1e21; }
+  h1 { font-size: 24px; line-height: 1.4; margin: 20px 0 8px; }
+  .meta { font-size: 13px; color: #606770; border-bottom: 1px solid #ddd; padding-bottom: 12px; }
+  nav { font-size: 13.5px; margin: 12px 0 24px; }
+  nav a { margin-right: 16px; }
+  .tag { display: inline-block; font-size: 12px; border: 1px solid #999; border-radius: 999px; padding: 1px 9px; margin: 2px 3px 2px 0; color: #333; }
+  .tag.status { border-color: #2e7d32; color: #2e7d32; background: #eef7ee; }
+  .tag.tactic { border-color: #5b7fa6; color: #2f4d6d; }
+  h2 { font-size: 17px; margin: 28px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .chain { border: 1px solid #ddd; padding: 12px 16px; font-size: 14px; background: #fafafa; }
+  .chain .arrow { color: #888; padding: 0 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid #e3e3e3; text-align: left; padding: 6px 8px; vertical-align: top; }
+  th { width: 180px; color: #606770; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; background: #f2f2f2; padding: 0 4px; border-radius: 3px; word-break: break-all; }
+  .note { font-size: 13px; color: #606770; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; font-size: 14.5px; }
+  a { color: #1a5fb4; }
+  .footer { margin-top: 40px; border-top: 1px solid #ddd; font-size: 12.5px; color: #888; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b>Jawfish Lab.</b> / TTP Watch</div>
+  <nav>
+    <a href="index.html">一覧</a>
+    <a href="matrix.html">ATT&amp;CK マトリックス</a>
+    <a href="reports.html">統合レポート</a>
+    <a href="about.html">方法について</a>
+  </nav>
+
+  <h1>IRAHook — UNO を装う Electron アプリが起動する Java 製 RAT、C2 の発見は ENS 経由</h1>
+  <div class="meta">
+    報告: 2026-12-02　取り込み: 2026-12-06<br>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">G DATA</span>
+    <span class="tag">IRAHook</span>
+    <span class="tag">UnoPlay</span>
+    <span class="tag">Electron</span>
+    <span class="tag">Java RAT</span>
+    <span class="tag">ENS</span>
+  </div>
+
+  <h2>手順の流れ</h2>
+  <div class="chain">
+    UNO を装う Electron アプリ「UnoPlay」 <span class="arrow">→</span> app.asar 内の index.js が同梱 Java ランタイム（javaw.exe）を起動 <span class="arrow">→</span> 難読化 JAR の IRAHook を実行 <span class="arrow">→</span> ENS テキストレコードで C2 を発見 <span class="arrow">→</span> WebSocket で HVNC・資格情報窃取などの RAT 機能
+  </div>
+
+  <h2>要約</h2>
+  <p>人気ゲーム UNO を装う Electron アプリ「UnoPlay」が、Java 製 RAT の IRAHook を配っていた。Electron の役割はペイロードの実行ではなく、同梱した Java ランタイムと難読化 JAR を起動するランチャーである点が通常の Electron 悪用と違う。C2 の発見には Ethereum Name Service（ENS）のテキストレコードを使い、接続後は WebSocket で HVNC やブラウザ資格情報の窃取など多機能な RAT として動く。</p>
+
+  <h2>観測・推論・仮説</h2>
+  <table>
+    <tr><th>観測（一次情報）</th><td>
+      <ul>
+        <li>配布形態: インストーラ UnoPlay-Setup-1.0.0.exe の中身は Electron アプリ（製品名 PlayUno）で、app.asar を展開すると package.json と index.js が得られる。index.js は同梱の Java ランタイムを起動するランチャーで、コンソール窓の出ない javaw.exe を使い、ネイティブアクセスとリフレクション許可のオプションを付けて、JAR のクラス V を直接実行する</li>
+        <li>ペイロードは同梱 JAR（91b65073a47c.jar、クラスファイル3,000超。サードパーティライブラリを含む）。大半の悪性クラスは <code>izini_birakir_arkasinda_geceler</code> で始まるパッケージ名前空間に属しており、これはトルコ語の文「İzini bırakır arkasında geceler（夜は背後に痕跡を残す）」である。他にもトルコ語のアーティファクトがあり、G DATA はトルコ語話者の開発者を示唆するとしている</li>
+        <li>難読化は4層: 見分けにくい I／l／i の羅列による識別子、lookupswitch を多用した制御フロー難読化、暗号化文字列（実行時に再構成）、invokedynamic によるメソッド呼び出しの隠蔽。G DATA は、マルウェア自身のクラス初期化（&lt;clinit&gt;）で文字列が復号されメソッド参照が解決される性質を使い、初期化後の状態から復号済み文字列と MethodHandle を回収する手法で解析した（Slatewell Team の IRA-Stealer 研究に着想）</li>
+        <li>エントリクラス V から回収された文字列には、--ens、--websocket、--antivm、--recovery、--recoverysend、--module-upd、--vs264、--test-elevate、ens-refresh、net-check、recovery_dump、browser_dump_ がある</li>
+        <li>C2 発見は ENS 経由: 公開 Ethereum RPC（eth.drpc.org、ethereum-rpc.publicnode.com）へ JSON-RPC の eth_call を送り、関数セレクタ 0x59d1d43c（ENS の text(bytes32,string)）で ENS 名 el.turko.eth のテキストレコード（キー ewa）を取得する。接続先が決まれば WebSocket で RAT 通信に入る。G DATA は実レコードの値は取得しておらず、実際の C2 エンドポイントへも接続していない</li>
+        <li>機能: ブラウザ収集は Chromium 系と Firefox（NSS、PK11SDR_Decrypt への言及あり）の両対応で、保存ログイン、Cookie、支払いカード、閲覧履歴、オートフィル、ダウンロード履歴、セッション関連データを対象とする。HVNC（隠しリモートデスクトップ。入力、アプリ操作、クリップボード取得／設定の命令群）、スクリーンキャプチャ、OpenH264 による動画ストリーミング（720p／1080p）、ウェブカメラ、キーロギング（.keylog_start 等）、プロセス列挙、コマンド実行、シャットダウン／再起動を持つ。モジュール更新は回収文字列 --module-upd から示唆される段階で、具体的な更新動作の説明は報告にない</li>
+        <li>IOC: インストーラ、app.asar、JAR の SHA-256 が公開されている。ビルドマーカーは build-version: 2025-08-30-V11</li>
+      </ul>
+    </td></tr>
+    <tr><th>推論</th><td>
+      <ul>
+        <li>Electron の使われ方の位置づけ: 正規アプリの app.asar が改ざんされる型（G.SKILL／Twake）でも、攻撃者が用意した悪性アプリがストアに並ぶ型（Vinci RAT の Setup Assistant）でもなく、攻撃者が作った偽アプリが「Java ペイロードの起動役」として Electron を使う型。Electron が選ばれる理由は JS ペイロードではなく、配布と起動の器としての都合のよさにある</li>
+        <li>ENS による C2 発見は、固定アドレスだけに依存せず ENS で構成情報を取得する方式で、Lunex Stealer の Ethereum コントラクト方式や Overlord／UAT-12643 の Solana メモ方式と同系統の「ブロックチェーンを C2 解決に使う」流れに連なる</li>
+      </ul>
+    </td></tr>
+    <tr><th>仮説（未確認）</th><td>
+      <ul>
+        <li>配布規模、被害件数、配布経路（UnoPlay の入手元）は報告に記載がなく不明</li>
+        <li>実際の C2 エンドポイントは G DATA が接続していないため未確認</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>ATT&amp;CK タグ（後付け・暫定）</h2>
+  <p class="note">対応付けは一次情報（G DATA）自身の ATT&amp;CK 表を採用した。Electron ランチャー自体へのタグは G DATA の対応付けにないため追加していない。</p>
+  <p>
+    <span class="tag tactic">Defense Evasion</span><span class="tag tactic">Credential Access</span><span class="tag tactic">Collection</span><span class="tag tactic">Command and Control</span><span class="tag tactic">Execution</span><span class="tag tactic">Discovery</span><span class="tag tactic">Impact</span>
+  </p>
+  <ul>
+    <li>T1027 Obfuscated Files or Information（JS 難読化、I/l/i 識別子、暗号化文字列、invokedynamic）</li>
+    <li>T1497 Virtualization/Sandbox Evasion（アンチ VM／サンドボックス回避）</li>
+    <li>T1555 Credentials from Password Stores（Chromium の Login Data と Firefox NSS の資格情報）</li>
+    <li>T1056.001 Input Capture: Keylogging（.keylog_start 等の命令群）</li>
+    <li>T1113 Screen Capture（画面キャプチャ）</li>
+    <li>T1125 Video Capture（ウェブカメラと動画ストリーミング）</li>
+    <li>T1071.001 Application Layer Protocol: Web Protocols（WebSocket の命令チャネルと ENS 解決）</li>
+    <li>T1059.003 Windows Command Shell（コマンド実行）</li>
+    <li>T1057 Process Discovery（プロセス列挙）</li>
+    <li>T1529 System Shutdown/Reboot（シャットダウン／再起動の命令）</li>
+  </ul>
+
+  <h2>検知</h2>
+  <table>
+    <tr><th>ソース記載</th><td>
+      <ul>
+        <li>G DATA が IOC 一覧（インストーラ、app.asar、JAR の SHA-256、ENS 名 el.turko[.]eth 等）を公開している</li>
+        <li>Electron アプリの app.asar を展開して package.json と index.js を確認する手順自体が、G DATA の解析の入口として示されている（同梱ランタイムを起動するランチャー構造の有無）</li>
+      </ul>
+    </td></tr>
+    <tr><th>導いた観点（推論）</th><td>
+      <ul>
+        <li>Electron アプリが同梱 Java ランタイム（javaw.exe）を子プロセスとして起動する構成は、正規の Electron アプリでは一般的でないため、プロセス系譜の観点で拾える可能性がある（推論）</li>
+        <li>ENS 解決のための公開 Ethereum RPC への eth_call は、業務端末では通常発生しない通信として監視対象にできる（推論）</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>裏付け</h2>
+  <p>一次情報は G DATA のブログ単独。解析手法の着想元として Slatewell Team の IRA-Stealer 研究が参照されている。abuse.ch への投稿も参考文献に挙がる。</p>
+  <p>関連: Electron 関連の系譜として、G.SKILL／Twake（正規アプリの app.asar 改ざん型）、Vinci RAT／Setup Assistant（Microsoft Store の悪性 Electron アプリ型）と並ぶ「偽アプリがランチャーになる型」。C2 解決の観点では Lunex Stealer（Ethereum コントラクト）と Overlord／UAT-12643（Solana メモ）に接続する。</p>
+
+  <h2>出典</h2>
+  <ul>
+    <li>一次情報: G DATA, Lovely Antonio &amp; Lance Go「Inside IRAHook: Unpacking an Electron-Wrapped Java RAT」（2026-12-02）— <a href="https://blog.gdatasoftware.com/2026/12/38519-irahook-electron-java-rat">blog.gdatasoftware.com</a></li>
+    <li>告知ポスト: @virusbtn（2026-12-03）: <a href="https://x.com/virusbtn/status/2128433289572819093">x.com/virusbtn/status/2128433289572819093</a></li>
+  </ul>
+  <p class="note">確度について: 一次情報は G DATA 単独の報告です。実 ENS レコードの値は G DATA 自身も取得しておらず、実際の C2 エンドポイントにも接続していないため、接続先の実態は未確認です。</p>
+
+  <div class="footer">TTP Watch — Jawfish Lab.<br>
+  このサイトのレコードは AI（LLM）を使って生成・レビューし、人間が承認したものです。内容の正確性は保証しませんので、必ず一次情報で確認してください。詳しくは<a href="about.html">方法について</a>をご覧ください。</div>
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a9208190812d4511813a12aa4ed51229"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
