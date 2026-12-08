@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T08:50:09Z",
-  "item_count": 62,
-  "filtered_out_count": 344,
+  "generated_at": "2026-12-08T11:53:14Z",
+  "item_count": 93,
+  "filtered_out_count": 347,
   "sources": [
     {
       "source_id": "mas_sg",
@@ -414,6 +414,82 @@
       ]
     },
     {
+      "id": "pdpc_sg_enforcement-2dcd7ff3d27d0ff0",
+      "source_id": "pdpc_sg_enforcement",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "PDPC",
+      "title": "Breach of the Consent Obligation and Purpose Limitation Obligation by Singapore Kindness Movement",
+      "title_ja": null,
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-and-purpose-limitation-obligation-by-singapore-kindness-movement",
+      "published_at": "2026-11-25",
+      "collected_at": "2026-12-08T11:53:14Z",
+      "updated_at": "2026-12-08T11:53:14Z",
+      "topics": [
+        "privacy_data_protection"
+      ],
+      "stage": "unknown",
+      "summary_ja": "Directions were issued to Singapore Kindness Movement concerning its existing policies and practices regarding complaint-handling and investigations to ensure compliance of its obligations under the PDPA.",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegulatoryUpdate",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "pdpc_sg_enforcement-74679e3a82eb6d7c",
+      "source_id": "pdpc_sg_enforcement",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "PDPC",
+      "title": "Breach of the Protection Obligation by Rajah & Tann Singapore LLP",
+      "title_ja": null,
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-rajah-tann-singapore-llp",
+      "published_at": "2026-11-25",
+      "collected_at": "2026-12-08T11:53:14Z",
+      "updated_at": "2026-12-08T11:53:14Z",
+      "topics": [
+        "privacy_data_protection"
+      ],
+      "stage": "unknown",
+      "summary_ja": "A financial penalty of $247,000 was imposed on Rajah & Tann Singapore LLP for failing to put in place reasonable security arrangements to protect the personal data in its possession or under its control.",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegulatoryUpdate",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "pdpc_sg_enforcement-8d239e408ae012ea",
+      "source_id": "pdpc_sg_enforcement",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "PDPC",
+      "title": "Voluntary Undertaking by GMP Recruitment Services (S) Pte Ltd",
+      "title_ja": null,
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-gmp-recruitment-services-pte-ltd",
+      "published_at": "2026-11-25",
+      "collected_at": "2026-12-08T11:53:14Z",
+      "updated_at": "2026-12-08T11:53:14Z",
+      "topics": [
+        "cyber_security",
+        "privacy_data_protection"
+      ],
+      "stage": "unknown",
+      "summary_ja": "On 1 April 2026, GMP Recruitment Services (S) Pte Ltd (the “ Organisation ”) notified the Personal Data Protection Commission (the “ Commission ”) of a ransomware incident that resulted in the encryption and likely exfiltration of personal data from its server (the “ Incident ”). The Organisation i…",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: CyberResilience",
+        "Category: Forensics",
+        "Domain: Banking",
+        "Category: ThirdPartyRisk",
+        "Category: OperationalResilience"
+      ]
+    },
+    {
       "id": "apra_au_media-50e8713d9258390f",
       "source_id": "apra_au_media",
       "country_code": "AU",
@@ -639,6 +715,32 @@
       ]
     },
     {
+      "id": "pdpc_sg_media-eb1e6c0601449a9a",
+      "source_id": "pdpc_sg_media",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "PDPC",
+      "title": "Statement on Data Breaches Reported in the Past Week",
+      "title_ja": null,
+      "url": "https://www.pdpc.gov.sg/media-events/statement-on-data-breaches-reported-in-the-past-week",
+      "published_at": "2026-11-13",
+      "collected_at": "2026-12-08T11:53:14Z",
+      "updated_at": "2026-12-08T11:53:14Z",
+      "topics": [
+        "cyber_security",
+        "privacy_data_protection"
+      ],
+      "stage": "unknown",
+      "summary_ja": "The Personal Data Protection Commission (PDPC) has noted more significant data breaches being reported in the past week involving some well-known organisations. PDPC is monitoring the situation closely and working with CSA and other relevant government agencies. Preliminary indications are that the…",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: CyberResilience",
+        "Category: Forensics",
+        "Domain: Banking"
+      ]
+    },
+    {
       "id": "apra_au_info_papers-86b4bf1f0d52ecc6",
       "source_id": "apra_au_info_papers",
       "country_code": "AU",
@@ -684,6 +786,32 @@
       ],
       "stage": "unknown",
       "summary_ja": "The Australian Prudential Regulation Authority’s (APRA’s) latest System Risk Outlook report has warned financial system stability faces growing threats from an increasingly volatile global environment and the rapid escalation of AI-related risks.",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: CyberResilience",
+        "Category: Forensics",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "pdpc_sg_advisories-fbd6f1a5ec54af75",
+      "source_id": "pdpc_sg_advisories",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "PDPC",
+      "title": "Joint Advisory on Data Protection Risks Arising from Insecure APIs by the Personal Data Protection Commission (PDPC) and Cyber Security Agency of Singapore (CSA)",
+      "title_ja": null,
+      "url": "https://www.pdpc.gov.sg/media-events/joint-advisory-on-data-protection-risks-arising-from-insecure-apis-by-the-pdpc-and-csa",
+      "published_at": "2026-11-12",
+      "collected_at": "2026-12-08T11:53:14Z",
+      "updated_at": "2026-12-08T11:53:14Z",
+      "topics": [
+        "cyber_security",
+        "privacy_data_protection"
+      ],
+      "stage": "unknown",
+      "summary_ja": "Application Programming Interfaces (\"APIs\") enable different software applications and systems to communicate and exchange information. For example, APIs allow an organisation's website or mobile application to retrieve customer information from its database or enable third-party service providers…",
       "summary_method": "extractive",
       "related_ids": [],
       "legacy_labels": [
@@ -811,6 +939,104 @@
       ],
       "stage": "announcement",
       "summary_ja": "The Hong Kong Monetary Authority (HKMA) announced today (2 November) the launch of Project SAGE to support the responsible development and adoption of agentic finance in Hong Kong.",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegulatoryUpdate",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "pdpc_sg_enforcement-324cfdf1d6c37132",
+      "source_id": "pdpc_sg_enforcement",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "PDPC",
+      "title": "Voluntary Undertaking by X Star Financial Services Pte Ltd",
+      "title_ja": null,
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-x-star-financial-services-pte-ltd",
+      "published_at": "2026-10-26",
+      "collected_at": "2026-12-08T11:53:14Z",
+      "updated_at": "2026-12-08T11:53:14Z",
+      "topics": [
+        "privacy_data_protection"
+      ],
+      "stage": "unknown",
+      "summary_ja": "X Star Financial Services Pte. Ltd. (the “Organisation”) notified the Personal Data Protection Commission (the “Commission”) on 22 November 2025 of a personal data breach involving a ransomware attack on its servers (the “Incident”). The Organisation is a non-MAS licensed automobile financing compa…",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: CyberResilience",
+        "Category: Forensics",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "pdpc_sg_enforcement-428d70c01ebb3b36",
+      "source_id": "pdpc_sg_enforcement",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "PDPC",
+      "title": "Voluntary Undertaking by DCS Card Centre Pte Ltd",
+      "title_ja": null,
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-dcs-card-centre-pte-ltd",
+      "published_at": "2026-10-26",
+      "collected_at": "2026-12-08T11:53:14Z",
+      "updated_at": "2026-12-08T11:53:14Z",
+      "topics": [
+        "privacy_data_protection"
+      ],
+      "stage": "unknown",
+      "summary_ja": "DCS Card Centre Pte Ltd (the “Organisation”) notified the Personal Data Protection Commission (the “Commission”) on 20 February 2026 of a personal data breach involving its Credit Card Management System (the “Incident”). The Organisation is a non-bank financial institution which issues credit and c…",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: ThirdPartyRisk",
+        "Category: OperationalResilience",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "pdpc_sg_enforcement-597e0060f2a2a7c5",
+      "source_id": "pdpc_sg_enforcement",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "PDPC",
+      "title": "Breach of the Protection and Accountability Obligations by KLP LLP",
+      "title_ja": null,
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-klp-llp",
+      "published_at": "2026-10-26",
+      "collected_at": "2026-12-08T11:53:14Z",
+      "updated_at": "2026-12-08T11:53:14Z",
+      "topics": [
+        "privacy_data_protection"
+      ],
+      "stage": "unknown",
+      "summary_ja": "A financial penalty of $17,500 was imposed and directions were issued to KLP LLP for failing to (i) put in place reasonable security arrangements to protect the personal data in its possession or under its control; and (ii) develop and implement policies and practices that are necessary to meet its…",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegulatoryUpdate",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "pdpc_sg_enforcement-ea8f95fc28bf47f4",
+      "source_id": "pdpc_sg_enforcement",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "PDPC",
+      "title": "Breach of the Protection Obligation by Courts (Singapore) Pte Ltd",
+      "title_ja": null,
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-courts-singapore-pte-ltd",
+      "published_at": "2026-10-26",
+      "collected_at": "2026-12-08T11:53:14Z",
+      "updated_at": "2026-12-08T11:53:14Z",
+      "topics": [
+        "privacy_data_protection"
+      ],
+      "stage": "unknown",
+      "summary_ja": "A financial penalty of $178,000 was imposed on Courts (Singapore) Pte Ltd for failing to put in place reasonable security arrangements to protect the personal data of its customers and employees in its possession or under its control.",
       "summary_method": "extractive",
       "related_ids": [],
       "legacy_labels": [
@@ -1264,6 +1490,34 @@
       ]
     },
     {
+      "id": "pdpc_sg_advisories-1e6804149ec4272f",
+      "source_id": "pdpc_sg_advisories",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "PDPC",
+      "title": "Advisory for Data Protection Risks When Using Unauthorised AI Tools For the Development of Software or Scripts",
+      "title_ja": null,
+      "url": "https://www.pdpc.gov.sg/media-events/advisory-for-data-protection-risks-when-using-unauthorised-ai-tools-for-the-development-of-software-or-scripts",
+      "published_at": "2026-09-30",
+      "collected_at": "2026-12-08T11:53:14Z",
+      "updated_at": "2026-12-08T11:53:14Z",
+      "topics": [
+        "ai",
+        "privacy_data_protection"
+      ],
+      "stage": "unknown",
+      "summary_ja": "The growing adoption of publicly available Artificial Intelligence (\"AI\") tools in day-to-day business tasks has introduced significant benefits yet present data protection risks. When organisations deploy AI-generated outputs into their systems (including automated scripts, workflows, and communic…",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegReporting",
+        "Category: Supervision",
+        "Domain: Compliance",
+        "Category: AML",
+        "Category: FinancialCrime"
+      ]
+    },
+    {
       "id": "asic_au-0d68e2f5e22ca284",
       "source_id": "asic_au",
       "country_code": "AU",
@@ -1288,6 +1542,81 @@
         "Domain: Compliance",
         "Category: AML",
         "Category: FinancialCrime"
+      ]
+    },
+    {
+      "id": "pdpc_sg_enforcement-15c3763db9acbc21",
+      "source_id": "pdpc_sg_enforcement",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "PDPC",
+      "title": "Voluntary Undertaking by Bee Cheng Hiang Marketing Pte Ltd",
+      "title_ja": null,
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bee-cheng-hiang-marketing-pte-ltd",
+      "published_at": "2026-09-21",
+      "collected_at": "2026-12-08T11:53:14Z",
+      "updated_at": "2026-12-08T11:53:14Z",
+      "topics": [
+        "ai",
+        "privacy_data_protection"
+      ],
+      "stage": "unknown",
+      "summary_ja": "Bee Cheng Hiang Marketing Pte. Ltd. (the “Organisation”) notified the Personal Data Protection Commission (the “Commission”) on 27 April 2026 of a personal data breach involving its bulk marketing email distribution process (the “Incident”). The Incident involved a marketing email sent to the Organ…",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegulatoryUpdate",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "pdpc_sg_enforcement-8f0676ed3af536a1",
+      "source_id": "pdpc_sg_enforcement",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "PDPC",
+      "title": "Voluntary Undertaking by Grace Orchard School",
+      "title_ja": null,
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-grace-orchard-school",
+      "published_at": "2026-09-21",
+      "collected_at": "2026-12-08T11:53:14Z",
+      "updated_at": "2026-12-08T11:53:14Z",
+      "topics": [
+        "privacy_data_protection"
+      ],
+      "stage": "unknown",
+      "summary_ja": "Grace Orchard School (the “Organisation”), a special education school operating under Presbyterian Community Social Services Ltd., notified the Personal Data Protection Commission (the “Commission”) on 12 November 2025 of a personal data breach involving its servers (the “Incident”).",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: ThirdPartyRisk",
+        "Category: OperationalResilience",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "pdpc_sg_enforcement-cc0c7a73fb6db277",
+      "source_id": "pdpc_sg_enforcement",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "PDPC",
+      "title": "Voluntary Undertaking by Prosegur Singapore Pte Ltd",
+      "title_ja": null,
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-prosegur-singapore-pte-ltd",
+      "published_at": "2026-09-21",
+      "collected_at": "2026-12-08T11:53:14Z",
+      "updated_at": "2026-12-08T11:53:14Z",
+      "topics": [
+        "privacy_data_protection"
+      ],
+      "stage": "unknown",
+      "summary_ja": "Prosegur Singapore Pte. Ltd. (the “Organisation”) informed the Personal Data Protection Commission (the “Commission”) on 27 August 2025 of a personal data breach involving its file servers (the “Incident”).",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: CyberResilience",
+        "Category: Forensics",
+        "Domain: Banking"
       ]
     },
     {
@@ -1484,6 +1813,184 @@
       ]
     },
     {
+      "id": "pdpc_sg_announcements-d0978b42ed370329",
+      "source_id": "pdpc_sg_announcements",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "PDPC",
+      "title": "PDPC Strengthens International Cooperation through Memorandum of Cooperation (MOC) with Japan's Personal Information Protection Commission",
+      "title_ja": null,
+      "url": "https://www.pdpc.gov.sg/media-events/pdpc-strengthens-international-cooperation-through-memorandum-of-cooperation-moc-with-japans-personal-information-protection-commission",
+      "published_at": "2026-07-20",
+      "collected_at": "2026-12-08T11:53:14Z",
+      "updated_at": "2026-12-08T11:53:14Z",
+      "topics": [
+        "privacy_data_protection"
+      ],
+      "stage": "unknown",
+      "summary_ja": "The Personal Data Protection Commission (PDPC) has signed a Memorandum of Cooperation (MOC) with Japan's Personal Information Protection Commission (PPC Japan) on 20 July 2026, on the sidelines of the Singapore Data Festival (SDF) 2026.",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegulatoryUpdate",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "pdpc_sg_consultations-3f4612dd1d51ecb2",
+      "source_id": "pdpc_sg_consultations",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "PDPC",
+      "title": "Public Consultation on the Proposed Advisory Guidelines on Use of Personal Data in Generative AI",
+      "title_ja": null,
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/public-consultations/public-consultation-on-the-proposed-advisory-guidelines-on-use-of-personal-data-in-generative-ai",
+      "published_at": "2026-07-20",
+      "collected_at": "2026-12-08T11:53:14Z",
+      "updated_at": "2026-12-08T11:53:14Z",
+      "topics": [
+        "ai",
+        "privacy_data_protection"
+      ],
+      "stage": "consultation",
+      "summary_ja": "PDPC has issued a closing note to the public consultation and published the Advisory Guidelines on Use of Personal Data in Generative AI in alignment. The public consultation on the proposed Advisory Guidelines on Use of Personal Data in Generative AI has closed on 1 July 2026.",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegReporting",
+        "Category: Supervision",
+        "Domain: Compliance"
+      ]
+    },
+    {
+      "id": "pdpc_sg_guidance-6ef8efdf425947e3",
+      "source_id": "pdpc_sg_guidance",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "PDPC",
+      "title": "Advisory Guidelines on Use of Personal Data in Generative AI",
+      "title_ja": null,
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/regulatory-guidance/advisory-guidelines-on-use-of-personal-data-in-generative-ai",
+      "published_at": "2026-07-20",
+      "collected_at": "2026-12-08T11:53:14Z",
+      "updated_at": "2026-12-08T11:53:14Z",
+      "topics": [
+        "ai",
+        "privacy_data_protection"
+      ],
+      "stage": "guidance",
+      "summary_ja": "These Advisory Guidelines provide guidance on: These Guidelines should be read in conjunction with the following two Advisory Guidelines:",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegReporting",
+        "Category: Supervision",
+        "Domain: Compliance"
+      ]
+    },
+    {
+      "id": "pdpc_sg_guides-6869c4dd43d4976d",
+      "source_id": "pdpc_sg_guides",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "PDPC",
+      "title": "Guide to Data Protection Practices for ICT Systems",
+      "title_ja": null,
+      "url": "https://www.pdpc.gov.sg/organisations/resources/guidance-by-topic/guide-to-data-protection-practices-for-ict-systems",
+      "published_at": "2026-07-20",
+      "collected_at": "2026-12-08T11:53:14Z",
+      "updated_at": "2026-12-08T11:53:14Z",
+      "topics": [
+        "privacy_data_protection"
+      ],
+      "stage": "unknown",
+      "summary_ja": "Keeping personal data safe starts with having the right foundations in place. The Guide to Data Protection Practices for ICT Systems brings together key lessons from PDPC advisories, guides and lessons learnt from past data breaches into one practical resource for organisations that manage ICT syst…",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: CyberResilience",
+        "Category: Forensics",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "pdpc_sg_guides-d7f2da5bfcfbff91",
+      "source_id": "pdpc_sg_guides",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "PDPC",
+      "title": "Guide on Federated Learning",
+      "title_ja": null,
+      "url": "https://www.pdpc.gov.sg/organisations/resources/guidance-by-topic/guide-on-federated-learning",
+      "published_at": "2026-07-20",
+      "collected_at": "2026-12-08T11:53:14Z",
+      "updated_at": "2026-12-08T11:53:14Z",
+      "topics": [
+        "ai",
+        "privacy_data_protection"
+      ],
+      "stage": "unknown",
+      "summary_ja": "Federated Learning (FL) has emerged as a promising Privacy Enhancing Technology (PET) that enables AI model training across multiple data sources without requiring organisations to share or centralise their underlying data. By keeping input data local and sharing only model updates, FL allows organ…",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegulatoryUpdate",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "pdpc_sg_media-471678be7e551d7b",
+      "source_id": "pdpc_sg_media",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "PDPC",
+      "title": "PDPC Issues Guidance for Organisations on Responsible Use of Personal Data in Generative AI",
+      "title_ja": null,
+      "url": "https://www.pdpc.gov.sg/media-events/pdpc-issues-guidance-for-organisations-on-responsible-use-of-personal-data-in-generative-ai",
+      "published_at": "2026-07-20",
+      "collected_at": "2026-12-08T11:53:14Z",
+      "updated_at": "2026-12-08T11:53:14Z",
+      "topics": [
+        "ai",
+        "privacy_data_protection"
+      ],
+      "stage": "guidance",
+      "summary_ja": "As more organisations incorporate Generative AI (GenAI) into their work processes, it is important to clarify how the Personal Data Protection Act (PDPA) applies in this context. To support organisations while safeguarding data protection rights, the Personal Data Protection Commission (PDPC), with…",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegReporting",
+        "Category: Supervision",
+        "Domain: Compliance"
+      ]
+    },
+    {
+      "id": "pdpc_sg_media-b9193753fef4d87e",
+      "source_id": "pdpc_sg_media",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "PDPC",
+      "title": "Privacy Enhancing Technologies: New Federated Learning Guide and Use Cases under IMDA’s PET Sandbox",
+      "title_ja": null,
+      "url": "https://www.pdpc.gov.sg/media-events/privacy-enhancing-technologies-new-federated-learning-guide-and-use-cases-under-imdas-pet-sandbox",
+      "published_at": "2026-07-20",
+      "collected_at": "2026-12-08T11:53:14Z",
+      "updated_at": "2026-12-08T11:53:14Z",
+      "topics": [
+        "ai",
+        "privacy_data_protection"
+      ],
+      "stage": "unknown",
+      "summary_ja": "Privacy Enhancing Technologies (PETs) are tools that help organisations derive insights from personal data in a secure way. They do this without exposing personal information, while ensuring data security. PETs typically do this through two key approaches: (1) enabling collaboration without sharing…",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: ThirdPartyRisk",
+        "Category: OperationalResilience",
+        "Domain: Banking"
+      ]
+    },
+    {
       "id": "bot_th-80d2c0447d41551d",
       "source_id": "bot_th",
       "country_code": "TH",
@@ -1511,6 +2018,55 @@
         "Domain: Compliance",
         "Category: AML",
         "Category: FinancialCrime"
+      ]
+    },
+    {
+      "id": "pdpc_sg_guidance-22b7b4ea2d98114a",
+      "source_id": "pdpc_sg_guidance",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "PDPC",
+      "title": "Applicability of PDPA Data Protection Provisions in relation to Singapore General Hospital’s (SGH) Proof of Concept (POC) on Secure AI Inferencing",
+      "title_ja": null,
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/regulatory-guidance/applicability-of-pdpa-data-protection-provisions-in-relation-to-singapore-general-hospitals-sgh-proof-of-concept-poc-on-secure-ai-inferencing",
+      "published_at": "2026-07-07",
+      "collected_at": "2026-12-08T11:53:14Z",
+      "updated_at": "2026-12-08T11:53:14Z",
+      "topics": [
+        "ai",
+        "privacy_data_protection"
+      ],
+      "stage": "unknown",
+      "summary_ja": "Guidance on whether the data involved in the diagnostic AI workflow within SGH’s POC would constitute personal data. Read more about Singapore General Hospital’s Proof of Concept on Secure AI Inferencing .",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegulatoryUpdate",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "pdpc_sg_guidance-caf1e072e6500449",
+      "source_id": "pdpc_sg_guidance",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "PDPC",
+      "title": "Applicability of PDPA Data Protection Provisions in relation to Ant International’s Proof of Concept (POC) on Privacy Preserving Risk Controls",
+      "title_ja": null,
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/regulatory-guidance/applicability-of-pdpa-data-protection-provisions-in-relation-to-ant-internationals-proof-of-concept-poc-on-privacy-preserving-risk-controls",
+      "published_at": "2026-07-07",
+      "collected_at": "2026-12-08T11:53:14Z",
+      "updated_at": "2026-12-08T11:53:14Z",
+      "topics": [
+        "privacy_data_protection"
+      ],
+      "stage": "unknown",
+      "summary_ja": "Guidance on whether the data involved in the MPC workflow within Ant International’s POC would constitute personal data. Read more about Ant International’s Proof of Concept on Privacy Preserving Risk Controls .",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegulatoryUpdate",
+        "Domain: Banking"
       ]
     },
     {
@@ -1596,6 +2152,30 @@
       ]
     },
     {
+      "id": "pdpc_sg_announcements-b0aeb93b0f9b2eda",
+      "source_id": "pdpc_sg_announcements",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "PDPC",
+      "title": "PDPC Strengthens International Cooperation through Memoranda of Understanding (MOUs) with the Republic of Korea and Hong Kong, China",
+      "title_ja": null,
+      "url": "https://www.pdpc.gov.sg/media-events/pdpc-strengthens-international-cooperation-through-memoranda-of-understanding-mous-with-the-republic-of-korea-and-hong-kong-china",
+      "published_at": "2026-06-16",
+      "collected_at": "2026-12-08T11:53:14Z",
+      "updated_at": "2026-12-08T11:53:14Z",
+      "topics": [
+        "privacy_data_protection"
+      ],
+      "stage": "unknown",
+      "summary_ja": "The Personal Data Protection Commission (PDPC) has signed Memoranda of Understanding (MOUs) with the Personal Information Protection Commission of the Republic of Korea (PIPC Korea) and the Office of the Privacy Commissioner for Personal Data, Hong Kong, China (PCPD Hong Kong, China), on 15 June 20…",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegulatoryUpdate",
+        "Domain: Banking"
+      ]
+    },
+    {
       "id": "apra_au_info_papers-a17c35b1eeb73c44",
       "source_id": "apra_au_info_papers",
       "country_code": "AU",
@@ -1622,6 +2202,31 @@
       ]
     },
     {
+      "id": "pdpc_sg_guides-dcc7309304329279",
+      "source_id": "pdpc_sg_guides",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "PDPC",
+      "title": "Guide to Cross-Border Data Transfers",
+      "title_ja": null,
+      "url": "https://www.pdpc.gov.sg/organisations/resources/guidance-by-topic/guide-to-cross-border-data-transfers",
+      "published_at": "2026-04-14",
+      "collected_at": "2026-12-08T11:53:14Z",
+      "updated_at": "2026-12-08T11:53:14Z",
+      "topics": [
+        "privacy_data_protection"
+      ],
+      "stage": "unknown",
+      "summary_ja": "If your organisation intends to transfer personal data overseas – be it to a related company, business partner, or vendor – you must ensure the recipient protects it to a comparable standard as under Singapore's Personal Data Protection Act (PDPA).",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: ThirdPartyRisk",
+        "Category: OperationalResilience",
+        "Domain: Banking"
+      ]
+    },
+    {
       "id": "csa_sg_publications-3bef5a24bd88b0c5",
       "source_id": "csa_sg_publications",
       "country_code": "SG",
@@ -1638,6 +2243,109 @@
       ],
       "stage": "unknown",
       "summary_ja": "1. The Cyber Security Agency of Singapore (CSA), in support of Singapore’s Smart Nation drive, will be publishing the “Guide on Conducting Threat Identification and Assessing Effectiveness of Controls for Smart Buildings” (“the Guide”) in March 2026. The Guide aims to provide building owners and fa…",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: CyberResilience",
+        "Category: Forensics",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "pdpc_sg_guidance-2d452975304625d5",
+      "source_id": "pdpc_sg_guidance",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "PDPC",
+      "title": "Applicability of Data Protection Provisions in relation to Ant International’s Proof of Concept to Enhance Customer Engagement with Privacy Preserving AI",
+      "title_ja": null,
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/regulatory-guidance/applicability-of-data-protection-provisions-in-relation-to-ant-internationals-proof-of-concept-to-enhance-customer-engagement-with-privacy-preserving-ai",
+      "published_at": "2026-03-27",
+      "collected_at": "2026-12-08T11:53:14Z",
+      "updated_at": "2026-12-08T11:53:14Z",
+      "topics": [
+        "ai",
+        "privacy_data_protection"
+      ],
+      "stage": "unknown",
+      "summary_ja": "Guidance on whether consent is required when identifying common customers, and when implementing MPC secret sharing for model training. It also includes guidance on whether outputs from model prediction would constitute personal data.",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegulatoryUpdate",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "pdpc_sg_guides-3e5cbfc5a47e1274",
+      "source_id": "pdpc_sg_guides",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "PDPC",
+      "title": "Data Protection Essentials",
+      "title_ja": null,
+      "url": "https://www.pdpc.gov.sg/organisations/resources/guidance-by-topic/data-protection-essentials",
+      "published_at": "2026-03-27",
+      "collected_at": "2026-12-08T11:53:14Z",
+      "updated_at": "2026-12-08T11:53:14Z",
+      "topics": [
+        "privacy_data_protection"
+      ],
+      "stage": "unknown",
+      "summary_ja": "The PDPC and Info-Communications Media Development Authority (IMDA) offer the Data Protection Essentials (DPE) framework, which supports Small and Medium Enterprises (SMEs) in acquiring a basic level of data protection and security practices to protect their customers’ personal data, build trust wi…",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: CyberResilience",
+        "Category: Forensics",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "pdpc_sg_advisories-0e8440b6bc956017",
+      "source_id": "pdpc_sg_advisories",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "PDPC",
+      "title": "Advisory on Common Data Protection Lapses and Recommended Measures",
+      "title_ja": null,
+      "url": "https://www.pdpc.gov.sg/media-events/advisory-on-common-data-protection-lapses-and-recommended-measures",
+      "published_at": "2026-02-02",
+      "collected_at": "2026-12-08T11:53:14Z",
+      "updated_at": "2026-12-08T11:53:14Z",
+      "topics": [
+        "privacy_data_protection"
+      ],
+      "stage": "unknown",
+      "summary_ja": "Recent data breach cases in Singapore and around the world have shown common lapses in how organisations protect personal data. This advisory highlights these lapses and recommends measures for organisations to strengthen their data protection practices, drawing from PDPC's investigation findings a…",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: CyberResilience",
+        "Category: Forensics",
+        "Domain: Banking",
+        "Category: RegReporting",
+        "Category: Supervision",
+        "Domain: Compliance"
+      ]
+    },
+    {
+      "id": "pdpc_sg_announcements-d5f040f0571b9f0f",
+      "source_id": "pdpc_sg_announcements",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "PDPC",
+      "title": "PDPC to Step up Enforcement Action Against Misuse of NRIC numbers and Issues New Advisory on Data Protection",
+      "title_ja": null,
+      "url": "https://www.pdpc.gov.sg/media-events/pdpc-to-step-up-enforcement-action-against-misuse-of-nric-numbers-and-issues-new-advisory-on-data-protection",
+      "published_at": "2026-02-02",
+      "collected_at": "2026-12-08T11:53:14Z",
+      "updated_at": "2026-12-08T11:53:14Z",
+      "topics": [
+        "privacy_data_protection"
+      ],
+      "stage": "unknown",
+      "summary_ja": "The Personal Data Protection Commission (PDPC) has issued a media release on stepping up enforcement action from 1 January 2027 against private organisations that use NRIC numbers for authentication purposes.",
       "summary_method": "extractive",
       "related_ids": [],
       "legacy_labels": [
@@ -1727,6 +2435,54 @@
       ]
     },
     {
+      "id": "pdpc_sg_guidance-1458f4763b67431d",
+      "source_id": "pdpc_sg_guidance",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "PDPC",
+      "title": "Applicability of Data Protection Provisions in relation to TikTok’s Proof of Concept to measure success of targeted advertising",
+      "title_ja": null,
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/regulatory-guidance/applicability-of-data-protection-provisions-in-relation-to-tiktoks-proof-of-concept-to-measure-success-of-targeted-advertising",
+      "published_at": "2025-07-07",
+      "collected_at": "2026-12-08T11:53:14Z",
+      "updated_at": "2026-12-08T11:53:14Z",
+      "topics": [
+        "privacy_data_protection"
+      ],
+      "stage": "unknown",
+      "summary_ja": "Guidance on whether the data involved in TikTok’s Proof of Concept (POC) on PrivacyGo constitutes personal data.",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegulatoryUpdate",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "pdpc_sg_announcements-b369dbd7e060d2c0",
+      "source_id": "pdpc_sg_announcements",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "PDPC",
+      "title": "Guide to Getting Starting on Anonymisation Unveiled at 63rd APPA Forum",
+      "title_ja": null,
+      "url": "https://www.pdpc.gov.sg/media-events/guide-to-getting-starting-on-anonymisation-unveiled-at-63rd-appa-forum",
+      "published_at": "2025-06-11",
+      "collected_at": "2026-12-08T11:53:14Z",
+      "updated_at": "2026-12-08T11:53:14Z",
+      "topics": [
+        "privacy_data_protection"
+      ],
+      "stage": "unknown",
+      "summary_ja": "As a collaborative effort among Asia Pacific Privacy Authorities (APPA), the Guide to Getting Started with Anonymisation was launched at the 63rd APPA Forum, on 11 June 2025. The guide is designed to help organisations adopt anonymisation practices to safeguard personal data. It provides an overvie…",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegulatoryUpdate",
+        "Domain: Banking"
+      ]
+    },
+    {
       "id": "csa_sg_consultations-b4920d631c382e1c",
       "source_id": "csa_sg_consultations",
       "country_code": "SG",
@@ -1751,6 +2507,31 @@
         "Domain: Banking",
         "Category: ThirdPartyRisk",
         "Category: OperationalResilience",
+        "Category: RegReporting",
+        "Category: Supervision",
+        "Domain: Compliance"
+      ]
+    },
+    {
+      "id": "pdpc_sg_consultations-22a4fe98b2dd144c",
+      "source_id": "pdpc_sg_consultations",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "PDPC",
+      "title": "Public Consultation on the Proposed Advisory Guidelines on the PDPA for Children's Personal Data",
+      "title_ja": null,
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/public-consultations/public-consultation-on-the-proposed-advisory-guidelines-on-the-pdpa-for-childrens-personal-data",
+      "published_at": "2023-07-19",
+      "collected_at": "2026-12-08T11:53:14Z",
+      "updated_at": "2026-12-08T11:53:14Z",
+      "topics": [
+        "privacy_data_protection"
+      ],
+      "stage": "consultation",
+      "summary_ja": "PDPC has issued a closing note to the public consultation, and has subsequently published the Advisory Guidelines on the PDPA for Children's Personal Data in the Digital Environment in alignment.",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
         "Category: RegReporting",
         "Category: Supervision",
         "Domain: Compliance"

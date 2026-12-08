@@ -5,7 +5,7 @@
     <link>https://jawfishlab.com/reg-watch/</link>
     <description>APACの金融規制当局および関連政府機関による公式公表のうち、サイバーセキュリティ／AI／個人情報保護に関するものの一覧</description>
     <language>ja</language>
-    <lastBuildDate>Sat, 05 Dec 2026 08:50:09 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 11:53:14 GMT</lastBuildDate>
     <item>
       <title>[AU/APRA] APRA and ASIC host Superannuation CEO Roundtables – October 2026</title>
       <link>https://www.apra.gov.au/news-and-publications/apra-and-asic-host-superannuation-ceo-roundtables-october-2026</link>
@@ -81,6 +81,31 @@
       <category>cyber_security</category>
     </item>
     <item>
+      <title>[SG/PDPC] Breach of the Consent Obligation and Purpose Limitation Obligation by Singapore Kindness Movement</title>
+      <link>https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-and-purpose-limitation-obligation-by-singapore-kindness-movement</link>
+      <guid isPermaLink="false">pdpc_sg_enforcement-2dcd7ff3d27d0ff0</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Directions were issued to Singapore Kindness Movement concerning its existing policies and practices regarding complaint-handling and investigations to ensure compliance of its obligations under the PDPA.</description>
+      <category>privacy_data_protection</category>
+    </item>
+    <item>
+      <title>[SG/PDPC] Breach of the Protection Obligation by Rajah &amp; Tann Singapore LLP</title>
+      <link>https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-rajah-tann-singapore-llp</link>
+      <guid isPermaLink="false">pdpc_sg_enforcement-74679e3a82eb6d7c</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+      <description>A financial penalty of $247,000 was imposed on Rajah &amp; Tann Singapore LLP for failing to put in place reasonable security arrangements to protect the personal data in its possession or under its control.</description>
+      <category>privacy_data_protection</category>
+    </item>
+    <item>
+      <title>[SG/PDPC] Voluntary Undertaking by GMP Recruitment Services (S) Pte Ltd</title>
+      <link>https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-gmp-recruitment-services-pte-ltd</link>
+      <guid isPermaLink="false">pdpc_sg_enforcement-8d239e408ae012ea</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+      <description>On 1 April 2026, GMP Recruitment Services (S) Pte Ltd (the “ Organisation ”) notified the Personal Data Protection Commission (the “ Commission ”) of a ransomware incident that resulted in the encryption and likely exfiltration of personal data from its server (the “ Incident ”). The Organisation i…</description>
+      <category>cyber_security</category>
+      <category>privacy_data_protection</category>
+    </item>
+    <item>
       <title>[AU/APRA] APRA secures $8 million penalty against Bendigo and Adelaide Bank over cyber incident</title>
       <link>https://www.apra.gov.au/news-and-publications/apra-secures-8-million-penalty-against-bendigo-and-adelaide-bank-over-cyber</link>
       <guid isPermaLink="false">apra_au_media-50e8713d9258390f</guid>
@@ -153,6 +178,15 @@
       <category>cyber_security</category>
     </item>
     <item>
+      <title>[SG/PDPC] Statement on Data Breaches Reported in the Past Week</title>
+      <link>https://www.pdpc.gov.sg/media-events/statement-on-data-breaches-reported-in-the-past-week</link>
+      <guid isPermaLink="false">pdpc_sg_media-eb1e6c0601449a9a</guid>
+      <pubDate>Fri, 13 Nov 2026 00:00:00 GMT</pubDate>
+      <description>The Personal Data Protection Commission (PDPC) has noted more significant data breaches being reported in the past week involving some well-known organisations. PDPC is monitoring the situation closely and working with CSA and other relevant government agencies. Preliminary indications are that the…</description>
+      <category>cyber_security</category>
+      <category>privacy_data_protection</category>
+    </item>
+    <item>
       <title>[AU/APRA] APRA's System Risk Outlook - November 2026</title>
       <link>https://www.apra.gov.au/news-and-publications/apras-system-risk-outlook-november-2026</link>
       <guid isPermaLink="false">apra_au_info_papers-86b4bf1f0d52ecc6</guid>
@@ -168,6 +202,15 @@
       <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
       <description>The Australian Prudential Regulation Authority’s (APRA’s) latest System Risk Outlook report has warned financial system stability faces growing threats from an increasingly volatile global environment and the rapid escalation of AI-related risks.</description>
       <category>ai</category>
+    </item>
+    <item>
+      <title>[SG/PDPC] Joint Advisory on Data Protection Risks Arising from Insecure APIs by the Personal Data Protection Commission (PDPC) and Cyber Security Agency of Singapore (CSA)</title>
+      <link>https://www.pdpc.gov.sg/media-events/joint-advisory-on-data-protection-risks-arising-from-insecure-apis-by-the-pdpc-and-csa</link>
+      <guid isPermaLink="false">pdpc_sg_advisories-fbd6f1a5ec54af75</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Application Programming Interfaces ("APIs") enable different software applications and systems to communicate and exchange information. For example, APIs allow an organisation's website or mobile application to retrieve customer information from its database or enable third-party service providers…</description>
+      <category>cyber_security</category>
+      <category>privacy_data_protection</category>
     </item>
     <item>
       <title>[SG/CSA] CSA Strengthens Support for Cybersecurity Innovation, From Research to Market</title>
@@ -209,6 +252,38 @@
       <pubDate>Mon, 02 Nov 2026 00:00:00 GMT</pubDate>
       <description>The Hong Kong Monetary Authority (HKMA) announced today (2 November) the launch of Project SAGE to support the responsible development and adoption of agentic finance in Hong Kong.</description>
       <category>ai</category>
+    </item>
+    <item>
+      <title>[SG/PDPC] Voluntary Undertaking by X Star Financial Services Pte Ltd</title>
+      <link>https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-x-star-financial-services-pte-ltd</link>
+      <guid isPermaLink="false">pdpc_sg_enforcement-324cfdf1d6c37132</guid>
+      <pubDate>Mon, 26 Oct 2026 00:00:00 GMT</pubDate>
+      <description>X Star Financial Services Pte. Ltd. (the “Organisation”) notified the Personal Data Protection Commission (the “Commission”) on 22 November 2025 of a personal data breach involving a ransomware attack on its servers (the “Incident”). The Organisation is a non-MAS licensed automobile financing compa…</description>
+      <category>privacy_data_protection</category>
+    </item>
+    <item>
+      <title>[SG/PDPC] Voluntary Undertaking by DCS Card Centre Pte Ltd</title>
+      <link>https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-dcs-card-centre-pte-ltd</link>
+      <guid isPermaLink="false">pdpc_sg_enforcement-428d70c01ebb3b36</guid>
+      <pubDate>Mon, 26 Oct 2026 00:00:00 GMT</pubDate>
+      <description>DCS Card Centre Pte Ltd (the “Organisation”) notified the Personal Data Protection Commission (the “Commission”) on 20 February 2026 of a personal data breach involving its Credit Card Management System (the “Incident”). The Organisation is a non-bank financial institution which issues credit and c…</description>
+      <category>privacy_data_protection</category>
+    </item>
+    <item>
+      <title>[SG/PDPC] Breach of the Protection and Accountability Obligations by KLP LLP</title>
+      <link>https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-klp-llp</link>
+      <guid isPermaLink="false">pdpc_sg_enforcement-597e0060f2a2a7c5</guid>
+      <pubDate>Mon, 26 Oct 2026 00:00:00 GMT</pubDate>
+      <description>A financial penalty of $17,500 was imposed and directions were issued to KLP LLP for failing to (i) put in place reasonable security arrangements to protect the personal data in its possession or under its control; and (ii) develop and implement policies and practices that are necessary to meet its…</description>
+      <category>privacy_data_protection</category>
+    </item>
+    <item>
+      <title>[SG/PDPC] Breach of the Protection Obligation by Courts (Singapore) Pte Ltd</title>
+      <link>https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-courts-singapore-pte-ltd</link>
+      <guid isPermaLink="false">pdpc_sg_enforcement-ea8f95fc28bf47f4</guid>
+      <pubDate>Mon, 26 Oct 2026 00:00:00 GMT</pubDate>
+      <description>A financial penalty of $178,000 was imposed on Courts (Singapore) Pte Ltd for failing to put in place reasonable security arrangements to protect the personal data of its customers and employees in its possession or under its control.</description>
+      <category>privacy_data_protection</category>
     </item>
     <item>
       <title>[SG/CSA] Conduct of the 4th United States–Singapore Cyber Dialogue, 13 October 2026</title>
@@ -342,83 +417,6 @@
       <guid isPermaLink="false">csa_sg_publications-a7ea6b005c3a1c99</guid>
       <pubDate>Tue, 13 Oct 2026 00:00:00 GMT</pubDate>
       <description>Singapore’s Cybersecurity Strategy 2026 sets out Singapore’s approach to strengthening cybersecurity as a national capability and securing our digital future. As Singapore continues to embrace digital technologies, cybersecurity is critical to our national security, economic growth and public trust…</description>
-      <category>cyber_security</category>
-      <category>ai</category>
-    </item>
-    <item>
-      <title>[SG/MAS] MAS Sets Out Supervisory Expectations on Responsible AI Adoption by Financial Institutions</title>
-      <link>https://www.mas.gov.sg/news/media-releases/2026/mas-sets-out-supervisory-expectations-on-responsible-ai-adoption-by-financial-institutions</link>
-      <guid isPermaLink="false">mas_sg-a300bd7eb922a2fb</guid>
-      <pubDate>Wed, 07 Oct 2026 00:00:00 GMT</pubDate>
-      <description>The Monetary Authority of Singapore today issued a set of Guidelines on Artificial Intelligence Risk Management to support responsible AI adoption in Singapore’s financial sector.</description>
-      <category>ai</category>
-    </item>
-    <item>
-      <title>[AU/ASIC] 26-226MR ASIC strengthens AI trading safeguards and streamlines market integrity rules</title>
-      <link>https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-226mr-asic-strengthens-ai-trading-safeguards-and-streamlines-market-integrity-rules</link>
-      <guid isPermaLink="false">asic_au-0d68e2f5e22ca284</guid>
-      <pubDate>Thu, 24 Sep 2026 00:00:00 GMT</pubDate>
-      <description>ASIC is strengthening safeguards for automated and AI-enabled trading while streamlining regulatory requirements for securities and futures market participants under incoming changes to its Market Integrity Rules (MIRs).</description>
-      <category>ai</category>
-    </item>
-    <item>
-      <title>[AU/APRA] APRA and ASIC host Superannuation CEO Roundtables – June 2026</title>
-      <link>https://www.apra.gov.au/news-and-publications/apra-and-asic-host-superannuation-ceo-roundtables-june-2026</link>
-      <guid isPermaLink="false">apra_au_info_papers-42fbb8c1a2b08b8c</guid>
-      <pubDate>Tue, 01 Sep 2026 00:00:00 GMT</pubDate>
-      <description>APRA and ASIC recently hosted two joint Superannuation CEO Roundtables on 24 and 30 June 2026, attended by superannuation chief executive officers representing a broad cross-section of the industry. The roundtables focused on frontier artificial intelligence (AI), cyber and operational resilience,…</description>
-      <category>cyber_security</category>
-      <category>ai</category>
-    </item>
-    <item>
-      <title>[AU/APRA] Insights from the APRA-ASIC Industry Roundtables</title>
-      <link>https://www.apra.gov.au/news-and-publications/insights-apra-asic-industry-roundtables</link>
-      <guid isPermaLink="false">apra_au_info_papers-f10fce118ef51be4</guid>
-      <pubDate>Thu, 27 Aug 2026 00:00:00 GMT</pubDate>
-      <description>Frontier AI poses a real and present risk to Australia’s financial system. It is accelerating known cyber, technology and operational risks, increasing the speed, scale and sophistication of cyber threats and creating potential for unintended actions and outcomes from increasingly autonomous agenti…</description>
-      <category>cyber_security</category>
-      <category>ai</category>
-    </item>
-    <item>
-      <title>[AU/ASIC] 26-201MR ASIC and APRA warn frontier AI awareness must turn to action</title>
-      <link>https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-201mr-asic-and-apra-warn-frontier-ai-awareness-must-turn-to-action</link>
-      <guid isPermaLink="false">asic_au-4884c1812ad2f2cf</guid>
-      <pubDate>Thu, 27 Aug 2026 00:00:00 GMT</pubDate>
-      <description>The Australian Securities and Investments Commission (ASIC) and the Australian Prudential Regulation Authority (APRA) are urging financial market entities to move from gaining awareness of risks linked to frontier AI to taking decisive action.</description>
-      <category>cyber_security</category>
-      <category>ai</category>
-    </item>
-    <item>
-      <title>[SG/MAS] MAS and ABS Establish Taskforce to Strengthen Cyber and Technology Resilience against AI-driven Threats</title>
-      <link>https://www.mas.gov.sg/news/media-releases/2026/mas-and-abs-establish-taskforce-to-strengthen-cyber-and-technology-resilience</link>
-      <guid isPermaLink="false">mas_sg-273d16db747a5230</guid>
-      <pubDate>Tue, 28 Jul 2026 00:00:00 GMT</pubDate>
-      <description>MAS and ABS announced the establishment of the AI-Driven Cyber and Technology Risk Taskforce (ACT), an industry-wide initiative to strengthen collective cyber and technology resilience in response to the emerging risks posed by frontier AI models.</description>
-      <category>cyber_security</category>
-      <category>ai</category>
-    </item>
-    <item>
-      <title>[TH/BOT] Joint Press Release on Bank of Thailand and Monetary Authority of Singapore Sign Memorandum of Understanding on Cybersecurity Cooperation and Digital Fraud Protection</title>
-      <link>https://www.bot.or.th/en/news-and-media/news/news-20260724.html</link>
-      <guid isPermaLink="false">bot_th-01b3b1a74655e51a</guid>
-      <pubDate>Fri, 24 Jul 2026 00:00:00 GMT</pubDate>
-      <description>The Bank of Thailand (BOT) and the Monetary Authority of Singapore (MAS) signed a Memorandum of Understanding (MoU) on Cybersecurity Cooperation and Digital Fraud Protection. The MoU formalises and expands the ongoing collaboration between MAS and BOT to strengthen cyber resilience and combat digit…</description>
-      <category>cyber_security</category>
-    </item>
-    <item>
-      <title>[SG/MAS] Monetary Authority of Singapore and Bank of Thailand Sign Memorandum of Understanding on Cybersecurity Cooperation and Digital Fraud Protection</title>
-      <link>https://www.mas.gov.sg/news/media-releases/2026/mas-and-bot-sign-mou-on-cybersecurity-cooperation-and-digital-fraud-protection</link>
-      <guid isPermaLink="false">mas_sg-e0f19c66d6212a9a</guid>
-      <pubDate>Fri, 24 Jul 2026 00:00:00 GMT</pubDate>
-      <description>The Monetary Authority of Singapore and the Bank of Thailand signed a Memorandum of Understanding (MoU) on Cybersecurity Cooperation and Digital Fraud Protection.</description>
-      <category>cyber_security</category>
-    </item>
-    <item>
-      <title>[SG/CSA] Cybersecurity Code of Practice for Critical Information Infrastructure to be Updated to Address APT and AI-enabled Threats</title>
-      <link>https://www.csa.gov.sg/news-events/press-releases/cybersecurity-code-of-practice-for-critical-information-infrastructure-to-be-updated-to-address-apt-and-ai-enabled-threats</link>
-      <guid isPermaLink="false">csa_sg_press-4d1e9512834635f2</guid>
-      <pubDate>Wed, 22 Jul 2026 00:00:00 GMT</pubDate>
-      <description>1 The Cyber Security Agency of Singapore (CSA) will be releasing the updated Cybersecurity Code of Practice (CCoP) for Critical Information Infrastructure (CII) [1] and a new CCoP for Cloud Services in the later part of this year. This was announced by Mrs Josephine Teo, Minister for Digital Develo…</description>
       <category>cyber_security</category>
       <category>ai</category>
     </item>
