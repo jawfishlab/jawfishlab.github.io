@@ -5,7 +5,15 @@
     <link>https://jawfishlab.com/reg-watch/</link>
     <description>APACの金融規制当局および関連政府機関による公式公表のうち、サイバーセキュリティ／AI／個人情報保護に関するものの一覧</description>
     <language>ja</language>
-    <lastBuildDate>Tue, 08 Dec 2026 11:53:14 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 15:25:00 GMT</lastBuildDate>
+    <item>
+      <title>[IN/RBI] Guidance on Responsible Adoption of Artificial Intelligence (RAAI Guidance) in the Financial Sector, 2026</title>
+      <link>https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64170</link>
+      <guid isPermaLink="false">rbi_in-cc16cce330ff4943</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+      <description>The Reserve Bank of India (RBI) had set up a Committee to develop a Framework for Responsible and Ethical Enablement of Artificial Intelligence (FREE-AI) in the Financial Sector on December 26, 2024 . The Committee, after extensive deliberations with various stakeholders, submitted its report on Au…</description>
+      <category>ai</category>
+    </item>
     <item>
       <title>[AU/APRA] APRA and ASIC host Superannuation CEO Roundtables – October 2026</title>
       <link>https://www.apra.gov.au/news-and-publications/apra-and-asic-host-superannuation-ceo-roundtables-october-2026</link>
@@ -408,15 +416,6 @@
       <guid isPermaLink="false">csa_sg_publications-87461c9ccaec2341</guid>
       <pubDate>Tue, 13 Oct 2026 00:00:00 GMT</pubDate>
       <description>The Building Singapore’s Cybersecurity Workforce for the Age of AI report examines how Artificial Intelligence (AI) is reshaping Singapore’s cybersecurity workforce and identifies priorities for its continued development. It explores how organisations can harness the benefits of AI while sustaining…</description>
-      <category>cyber_security</category>
-      <category>ai</category>
-    </item>
-    <item>
-      <title>[SG/CSA] Singapore’s Cybersecurity Strategy 2026</title>
-      <link>https://www.csa.gov.sg/resources/publications/singapore-cybersecurity-strategy-2026</link>
-      <guid isPermaLink="false">csa_sg_publications-a7ea6b005c3a1c99</guid>
-      <pubDate>Tue, 13 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Singapore’s Cybersecurity Strategy 2026 sets out Singapore’s approach to strengthening cybersecurity as a national capability and securing our digital future. As Singapore continues to embrace digital technologies, cybersecurity is critical to our national security, economic growth and public trust…</description>
       <category>cyber_security</category>
       <category>ai</category>
     </item>
