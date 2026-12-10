@@ -17,7 +17,7 @@
   </div>
   <p class="tagline">FW・VPN などのネットワーク機器の脆弱性のうち、悪用が確認されたもの、または深刻度が高いものを並べる。評価は 6 時間ごとに更新する。</p>
   <dl class="meta">
-    <div><dt>最終確認</dt><dd>2026-12-09 20:46 JST</dd></div>
+    <div><dt>最終確認</dt><dd>2026-12-10 12:25 JST</dd></div>
     <div><dt>更新</dt><dd>6 時間ごと</dd></div>
   </dl>
 </div>
@@ -25,15 +25,15 @@
 <main class="wrap">
 <section class="lead">
 <ul class="counts">
-<li><span class="tier tier-must">対応必須<small>悪用確認あり</small></span><b>13</b> 件</li>
-<li><span class="tier tier-rec">対応推奨<small>深刻度のみ</small></span><b>27</b> 件</li>
-<li><span class="tier tier-watch">注視<small>悪用確認が出たら上がる</small></span><b>81</b> 件（別の対応区分）</li>
+<li><span class="tier tier-must">対応必須<small>悪用確認あり</small></span><b>15</b> 件</li>
+<li><span class="tier tier-rec">対応推奨<small>深刻度のみ</small></span><b>31</b> 件</li>
+<li><span class="tier tier-watch">注視<small>悪用確認が出たら上がる</small></span><b>85</b> 件（別の対応区分）</li>
 </ul>
-
+<p class="notice">今回の実行で取得に問題があったソース: vendor（partial）。該当する値は前回までの情報か「取得不可」と表示している。</p>
 </section>
 <form class="filters" id="filters" role="search" hidden onsubmit="return false">
   <label class="field search"><span>キーワード</span><input type="search" id="f-q" placeholder="CVE 番号・製品名" autocomplete="off"></label>
-  <label class="field"><span>製品</span><select id="f-product"><option value="">すべて</option><option value="FortiOS">FortiOS</option><option value="Fortinet管理製品群">Fortinet管理製品群</option><option value="Ivanti Connect Secure系">Ivanti Connect Secure系</option><option value="NetScaler ADC/Gateway">NetScaler ADC/Gateway</option><option value="SonicWall SonicOS (本体)">SonicWall SonicOS (本体)</option><option value="Check Point Gateway">Check Point Gateway</option><option value="Check Point管理製品">Check Point管理製品</option><option value="F5 BIG-IP">F5 BIG-IP</option></select></label>
+  <label class="field"><span>製品</span><select id="f-product"><option value="">すべて</option><option value="FortiOS">FortiOS</option><option value="Fortinet管理製品群">Fortinet管理製品群</option><option value="PAN-OS">PAN-OS</option><option value="Ivanti Connect Secure系">Ivanti Connect Secure系</option><option value="NetScaler ADC/Gateway">NetScaler ADC/Gateway</option><option value="SonicWall SonicOS (本体)">SonicWall SonicOS (本体)</option><option value="Check Point Gateway">Check Point Gateway</option><option value="Check Point管理製品">Check Point管理製品</option><option value="F5 BIG-IP">F5 BIG-IP</option></select></label>
   <label class="field"><span>対応区分</span><select id="f-tier"><option value="">すべて</option><option value="対応必須">対応必須</option><option value="対応推奨">対応推奨</option><option value="注視">注視</option><option value="評価材料待ち">評価材料待ち</option></select></label>
   <label class="field"><span>公表年</span><select id="f-year"><option value="">すべて</option><option value="2026">2026年</option></select></label>
   <label class="field"><span>公表月</span><select id="f-month"><option value="">すべて</option><option value="01">1月</option><option value="02">2月</option><option value="03">3月</option><option value="04">4月</option><option value="05">5月</option><option value="06">6月</option><option value="07">7月</option><option value="08">8月</option><option value="09">9月</option><option value="10">10月</option><option value="11">11月</option><option value="12">12月</option></select></label>
@@ -41,7 +41,21 @@
 </form>
 <p class="filter-status" id="f-status" aria-live="polite" hidden></p>
 <noscript><p class="note">JavaScript が無効のため、絞り込みは使えない（一覧はすべて表示している）。</p></noscript>
-<section id="must"><h2><span class="tier tier-must">対応必須<small>悪用確認あり</small></span> 悪用が確認されたもの<span class="sec-count"></span></h2><p class="explain">CISA KEV への掲載、または Fortinet・Cisco・Palo Alto Networks の公式アドバイザリで悪用が確認されたもの。</p><div class="table-scroll"><table class="list"><thead><tr><th class="c-date">公表</th><th class="c-cve">CVE</th><th class="c-product">製品</th><th class="c-summary">概要</th><th class="c-tier">対応区分</th></tr></thead><tbody><tr class="item item-must" data-tier="対応必須" data-groups="Check Point Gateway|Check Point管理製品" data-month="2026-11" data-search="cve-2026-123039 check point gateway check point管理製品 multiple products check point">
+<section id="must"><h2><span class="tier tier-must">対応必須<small>悪用確認あり</small></span> 悪用が確認されたもの<span class="sec-count"></span></h2><p class="explain">CISA KEV への掲載、または Fortinet・Cisco・Palo Alto Networks の公式アドバイザリで悪用が確認されたもの。</p><div class="table-scroll"><table class="list"><thead><tr><th class="c-date">公表</th><th class="c-cve">CVE</th><th class="c-product">製品</th><th class="c-summary">概要</th><th class="c-tier">対応区分</th></tr></thead><tbody><tr class="item item-must" data-tier="対応必須" data-groups="PAN-OS" data-month="2026-12" data-search="cve-2026-0342 pan-os">
+  <td class="c-date">2026-12-09</td>
+  <td class="c-cve"><a class="cve-id" href="cve/CVE-2026-0342.html">CVE-2026-0342</a></td>
+  <td class="c-product"><a href="product/pan-os.html">PAN-OS</a> <span class="prov">仮照合</span></td>
+  <td class="c-summary"><p class="summary">PAN-OSの署名検証の不備（PAN-OS: Improper Signature Validation Vulnerability）。ネットワーク経由で認証なしに悪用されうる。CVSS v4.0 8.3。悪用確認: Palo Alto Networks 公式の悪用確認 (CVE-2026-0342, 2026-12-09、パイプラインの初観測 2026-12-10T03:21:45+00:00)。</p><div class="chips"><span class="chip chip-must">悪用確認あり（ベンダー公式）</span><span class="chip chip-pending">評価材料待ち</span></div>
+  <p class="pending-note">評価材料待ち: CPE 照合（仮照合（CNA と NVD の説明文による））</p></td>
+  <td class="c-tier"><span class="tier tier-must">対応必須<small>悪用確認あり</small></span></td>
+</tr><tr class="item item-must" data-tier="対応必須" data-groups="F5 BIG-IP" data-month="2026-12" data-search="cve-2026-145717 f5 big-ip big-ip apm f5">
+  <td class="c-date">2026-12-09</td>
+  <td class="c-cve"><a class="cve-id" href="cve/CVE-2026-145717.html">CVE-2026-145717</a></td>
+  <td class="c-product"><a href="product/f5-big-ip.html">F5 BIG-IP</a></td>
+  <td class="c-summary"><p class="summary">F5 BIG-IPのCWE-95（BIG-IP APM）。ネットワーク経由で認証なしに悪用されうる（機密性・完全性・可用性への影響はいずれも高）。CVSS v3.1 9.8。悪用確認: KEV 掲載 (2026-12-09)。</p><div class="chips"><span class="chip chip-must">悪用確認あり（KEV）</span></div>
+  </td>
+  <td class="c-tier"><span class="tier tier-must">対応必須<small>悪用確認あり</small></span></td>
+</tr><tr class="item item-must" data-tier="対応必須" data-groups="Check Point Gateway|Check Point管理製品" data-month="2026-11" data-search="cve-2026-123039 check point gateway check point管理製品 multiple products check point">
   <td class="c-date">2026-11-12</td>
   <td class="c-cve"><a class="cve-id" href="cve/CVE-2026-123039.html">CVE-2026-123039</a></td>
   <td class="c-product"><a href="product/checkpoint-gateway.html">Check Point Gateway</a>・<a href="product/checkpoint-management.html">Check Point管理製品</a></td>
@@ -133,7 +147,35 @@
   </td>
   <td class="c-tier"><span class="tier tier-must">対応必須<small>悪用確認あり</small></span></td>
 </tr></tbody></table></div><p class="empty filtered-empty" hidden>条件に合うものなし</p></section>
-<section id="rec"><h2><span class="tier tier-rec">対応推奨<small>深刻度のみ</small></span> 深刻度が高いもの（悪用は未確認）<span class="sec-count"></span></h2><p class="explain">CVSS 9.0 以上（v3.x を優先し、無い場合は v4.0）。悪用の確認はまだ無い。対応必須とは別の対応区分。</p><div class="table-scroll"><table class="list"><thead><tr><th class="c-date">公表</th><th class="c-cve">CVE</th><th class="c-product">製品</th><th class="c-summary">概要</th><th class="c-tier">対応区分</th></tr></thead><tbody><tr class="item item-rec" data-tier="対応推奨" data-groups="Fortinet管理製品群" data-month="2026-12" data-search="cve-2026-126260 fortinet管理製品群">
+<section id="rec"><h2><span class="tier tier-rec">対応推奨<small>深刻度のみ</small></span> 深刻度が高いもの（悪用は未確認）<span class="sec-count"></span></h2><p class="explain">CVSS 9.0 以上（v3.x を優先し、無い場合は v4.0）。悪用の確認はまだ無い。対応必須とは別の対応区分。</p><div class="table-scroll"><table class="list"><thead><tr><th class="c-date">公表</th><th class="c-cve">CVE</th><th class="c-product">製品</th><th class="c-summary">概要</th><th class="c-tier">対応区分</th></tr></thead><tbody><tr class="item item-rec" data-tier="対応推奨" data-groups="Fortinet管理製品群" data-month="2026-12" data-search="cve-2026-149137 fortinet管理製品群">
+  <td class="c-date">2026-12-09</td>
+  <td class="c-cve"><a class="cve-id" href="cve/CVE-2026-149137.html">CVE-2026-149137</a></td>
+  <td class="c-product"><a href="product/fortinet-management.html">Fortinet管理製品群</a> <span class="prov">仮照合</span></td>
+  <td class="c-summary"><p class="summary">Fortinet管理製品群のパストラバーサル。ネットワーク経由で認証なしに悪用されうる（機密性・完全性・可用性への影響はいずれも高）。CVSS v3.1 9.8。取得時点で悪用の確認なし。</p><div class="chips"><span class="chip chip-rec">深刻度 9.0 以上（悪用は未確認）</span><span class="chip chip-pending">評価材料待ち</span></div>
+  <p class="pending-note">評価材料待ち: CPE 照合（仮照合（CNA と NVD の説明文による））、悪用情報（ベンダー公式）（取得不可: 参照 URL に FG-IR ID なし）</p></td>
+  <td class="c-tier"><span class="tier tier-rec">対応推奨<small>深刻度のみ</small></span></td>
+</tr><tr class="item item-rec" data-tier="対応推奨" data-groups="Fortinet管理製品群" data-month="2026-12" data-search="cve-2026-149136 fortinet管理製品群">
+  <td class="c-date">2026-12-09</td>
+  <td class="c-cve"><a class="cve-id" href="cve/CVE-2026-149136.html">CVE-2026-149136</a></td>
+  <td class="c-product"><a href="product/fortinet-management.html">Fortinet管理製品群</a> <span class="prov">仮照合</span></td>
+  <td class="c-summary"><p class="summary">Fortinet管理製品群の認証の不備。ネットワーク経由で認証なしに悪用されうる。CVSS v3.1 9.1。取得時点で悪用の確認なし。</p><div class="chips"><span class="chip chip-rec">深刻度 9.0 以上（悪用は未確認）</span><span class="chip chip-pending">評価材料待ち</span></div>
+  <p class="pending-note">評価材料待ち: CPE 照合（仮照合（CNA と NVD の説明文による））、悪用情報（ベンダー公式）（取得不可: 参照 URL に FG-IR ID なし）</p></td>
+  <td class="c-tier"><span class="tier tier-rec">対応推奨<small>深刻度のみ</small></span></td>
+</tr><tr class="item item-rec" data-tier="対応推奨" data-groups="Fortinet管理製品群" data-month="2026-12" data-search="cve-2026-147577 fortinet管理製品群">
+  <td class="c-date">2026-12-09</td>
+  <td class="c-cve"><a class="cve-id" href="cve/CVE-2026-147577.html">CVE-2026-147577</a></td>
+  <td class="c-product"><a href="product/fortinet-management.html">Fortinet管理製品群</a> <span class="prov">仮照合</span></td>
+  <td class="c-summary"><p class="summary">Fortinet管理製品群の認証の不備。ネットワーク経由で認証なしに悪用されうる（機密性・完全性・可用性への影響はいずれも高）。CVSS v3.1 9.8。取得時点で悪用の確認なし。</p><div class="chips"><span class="chip chip-rec">深刻度 9.0 以上（悪用は未確認）</span><span class="chip chip-pending">評価材料待ち</span></div>
+  <p class="pending-note">評価材料待ち: CPE 照合（仮照合（CNA と NVD の説明文による））、悪用情報（ベンダー公式）（取得不可: 参照 URL に FG-IR ID なし）</p></td>
+  <td class="c-tier"><span class="tier tier-rec">対応推奨<small>深刻度のみ</small></span></td>
+</tr><tr class="item item-rec" data-tier="対応推奨" data-groups="Fortinet管理製品群" data-month="2026-12" data-search="cve-2026-142383 fortinet管理製品群">
+  <td class="c-date">2026-12-09</td>
+  <td class="c-cve"><a class="cve-id" href="cve/CVE-2026-142383.html">CVE-2026-142383</a></td>
+  <td class="c-product"><a href="product/fortinet-management.html">Fortinet管理製品群</a> <span class="prov">仮照合</span></td>
+  <td class="c-summary"><p class="summary">Fortinet管理製品群のパストラバーサル。ネットワーク経由で認証なしに悪用されうる（機密性・完全性・可用性への影響はいずれも高）。CVSS v3.1 9.8。取得時点で悪用の確認なし。</p><div class="chips"><span class="chip chip-rec">深刻度 9.0 以上（悪用は未確認）</span><span class="chip chip-pending">評価材料待ち</span></div>
+  <p class="pending-note">評価材料待ち: CPE 照合（仮照合（CNA と NVD の説明文による））、悪用情報（ベンダー公式）（取得不可: 参照 URL に FG-IR ID なし）</p></td>
+  <td class="c-tier"><span class="tier tier-rec">対応推奨<small>深刻度のみ</small></span></td>
+</tr><tr class="item item-rec" data-tier="対応推奨" data-groups="Fortinet管理製品群" data-month="2026-12" data-search="cve-2026-126260 fortinet管理製品群">
   <td class="c-date">2026-12-08</td>
   <td class="c-cve"><a class="cve-id" href="cve/CVE-2026-126260.html">CVE-2026-126260</a></td>
   <td class="c-product"><a href="product/fortinet-management.html">Fortinet管理製品群</a> <span class="prov">仮照合</span></td>
@@ -323,7 +365,35 @@
   <p class="pending-note">評価材料待ち: CPE 照合（仮照合（CNA と NVD の説明文による））</p></td>
   <td class="c-tier"><span class="tier tier-rec">対応推奨<small>深刻度のみ</small></span></td>
 </tr></tbody></table></div><p class="empty filtered-empty" hidden>条件に合うものなし</p></section>
-<section id="watch" class="watch-section"><h2><span class="tier tier-watch">注視<small>悪用確認が出たら上がる</small></span> 注視<span class="sec-count"></span></h2><p class="explain">CVSS 7.0〜8.9 で、悪用はまだ確認されていないもの。今すぐの対応を求める対応区分ではない。悪用の確認が出たら「対応必須」に上がる。</p><details open><summary>注視の 81 件を表示</summary><div class="table-scroll"><table class="list"><thead><tr><th class="c-date">公表</th><th class="c-cve">CVE</th><th class="c-product">製品</th><th class="c-summary">概要</th><th class="c-tier">対応区分</th></tr></thead><tbody><tr class="item item-watch" data-tier="注視" data-groups="F5 BIG-IP" data-month="2026-11" data-search="cve-2026-126822 f5 big-ip">
+<section id="watch" class="watch-section"><h2><span class="tier tier-watch">注視<small>悪用確認が出たら上がる</small></span> 注視<span class="sec-count"></span></h2><p class="explain">CVSS 7.0〜8.9 で、悪用はまだ確認されていないもの。今すぐの対応を求める対応区分ではない。悪用の確認が出たら「対応必須」に上がる。</p><details open><summary>注視の 85 件を表示</summary><div class="table-scroll"><table class="list"><thead><tr><th class="c-date">公表</th><th class="c-cve">CVE</th><th class="c-product">製品</th><th class="c-summary">概要</th><th class="c-tier">対応区分</th></tr></thead><tbody><tr class="item item-watch" data-tier="注視" data-groups="Fortinet管理製品群" data-month="2026-12" data-search="cve-2026-149135 fortinet管理製品群">
+  <td class="c-date">2026-12-09</td>
+  <td class="c-cve"><a class="cve-id" href="cve/CVE-2026-149135.html">CVE-2026-149135</a></td>
+  <td class="c-product"><a href="product/fortinet-management.html">Fortinet管理製品群</a> <span class="prov">仮照合</span></td>
+  <td class="c-summary"><p class="summary">Fortinet管理製品群の比較の誤り。ネットワーク経由で認証なしに悪用されうる。CVSS v3.1 8.2。取得時点で悪用の確認なし。</p><div class="chips"><span class="chip chip-watch">注視（7.0〜8.9）</span><span class="chip chip-pending">評価材料待ち</span></div>
+  <p class="pending-note">評価材料待ち: CPE 照合（仮照合（CNA と NVD の説明文による））、悪用情報（ベンダー公式）（取得不可: 参照 URL に FG-IR ID なし）</p></td>
+  <td class="c-tier"><span class="tier tier-watch">注視<small>悪用確認が出たら上がる</small></span></td>
+</tr><tr class="item item-watch" data-tier="注視" data-groups="Fortinet管理製品群" data-month="2026-12" data-search="cve-2026-149134 fortinet管理製品群">
+  <td class="c-date">2026-12-09</td>
+  <td class="c-cve"><a class="cve-id" href="cve/CVE-2026-149134.html">CVE-2026-149134</a></td>
+  <td class="c-product"><a href="product/fortinet-management.html">Fortinet管理製品群</a> <span class="prov">仮照合</span></td>
+  <td class="c-summary"><p class="summary">Fortinet管理製品群の競合状態。ネットワーク経由で認証なしに悪用されうる。CVSS v3.1 7.5。取得時点で悪用の確認なし。</p><div class="chips"><span class="chip chip-watch">注視（7.0〜8.9）</span><span class="chip chip-pending">評価材料待ち</span></div>
+  <p class="pending-note">評価材料待ち: CPE 照合（仮照合（CNA と NVD の説明文による））、悪用情報（ベンダー公式）（取得不可: 参照 URL に FG-IR ID なし）</p></td>
+  <td class="c-tier"><span class="tier tier-watch">注視<small>悪用確認が出たら上がる</small></span></td>
+</tr><tr class="item item-watch" data-tier="注視" data-groups="FortiOS" data-month="2026-12" data-search="cve-2026-149133 fortios">
+  <td class="c-date">2026-12-09</td>
+  <td class="c-cve"><a class="cve-id" href="cve/CVE-2026-149133.html">CVE-2026-149133</a></td>
+  <td class="c-product"><a href="product/fortios.html">FortiOS</a> <span class="prov">仮照合</span></td>
+  <td class="c-summary"><p class="summary">FortiOSのメモリリーク。ネットワーク経由で認証なしに悪用されうる。CVSS v3.1 7.5。取得時点で悪用の確認なし。</p><div class="chips"><span class="chip chip-watch">注視（7.0〜8.9）</span><span class="chip chip-pending">評価材料待ち</span></div>
+  <p class="pending-note">評価材料待ち: CPE 照合（仮照合（CNA と NVD の説明文による））、悪用情報（ベンダー公式）（取得不可: 参照 URL に FG-IR ID なし）</p></td>
+  <td class="c-tier"><span class="tier tier-watch">注視<small>悪用確認が出たら上がる</small></span></td>
+</tr><tr class="item item-watch" data-tier="注視" data-groups="Fortinet管理製品群" data-month="2026-12" data-search="cve-2026-142385 fortinet管理製品群">
+  <td class="c-date">2026-12-09</td>
+  <td class="c-cve"><a class="cve-id" href="cve/CVE-2026-142385.html">CVE-2026-142385</a></td>
+  <td class="c-product"><a href="product/fortinet-management.html">Fortinet管理製品群</a> <span class="prov">仮照合</span></td>
+  <td class="c-summary"><p class="summary">Fortinet管理製品群のExcessive Platform Resource Consumption within a Loop（CWE-1050）。ネットワーク経由で認証なしに悪用されうる。CVSS v3.1 7.5。取得時点で悪用の確認なし。</p><div class="chips"><span class="chip chip-watch">注視（7.0〜8.9）</span><span class="chip chip-pending">評価材料待ち</span></div>
+  <p class="pending-note">評価材料待ち: CPE 照合（仮照合（CNA と NVD の説明文による））、悪用情報（ベンダー公式）（取得不可: 参照 URL に FG-IR ID なし）</p></td>
+  <td class="c-tier"><span class="tier tier-watch">注視<small>悪用確認が出たら上がる</small></span></td>
+</tr><tr class="item item-watch" data-tier="注視" data-groups="F5 BIG-IP" data-month="2026-11" data-search="cve-2026-126822 f5 big-ip">
   <td class="c-date">2026-11-18</td>
   <td class="c-cve"><a class="cve-id" href="cve/CVE-2026-126822.html">CVE-2026-126822</a></td>
   <td class="c-product"><a href="product/f5-big-ip.html">F5 BIG-IP</a> <span class="prov">仮照合</span></td>
@@ -896,7 +966,7 @@
 </main>
 <footer class="site-footer">
 <div class="wrap">
-  <p>最終確認 2026-12-09 20:46 JST。対応区分の条件と評価方法は<a href="about.html">評価方法</a>を参照。掲載されていないことは安全を意味しない。</p>
+  <p>最終確認 2026-12-10 12:25 JST。対応区分の条件と評価方法は<a href="about.html">評価方法</a>を参照。掲載されていないことは安全を意味しない。</p>
 </div>
 </footer>
 <!-- Cloudflare Web Analytics -->
