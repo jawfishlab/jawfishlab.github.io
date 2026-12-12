@@ -5,7 +5,15 @@
     <link>https://jawfishlab.com/reg-watch/</link>
     <description>APACの金融規制当局および関連政府機関による公式公表のうち、サイバーセキュリティ／AI／個人情報保護に関するものの一覧</description>
     <language>ja</language>
-    <lastBuildDate>Thu, 10 Dec 2026 15:25:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 15:38:12 GMT</lastBuildDate>
+    <item>
+      <title>[SG/CSA] CSA Signs a Memorandum of Understanding with the Singapore Institute of Technology to Contribute to the Development of Punggol Digital District as a Cybersecurity Hub</title>
+      <link>https://www.csa.gov.sg/news-events/press-releases/csa-signs-a-memorandum-of-understanding-with-the-singapore-institute-of-technology-to-contribute-to-the-development-of-punggol-digital-district-as-a-cybersecurity-hub</link>
+      <guid isPermaLink="false">csa_sg_press-c5a7f7cce7ef1d0d</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+      <description>[12 December 2026] The Cyber Security Agency of Singapore (CSA) has inked a Memorandum of Understanding (MOU) with the Singapore Institute of Technology (SIT) to strengthen Singapore’s cybersecurity workforce and contribute to the country’s cybersecurity capability development. Ms Jasmin Lau, Senio…</description>
+      <category>cyber_security</category>
+    </item>
     <item>
       <title>[IN/RBI] Guidance on Responsible Adoption of Artificial Intelligence (RAAI Guidance) in the Financial Sector, 2026</title>
       <link>https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64170</link>
@@ -407,15 +415,6 @@
       <guid isPermaLink="false">csa_sg_press-ffa6a54ce21def9b</guid>
       <pubDate>Tue, 13 Oct 2026 00:00:00 GMT</pubDate>
       <description>[Singapore, 13 October 2026] Singapore is strengthening its national cyber defence capabilities through enhancements to the National Cybersecurity Command Centre (NC3). The enhanced NC3 will enable the Cyber Security Agency (CSA) to better anticipate and detect sophisticated cyber threats, strength…</description>
-      <category>cyber_security</category>
-      <category>ai</category>
-    </item>
-    <item>
-      <title>[SG/CSA] Building Singapore’s Cybersecurity Workforce for the Age of AI</title>
-      <link>https://www.csa.gov.sg/resources/publications/building-singapore-cybersecurity-workforce-for-the-age-of-ai</link>
-      <guid isPermaLink="false">csa_sg_publications-87461c9ccaec2341</guid>
-      <pubDate>Tue, 13 Oct 2026 00:00:00 GMT</pubDate>
-      <description>The Building Singapore’s Cybersecurity Workforce for the Age of AI report examines how Artificial Intelligence (AI) is reshaping Singapore’s cybersecurity workforce and identifies priorities for its continued development. It explores how organisations can harness the benefits of AI while sustaining…</description>
       <category>cyber_security</category>
       <category>ai</category>
     </item>

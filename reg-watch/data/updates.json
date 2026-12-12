@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-10T15:25:00Z",
-  "item_count": 94,
-  "filtered_out_count": 285,
+  "generated_at": "2026-12-12T15:38:12Z",
+  "item_count": 95,
+  "filtered_out_count": 280,
   "sources": [
     {
       "source_id": "mas_sg",
@@ -174,6 +174,31 @@
     }
   ],
   "items": [
+    {
+      "id": "csa_sg_press-c5a7f7cce7ef1d0d",
+      "source_id": "csa_sg_press",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "CSA",
+      "title": "CSA Signs a Memorandum of Understanding with the Singapore Institute of Technology to Contribute to the Development of Punggol Digital District as a Cybersecurity Hub",
+      "title_ja": null,
+      "url": "https://www.csa.gov.sg/news-events/press-releases/csa-signs-a-memorandum-of-understanding-with-the-singapore-institute-of-technology-to-contribute-to-the-development-of-punggol-digital-district-as-a-cybersecurity-hub",
+      "published_at": "2026-12-12",
+      "collected_at": "2026-12-12T15:38:12Z",
+      "updated_at": "2026-12-12T15:38:12Z",
+      "topics": [
+        "cyber_security"
+      ],
+      "stage": "unknown",
+      "summary_ja": "[12 December 2026] The Cyber Security Agency of Singapore (CSA) has inked a Memorandum of Understanding (MOU) with the Singapore Institute of Technology (SIT) to strengthen Singapore’s cybersecurity workforce and contribute to the country’s cybersecurity capability development. Ms Jasmin Lau, Senio…",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: CyberResilience",
+        "Category: Forensics",
+        "Domain: Banking"
+      ]
+    },
     {
       "id": "rbi_in-cc16cce330ff4943",
       "source_id": "rbi_in",
