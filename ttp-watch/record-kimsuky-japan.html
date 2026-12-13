@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kimsuky 対日キャンペーン — 時事ネタ ZIP と LNK から AnyDesk 遠隔制御へ | TTP Watch</title>
+<style>
+  body { font-family: "Optimistic AI VF", system-ui, sans-serif; margin: 0; background: #fff; color: #1c1e21; line-height: 1.7; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 64px; }
+  .site { font-size: 13px; color: #606770; border-bottom: 2px solid #1c1e21; padding-bottom: 8px; }
+  .site b { color: #1c1e21; }
+  h1 { font-size: 24px; line-height: 1.4; margin: 20px 0 8px; }
+  .meta { font-size: 13px; color: #606770; border-bottom: 1px solid #ddd; padding-bottom: 12px; }
+  nav { font-size: 13.5px; margin: 12px 0 24px; }
+  nav a { margin-right: 16px; }
+  .tag { display: inline-block; font-size: 12px; border: 1px solid #999; border-radius: 999px; padding: 1px 9px; margin: 2px 3px 2px 0; color: #333; }
+  .tag.status { border-color: #2e7d32; color: #2e7d32; background: #eef7ee; }
+  .tag.tactic { border-color: #5b7fa6; color: #2f4d6d; }
+  h2 { font-size: 17px; margin: 28px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .chain { border: 1px solid #ddd; padding: 12px 16px; font-size: 14px; background: #fafafa; }
+  .chain .arrow { color: #888; padding: 0 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid #e3e3e3; text-align: left; padding: 6px 8px; vertical-align: top; }
+  th { width: 180px; color: #606770; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; background: #f2f2f2; padding: 0 4px; border-radius: 3px; word-break: break-all; }
+  .note { font-size: 13px; color: #606770; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; font-size: 14.5px; }
+  a { color: #1a5fb4; }
+  .footer { margin-top: 40px; border-top: 1px solid #ddd; font-size: 12.5px; color: #888; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b>Jawfish Lab.</b> / TTP Watch</div>
+  <nav>
+    <a href="index.html">一覧</a>
+    <a href="matrix.html">ATT&amp;CK マトリックス</a>
+    <a href="reports.html">統合レポート</a>
+    <a href="about.html">方法について</a>
+  </nav>
+
+  <h1>Kimsuky 対日キャンペーン — 時事ネタ ZIP と LNK から AnyDesk 遠隔制御へ</h1>
+  <div class="meta">
+    報告: 2026-12-08　取り込み: 2026-12-09<br>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">JPCERT/CC</span>
+    <span class="tag">Kimsuky</span>
+    <span class="tag">AnyDesk</span>
+    <span class="tag">LNK</span>
+  </div>
+
+  <h2>手順の流れ</h2>
+  <div class="chain">
+    送信者偽装のスピアフィッシング <span class="arrow">→</span> クラウドストレージ上の ZIP（PDF アイコンの LNK） <span class="arrow">→</span> VBS／bat ダウンロードチェーンとスタートアップ登録 <span class="arrow">→</span> 定期取得 bat の差し替え <span class="arrow">→</span> タスクスケジューラ登録 <span class="arrow">→</span> PowerShell <span class="arrow">→</span> AnyDesk 起動で遠隔制御
+  </div>
+
+  <h2>要約</h2>
+  <p>2026年10月に JPCERT/CC が観測した、日本の組織を狙う Kimsuky の攻撃。送信者を偽装したスピアフィッシングからクラウドストレージ上の ZIP へ誘導し、PDF アイコンの LNK を起点に VBS と bat のダウンロードチェーンを何段も重ね、最終的に正規のリモート操作ツール AnyDesk を起動して遠隔制御に至る。永続化はスタートアップ登録とタスクスケジューラの二段構えで、定期取得する bat の中身を特定のタイミングだけ差し替えることで、攻撃者が後から配布先を切り替えられる作りになっている。</p>
+
+  <h2>観測・推論・仮説</h2>
+  <table>
+    <tr><th>観測（一次情報）</th><td>
+      <ul>
+      <li>初期経路: 送信者情報を偽装したスピアフィッシングメールに、クラウドストレージへ置いた圧縮アーカイブへのリンクが含まれていた。観測された悪性 ZIP の名前は「米中首脳会談への日本側の錯乱症.zip」という時事的な日本語の題材で、中には PDF アイコンを付けたショートカット（LNK）ファイルが入っていた</li>
+      <li>感染チェーン: LNK 実行で外部から VBS ファイルを取得して cmd.exe 経由で実行し、その VBS が bat ファイルを取得・実行する。bat はおとりの PDF をダウンロードして表示し、あわせて VBS をスタートアップフォルダへコピーして自動実行を仕込む</li>
+      <li>定期実行と差し替え: スタートアップ登録された VBS は、外部から bat ファイルを定期的に取得して実行する。この bat の内容は特定のタイミングでのみ変更され、変更されると新しい場所からファイルのダウンロードが始まる</li>
+      <li>最終段: 変更後の bat が別の bat を経て6つのファイルをダウンロードし、その1つ bimage.vmd をタスクスケジューラの XML 設定として読み込ませて、同時に落とした VBS を実行するタスクを登録する。タスクが動くと VBS が配置済みの PowerShell スクリプトを実行し、そのスクリプトが AnyDesk を起動して攻撃者の遠隔制御を可能にする</li>
+      <li>ダウンロード元には GitHub の API 経由のリポジトリ（bormanye/chseirfkks、pcy55/asai）と GitLab のリポジトリ（kickball12/bahubali）がネットワーク IOC として挙がっている。他に接続先 IP が6件</li>
+      <li>ファイル IOC: 悪性 ZIP、LNK、project.vbe、tmp.bat（複数）、any.bat、default_an.vbs、default_an.ps1、bimage.vmd、AnyDesk の設定ファイル（service.conf、system.conf）、AnyDesk 本体（default_an.exe）の SHA-256 が公開されている</li>
+      <li>関連報告: 同様の TTP は韓国でも報告されている（ENKI の分析。北東アジアを対象にリモート制御ツールを悪用する Kimsuky の攻撃で、Chrome Remote Desktop の悪用も含む）。AhnLab は、AnyDesk 悪用型の初期侵入として埋め込みオブジェクトを持つ文書も報告している</li>
+      </ul>
+    </td></tr>
+    <tr><th>推論</th><td>
+      <ul>
+      <li>正規のリモート操作ツール自体を最終ペイロードにする構成は、マルウェア本体を持たない分、シグネチャ型の検知に載りにくい。「生きている正規ツールの悪用（living-off-trusted-tools）」として、AnyDesk の想定外の導入・起動をどう拾うかが検知の中心になる（推論）</li>
+      <li>定期取得する bat の差し替えは、感染後の運用を柔軟にするための段取りで、初期感染の時点で最終的な目的（今回は AnyDesk の設置）を固定しない作りといえる（推論）</li>
+      </ul>
+    </td></tr>
+    <tr><th>仮説（未確認）</th><td>
+      <ul>
+      <li>標的となった日本の組織の業種・件数、実被害の有無は報告に記載がなく不明</li>
+      <li>GitHub／GitLab のリポジトリが各段のダウンロード元として具体的にどう使われたかは、IOC としての列挙以上の説明が報告にない</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>ATT&amp;CK タグ（後付け・暫定）</h2>
+  <p class="note">JPCERT/CC の記事自体に ATT&amp;CK 対応付けはないため、後付けで付けた。</p>
+  <p>
+    <span class="tag tactic">Initial Access</span><span class="tag tactic">Execution</span><span class="tag tactic">Persistence</span><span class="tag tactic">Command and Control</span><span class="tag tactic">Defense Evasion</span>
+  </p>
+  <ul>
+    <li>T1566.002 Phishing: Spearphishing Link（クラウドストレージへのリンクを含むスピアフィッシング）</li>
+    <li>T1204.002 User Execution: Malicious File（LNK の実行）</li>
+    <li>T1036 Masquerading（PDF アイコンへの偽装）</li>
+    <li>T1059.005 Command and Scripting Interpreter: Visual Basic（VBS の実行）</li>
+    <li>T1059.003 Command and Scripting Interpreter: Windows Command Shell（cmd.exe 経由の実行）</li>
+    <li>T1059.001 Command and Scripting Interpreter: PowerShell（最終段の PowerShell スクリプト）</li>
+    <li>T1547.001 Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder（スタートアップ登録）</li>
+    <li>T1053.005 Scheduled Task/Job: Scheduled Task（タスクスケジューラ登録）</li>
+    <li>T1105 Ingress Tool Transfer（各段のダウンロード）</li>
+    <li>T1219.002 Remote Access Tools: Remote Desktop Software（AnyDesk の悪用）</li>
+    <li>T1071.001 Application Layer Protocol: Web Protocols（外部サーバーとの通信）</li>
+  </ul>
+
+  <h2>検知</h2>
+  <table>
+    <tr><th>ソース記載</th><td>
+      <ul>
+      <li>JPCERT/CC がネットワーク IOC（接続先 IP 6件、GitHub／GitLab のリポジトリ URL）とファイル IOC（ZIP、LNK、各ダウンローダ、AnyDesk 設定・本体の SHA-256）を公開している</li>
+      <li>JPCERT/CC は結びで、リモートアクセスツールを悪用する攻撃が今後も起こりうるとして注意を呼びかけている</li>
+      </ul>
+    </td></tr>
+    <tr><th>導いた観点（推論）</th><td>
+      <ul>
+      <li>スタートアップフォルダへの VBS 配置と、bimage.vmd のような拡張子の XML によるタスク登録は、ファイル配置とタスク作成の観点で監視できる（推論）</li>
+      <li>AnyDesk 等の正規リモート操作ツールが、業務で想定されていない端末・経路で導入・起動されていないかという棚卸しが、この型への実効的な備えになる（推論）</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>裏付け</h2>
+  <p>一次情報は JPCERT/CC Eyes の記事単独。関連として記事が参照する ENKI（韓国での同様の TTP）と AhnLab（埋め込みオブジェクト文書の初期侵入）の報告があるが、本レコードでは個別に未精査。</p>
+  <p>関連: Kimsuky への帰属という点で、<a href="record-overlord-campaign.html">OverLord キャンペーンの内側</a>（Genians が Kimsuky としたキャンペーンとの一致が根拠）と <a href="record-overlord-uat12643.html">Overlord RAT と UAT-12643</a>（Talos）に連なる。GitHub をインフラに使う点では <a href="record-gitdoor-shadowcloud.html">Operation ShadowCloud／GitDoor</a> とも接続する。</p>
+
+  <h2>出典</h2>
+  <ul>
+    <li>一次情報: JPCERT/CC Eyes、尾崎幸也「Kimsuky Attacks Targeting Japanese Organizations in 2026」（2026-12-08）— <a href="https://blogs.jpcert.or.jp/en/2026/12/kimsuky.html">blogs.jpcert.or.jp</a></li>
+    <li>告知ポスト: @blackorbird（2026-12-09）: <a href="https://x.com/blackorbird/status/2130582626859888950">x.com/blackorbird/status/2130582626859888950</a></li>
+  </ul>
+  <p class="note">確度について: 一次情報は JPCERT/CC 単独の報告です。標的組織の業種・件数や実被害の有無は報告に記載がありません。</p>
+
+  <div class="footer">TTP Watch — Jawfish Lab.<br>
+  このサイトのレコードは AI（LLM）を使って生成・レビューし、人間が承認したものです。内容の正確性は保証しませんので、必ず一次情報で確認してください。詳しくは<a href="about.html">方法について</a>をご覧ください。</div>
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a9208190812d4511813a12aa4ed51229"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TonRAT／OXLoader — ホスピタリティ装い LNK と TON NFT メタデータによる第3段取得 | TTP Watch</title>
+<style>
+  body { font-family: "Optimistic AI VF", system-ui, sans-serif; margin: 0; background: #fff; color: #1c1e21; line-height: 1.7; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 64px; }
+  .site { font-size: 13px; color: #606770; border-bottom: 2px solid #1c1e21; padding-bottom: 8px; }
+  .site b { color: #1c1e21; }
+  h1 { font-size: 24px; line-height: 1.4; margin: 20px 0 8px; }
+  .meta { font-size: 13px; color: #606770; border-bottom: 1px solid #ddd; padding-bottom: 12px; }
+  nav { font-size: 13.5px; margin: 12px 0 24px; }
+  nav a { margin-right: 16px; }
+  .tag { display: inline-block; font-size: 12px; border: 1px solid #999; border-radius: 999px; padding: 1px 9px; margin: 2px 3px 2px 0; color: #333; }
+  .tag.status { border-color: #2e7d32; color: #2e7d32; background: #eef7ee; }
+  .tag.tactic { border-color: #5b7fa6; color: #2f4d6d; }
+  h2 { font-size: 17px; margin: 28px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .chain { border: 1px solid #ddd; padding: 12px 16px; font-size: 14px; background: #fafafa; }
+  .chain .arrow { color: #888; padding: 0 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid #e3e3e3; text-align: left; padding: 6px 8px; vertical-align: top; }
+  th { width: 180px; color: #606770; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; background: #f2f2f2; padding: 0 4px; border-radius: 3px; word-break: break-all; }
+  .note { font-size: 13px; color: #606770; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; font-size: 14.5px; }
+  a { color: #1a5fb4; }
+  .footer { margin-top: 40px; border-top: 1px solid #ddd; font-size: 12.5px; color: #888; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b>Jawfish Lab.</b> / TTP Watch</div>
+  <nav>
+    <a href="index.html">一覧</a>
+    <a href="matrix.html">ATT&amp;CK マトリックス</a>
+    <a href="reports.html">統合レポート</a>
+    <a href="about.html">方法について</a>
+  </nav>
+
+  <h1>TonRAT／OXLoader — ホスピタリティ装い LNK と TON NFT メタデータによる第3段取得</h1>
+  <div class="meta">
+    報告: 2026-12-11　取り込み: 2026-12-13<br>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Unit 42</span>
+    <span class="tag">TonRAT</span>
+    <span class="tag">OXLoader</span>
+    <span class="tag">TON NFT</span>
+  </div>
+
+  <h2>手順の流れ</h2>
+  <div class="chain">
+    乗っ取った取引先スレッド＋予約のおとり ZIP <span class="arrow">→</span> PNG を装う LNK <span class="arrow">→</span> 遅延展開 cmd.exe クレードル <span class="arrow">→</span> ポータブル Node.js 配置 <span class="arrow">→</span> TON NFT メタデータ説明文の第3段 JS をメモリ内実行 <span class="arrow">→</span> HTTPS C2 <span class="arrow">→</span> （並行して OXLoader の DLL サイドローディング）
+  </div>
+
+  <h2>要約</h2>
+  <p>ホテル・旅行系を装う LNK キャンペーンが、乗っ取った取引先のメールスレッドと予約を装うおとりで写真・動画の ZIP を送りつけていた。同じ LNK ビルダーを使う2つの並行トラックがあり、第1の TonRAT は遅延展開を使う cmd.exe クレードルでポータブル版 Node.js を配置し、TON ブロックチェーンの NFT メタデータの説明文に隠した第3段 JavaScript をファイルレスに取得してメモリ内で実行する。第2の OXLoader は署名済みテキストエディタの改名コピーに DLL サイドローディングで侵入する。ホスティングとペイロードが異なるため、Unit 42 は単一の運用者ではなく並行トラックとみている。</p>
+
+  <h2>観測・推論・仮説</h2>
+  <table>
+    <tr><th>観測（一次情報）</th><td>
+      <ul>
+      <li>キャンペーンの輪郭: 2026年11月8日から12月7日まで続き（エンドポイント活動は12月4日まで）、乗っ取った取引先のスレッドと予約のおとりで写真・動画の ZIP を配っていた</li>
+      <li>トラック1 TonRAT の進化: 2026年10月の PowerShell BigInt を使う LNK から進化し、ディスク上のスクリプトをやめて、遅延展開の cmd.exe クレードルと curl のパイプに置き換えた。後期のクレードルは curl や cmd.exe のバイナリ名自体も変数の中に難読化する</li>
+      <li>トラック1 の実行例（2026-12-02 UTC 観測）: 被害者が ZIP 内の PNG を装う LNK を実行すると、おとりの動画と並んで cmd.exe が難読化変数と URL で起動し、復号すると curl の出力を cmd にパイプする形になる。隠れた cmd.exe がキャンペーン GUID を確認し、ポータブル版 Node.js を curl で取得して tar.exe で展開する</li>
+      <li>TON NFT による第3段取得: node.exe が tonapi.io 経由で TON NFT のメタデータを取得し、その説明文（description）に入った JavaScript を動的 eval でメモリ内実行する。永続化は末尾に空白を付けた「OneDrive 」という Run キーで、GUID を USER_ID として環境変数に持つ分離した node.exe プロセスを起動し、HTTPS/443 で C2 に接続する</li>
+      <li>トラック2 OXLoader: 同じ LNK ビルダーとアーカイブ命名パターンを共有する。第2段は curl を PowerShell にパイプして %TEMP% 配下にフォルダを作り、改名した署名済みテキストエディタと opengl32sw.dll を配置して DLL サイドローディングし、HKCU Run で永続化する</li>
+      <li>Unit 42 の評価: ホスティングとペイロードが異なることから、単一の運用者ではなく並行トラックとみる。tonapi.io、Node.js、エディタといった正規のツールとサービスは単体では無害である点も明記されている</li>
+      <li>先行報告: ENKI WhiteHat が2026年10月30日に、旅行代理店へ配布された TonRAT の分析を公開している</li>
+      </ul>
+    </td></tr>
+    <tr><th>推論</th><td>
+      <ul>
+      <li>NFT メタデータの説明文をペイロード置き場にする方式は、ブロックチェーン上のデータが削除しにくく、取得先が正規 API（tonapi.io）であるため、ドメイン遮断型の対策が効きにくい（推論）</li>
+      <li>同じビルダーを共有しながら運用が分かれている構図は、ビルダーやキットが複数の運用者に流通している可能性を示唆する（推論）</li>
+      </ul>
+    </td></tr>
+    <tr><th>仮説（未確認）</th><td>
+      <ul>
+      <li>両トラックの運用者の帰属は報告に記載なし</li>
+      <li>TonRAT の最終的な目的（情報窃取か遠隔操作か）はこの報告の範囲では確定していない</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>ATT&amp;CK タグ（後付け・暫定）</h2>
+  <p class="note">Unit 42 の報告に対応表はないため後付けで付けた。</p>
+  <p>
+    <span class="tag tactic">Initial Access</span><span class="tag tactic">Execution</span><span class="tag tactic">Persistence</span><span class="tag tactic">Defense Evasion</span><span class="tag tactic">Command and Control</span>
+  </p>
+  <ul>
+    <li>T1566.001 Phishing: Spearphishing Attachment（写真・動画 ZIP の配送）</li>
+    <li>T1204.002 User Execution: Malicious File（LNK の実行）</li>
+    <li>T1036.008 Masquerading: Masquerade File Type（PNG を装う LNK）</li>
+    <li>T1059.003 Command and Scripting Interpreter: Windows Command Shell（遅延展開 cmd.exe クレードル）</li>
+    <li>T1059.001 Command and Scripting Interpreter: PowerShell（トラック2の第2段）</li>
+    <li>T1059.007 Command and Scripting Interpreter: JavaScript（NFT 説明文の第3段 JS）</li>
+    <li>T1027 Obfuscated Files or Information（クレードルの変数難読化）</li>
+    <li>T1105 Ingress Tool Transfer（curl による取得）</li>
+    <li>T1102.003 Web Service: One-Way Communication（TON NFT メタデータ説明文に第3段 JavaScript 自体を置く一方向の取得）</li>
+    <li>T1547.001 Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder（Run キー永続化）</li>
+    <li>T1036 Masquerading（末尾空白付き「OneDrive 」Run キー）</li>
+    <li>T1574.001 Hijack Execution Flow: DLL（opengl32sw.dll のサイドローディング）</li>
+    <li>T1071.001 Application Layer Protocol: Web Protocols（HTTPS/443 C2）</li>
+  </ul>
+
+  <h2>検知</h2>
+  <table>
+    <tr><th>ソース記載</th><td>
+      <ul>
+      <li>Unit 42 が検知観点を提示している: curl を cmd にパイプする cmd.exe /v /c のコマンドライン（難読化変数含む）、%LOCALAPPDATA% 配下のポータブル Node.js が tonapi.io の NFT API を照会する動き、末尾空白付き「OneDrive 」Run キーや分離した node.exe -e のループ、%TEMP% や %LOCALAPPDATA% 配下の upd フォルダにある改名エディタと opengl32sw.dll</li>
+      </ul>
+    </td></tr>
+    <tr><th>導いた観点（推論）</th><td>
+      <ul>
+      <li>正規サービス（tonapi.io）への照会自体は無害でも、ポータブル Node.js の配置直後に続く場合はチェーンとして拾える可能性がある（推論）</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>裏付け</h2>
+  <p>一次情報は Unit 42 の報告単独だが、TonRAT 自体は ENKI WhiteHat の2026年10月30日の先行分析がある。</p>
+  <p>関連: ブロックチェーンをデッドドロップにする点で <a href="record-lunex-stealer.html">Lunex Stealer</a>（Ethereum コントラクト）、<a href="record-overlord-uat12643.html">Overlord RAT と UAT-12643</a>（Solana 取引メモ）、<a href="record-irahook.html">IRAHook</a>（Ethereum Name Service）と接続する。LNK 起点の点では <a href="record-kimsuky-japan.html">Kimsuky 対日キャンペーン</a> と並ぶ（同レコードが参照する ENKI の韓国事例とも近い領域だが、同一キャンペーンとは断定しない）。</p>
+
+  <h2>出典</h2>
+  <ul>
+    <li>一次情報: Unit 42 Timely Threat Intel「Hospitality-Themed LNK Campaign Delivers TonRAT via Fileless TON NFT Staging and Shares Builder with Parallel OXLoader Track」（2026-12-11）— <a href="https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-11-TonRAT-campaign.txt">github.com/PaloAltoNetworks/Unit42-timely-threat-intel</a></li>
+    <li>告知ポスト: @Unit42_Intel（2026-12-12）: <a href="https://x.com/Unit42_Intel/status/2131558913472364650">x.com/Unit42_Intel/status/2131558913472364650</a></li>
+  </ul>
+  <p class="note">確度について: 一次情報は Unit 42 単独の報告です（TonRAT は ENKI の先行分析あり）。両トラックの運用者の帰属は報告に記載がありません。</p>
+
+  <div class="footer">TTP Watch — Jawfish Lab.<br>
+  このサイトのレコードは AI（LLM）を使って生成・レビューし、人間が承認したものです。内容の正確性は保証しませんので、必ず一次情報で確認してください。詳しくは<a href="about.html">方法について</a>をご覧ください。</div>
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a9208190812d4511813a12aa4ed51229"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CVE-2026-140097 悪用／cellbudget — Vite 開発サーバーから電池化学データ表に隠したシェルコードへ | TTP Watch</title>
+<style>
+  body { font-family: "Optimistic AI VF", system-ui, sans-serif; margin: 0; background: #fff; color: #1c1e21; line-height: 1.7; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 64px; }
+  .site { font-size: 13px; color: #606770; border-bottom: 2px solid #1c1e21; padding-bottom: 8px; }
+  .site b { color: #1c1e21; }
+  h1 { font-size: 24px; line-height: 1.4; margin: 20px 0 8px; }
+  .meta { font-size: 13px; color: #606770; border-bottom: 1px solid #ddd; padding-bottom: 12px; }
+  nav { font-size: 13.5px; margin: 12px 0 24px; }
+  nav a { margin-right: 16px; }
+  .tag { display: inline-block; font-size: 12px; border: 1px solid #999; border-radius: 999px; padding: 1px 9px; margin: 2px 3px 2px 0; color: #333; }
+  .tag.status { border-color: #2e7d32; color: #2e7d32; background: #eef7ee; }
+  .tag.tactic { border-color: #5b7fa6; color: #2f4d6d; }
+  h2 { font-size: 17px; margin: 28px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .chain { border: 1px solid #ddd; padding: 12px 16px; font-size: 14px; background: #fafafa; }
+  .chain .arrow { color: #888; padding: 0 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid #e3e3e3; text-align: left; padding: 6px 8px; vertical-align: top; }
+  th { width: 180px; color: #606770; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; background: #f2f2f2; padding: 0 4px; border-radius: 3px; word-break: break-all; }
+  .note { font-size: 13px; color: #606770; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; font-size: 14.5px; }
+  a { color: #1a5fb4; }
+  .footer { margin-top: 40px; border-top: 1px solid #ddd; font-size: 12.5px; color: #888; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b>Jawfish Lab.</b> / TTP Watch</div>
+  <nav>
+    <a href="index.html">一覧</a>
+    <a href="matrix.html">ATT&amp;CK マトリックス</a>
+    <a href="reports.html">統合レポート</a>
+    <a href="about.html">方法について</a>
+  </nav>
+
+  <h1>CVE-2026-140097 悪用／cellbudget — Vite 開発サーバーから電池化学データ表に隠したシェルコードへ</h1>
+  <div class="meta">
+    報告: 2026-12-10　取り込み: 2026-12-11<br>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Unit 42</span>
+    <span class="tag">CVE-2026-140097</span>
+    <span class="tag">Vite</span>
+    <span class="tag">Havoc Demon</span>
+  </div>
+
+  <h2>手順の流れ</h2>
+  <div class="chain">
+    公開 Vite 開発サーバーへ仮想モジュール注入（CVE-2026-140097） <span class="arrow">→</span> 任意ファイル読み取りとサンドボックス脱出で RCE <span class="arrow">→</span> LOLBin で cellbudget.exe 配置 <span class="arrow">→</span> 電池化学データ表からシェルコード抽出・復号 <span class="arrow">→</span> Havoc Demon インプラント <span class="arrow">→</span> Kubernetes API を装う HTTPS C2
+  </div>
+
+  <h2>要約</h2>
+  <p>公開された ViteJS 開発サーバーの脆弱性 CVE-2026-140097 が実環境で悪用されていた。仮想モジュール注入で任意ファイル読み取りとサンドボックス脱出を組み合わせ、Node.js プロセス内で OS コマンドを実行する。攻撃者は LOLBin を使って Rust 製ローダ cellbudget.exe を配置し、そのローダは埋め込まれた電池化学データ表の中にステガノグラフィで隠されたシェルコードを取り出し、環境鍵導出と復号を経て、カスタマイズされた Havoc Demon インプラントをメモリ内で実行する。C2 は Kubernetes API トラフィックを装う HTTPS で、dllhost.exe へのプロセスホロウイングによる次段 DLL の配置まで準備されていた。</p>
+
+  <h2>観測・推論・仮説</h2>
+  <table>
+    <tr><th>観測（一次情報）</th><td>
+      <ul>
+      <li>初期侵入: 対象はリバースプロキシ越し、または外部公開された Vite 開発サーバー。CVE-2026-140097（GHSA-p4f5-76q4-ffq7）を、エスケープされていない仮想モジュール注入による未認証 HTTP GET で悪用する。対象エンドポイントは /@id/__vite-browser-external: と /@id/__vite-optional-peer-dep: の系統</li>
+      <li>任意ファイル読み取り: 脆弱な Vite は URL のモジュール ID を生成 JS に未エスケープで埋め込み、参照モジュールを信頼するため、/@fs/ 経由の import 注入で server.fs の許可リストを回避し、制限ファイルを HTTP 200 で取得できる</li>
+      <li>サンドボックス脱出とコマンド実行: import.meta.glob や new Worker の値を eval で評価する経路を悪用し、globalThis.process.getBuiltinModule 経由で child_process の execSync を呼ぶことで、Vite の exports や require の制限を回避して Node.js プロセス内で OS コマンドを実行する</li>
+      <li>偵察と疎通確認: RCE 後に whoami と hostname を実行し、curl と PowerShell の Net.WebClient でペイロード配置サーバーへの外向き HTTP 疎通を試す</li>
+      <li>LOLBin による配置と整合性確認: curl.exe の存在を確認し、古い cellbudget.exe を削除してから start /b cmd /c でダウンロードし、PowerShell と certutil.exe でファイルサイズと SHA-256 を照合してから実行する</li>
+      <li>ステガノグラフィ型 Rust ローダ: cellbudget.exe は「Amp Hour Labs」の「CellBudget」v1.6.2 を装う 64 ビット Rust バイナリ。.rdata に埋め込まれた TSV 形式の電池化学データ表を解析し、CRC32 で検証される Image_Seq ブロックを取り出す。鍵導出は Blake2b と Argon2 の多段構成で、Blowfish-OFB で第2段シェルコードを復号し、VirtualAlloc 領域にコピーして実行権限を付け、EnumUILanguagesW 経由で実行する</li>
+      <li>第2段 Havoc Demon インプラント: 制御フロー平坦化、実行時生成の MBA 関数ポインタ、23バイト XOR 鍵による文字列難読化で、メモリ内に平文の C2 文字列や API 名を残さない。PEB を辿る動的 API 解決で IAT を使わず、SeDebugPrivilege を有効化する</li>
+      <li>C2 と次段準備: 443番ポートへ30秒間隔でビーコンし、/api/v1/pods という Kubernetes API を装う URI と多重化した HTTPS チャネルを使う。dllhost.exe へのクロスアーキテクチャのプロセスホロウイングで shell.dll を配置する準備があり、サービス作成、パイプのなりすまし、トークン操作、ネットワーク探索の能力を持つ</li>
+      <li>ウォッチドッグ: 悪用した Vite サーバーが生きているか、約1分に1回 execSync で echo ALIVE を送って確認し続ける</li>
+      <li>追加所見（同一の配置サーバー上）: カーネルモードドライバのドロッパー兼インストーラー 80.exe（RC4 暗号化ペイロードを復号し、ランダム名の自動起動カーネルサービスとして登録、タイムストンプ偽装と自己削除を伴う）と、難読化された GodPotato（公開 LPE ユーティリティ）のビルド群が、補助 PowerShell スクリプトとともにホストされていた</li>
+      </ul>
+    </td></tr>
+    <tr><th>推論</th><td>
+      <ul>
+      <li>電池化学データ表という「業務データの顔をした表」にシェルコードを隠す設計は、バイナリ内の高エントロピー領域や既知の暗号化ブロブを探す静的検査の前提を外すためのものと読める（推論）</li>
+      <li>開発サーバーの公開という本来は開発環境の話が、リバースプロキシ越しの公開で本番相当の侵入口になっている構図で、Vite のような開発ツールの露出面管理が論点になる（推論）</li>
+      <li>配置サーバー上のドライバドロッパーと GodPotato 群は、同じ攻撃者が権限昇格とカーネル常駐まで用意していたことを示唆するが、この事例のチェーンで実際に使われたかは報告からは確定できない（推論）</li>
+      </ul>
+    </td></tr>
+    <tr><th>仮説（未確認）</th><td>
+      <ul>
+      <li>攻撃者の帰属と被害組織の規模は報告に記載なし</li>
+      <li>第3段 shell.dll の実体と用途は未確認</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>ATT&amp;CK タグ（後付け・暫定）</h2>
+  <p class="note">Unit 42 の報告に対応表はないため後付けで付けた。T1068（GodPotato）、T1543.003（自動起動カーネルサービスの登録）、T1070.006（タイムストンプ偽装）と Persistence／Privilege Escalation のタグは、同一配置サーバー上の追加所見由来で、このチェーンでの実行が確認されたものではない。</p>
+  <p>
+    <span class="tag tactic">Initial Access</span><span class="tag tactic">Execution</span><span class="tag tactic">Persistence</span><span class="tag tactic">Defense Evasion</span><span class="tag tactic">Privilege Escalation</span><span class="tag tactic">Discovery</span><span class="tag tactic">Command and Control</span>
+  </p>
+  <ul>
+    <li>T1190 Exploit Public-Facing Application（Vite 開発サーバーの脆弱性悪用）</li>
+    <li>T1033 System Owner/User Discovery（whoami）</li>
+    <li>T1082 System Information Discovery（hostname）</li>
+    <li>T1059.003 Command and Scripting Interpreter: Windows Command Shell（start /b cmd /c での配置）</li>
+    <li>T1059.001 Command and Scripting Interpreter: PowerShell（疎通確認とハッシュ照合）</li>
+    <li>T1105 Ingress Tool Transfer（curl による cellbudget.exe のダウンロード）</li>
+    <li>T1070.004 Indicator Removal: File Deletion（古い cellbudget.exe の削除）</li>
+    <li>T1027 Obfuscated Files or Information（化学データ表へのステガノグラフィ、MBA、XOR 文字列）</li>
+    <li>T1140 Deobfuscate/Decode Files or Information（化学データ表からの抽出と復号）</li>
+    <li>T1620 Reflective Code Loading（メモリ内シェルコード実行）</li>
+    <li>T1055.012 Process Injection: Process Hollowing（dllhost.exe へのホロウイング準備）</li>
+    <li>T1036 Masquerading（CellBudget を装うローダ、Kubernetes API を装う C2 URI）</li>
+    <li>T1071.001 Application Layer Protocol: Web Protocols（多重化した HTTPS C2）</li>
+    <li>T1068 Exploitation for Privilege Escalation（GodPotato。追加所見由来）</li>
+    <li>T1543.003 Create or Modify System Process: Windows Service（自動起動カーネルサービスの登録。追加所見由来）</li>
+    <li>T1070.006 Indicator Removal: Timestomp（タイムストンプ偽装。追加所見由来）</li>
+  </ul>
+
+  <h2>検知</h2>
+  <table>
+    <tr><th>ソース記載</th><td>
+      <ul>
+      <li>Unit 42 が IOC（攻撃元 IP、配置サーバー IP、C2 ドメイン、ローダとシェルコードの SHA-256、TLS フィンガープリント JA3／JA4）を提示している</li>
+      </ul>
+    </td></tr>
+    <tr><th>導いた観点（推論）</th><td>
+      <ul>
+      <li>Vite 開発サーバーの外部公開自体が侵入口になるため、/@id/ や /@fs/ への外部からのアクセスは開発環境でも監視対象にできる（推論）</li>
+      <li>Kubernetes API を装う URI への通信は、K8s を使っていない環境では単独で異常として拾える可能性がある（推論）</li>
+      <li>certutil によるハッシュ照合と curl でのダウンロード、start /b での実行という LOLBin の組み合わせは、プロセス系譜で拾える可能性がある（推論）</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>裏付け</h2>
+  <p>一次情報は Unit 42 の報告単独。CVE-2026-140097 の詳細は NVD と GHSA-p4f5-76q4-ffq7 が参照先として示されている。</p>
+  <p>関連: ステガノグラフィでペイロードを隠す点で <a href="record-xise-rat.html">XiSe RAT</a>（PNG 赤チャネルステガノ）と接続する。Unit 42 Timely Threat Intel 由来という点でも <a href="record-xise-rat.html">XiSe RAT</a>、<a href="record-olympic-rat.html">Olympic RAT</a> と同系統。</p>
+
+  <h2>出典</h2>
+  <ul>
+    <li>一次情報: Unit 42 Timely Threat Intel「Exploitation of CVE-2026-140097 Delivers Steganographic Rust Shellcode Loader Hidden in Embedded Chemistry Data Tables」（2026-12-10）— <a href="https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-10-in-the-wild-exploitation-of-CVE-2026-140097.txt">github.com/PaloAltoNetworks/Unit42-timely-threat-intel</a></li>
+    <li>告知ポスト: @Unit42_Intel（2026-12-11）: <a href="https://x.com/Unit42_Intel/status/2131166587918913958">x.com/Unit42_Intel/status/2131166587918913958</a></li>
+  </ul>
+  <p class="note">確度について: 一次情報は Unit 42 単独の報告です。攻撃者の帰属と被害組織の規模は報告に記載がありません。</p>
+
+  <div class="footer">TTP Watch — Jawfish Lab.<br>
+  このサイトのレコードは AI（LLM）を使って生成・レビューし、人間が承認したものです。内容の正確性は保証しませんので、必ず一次情報で確認してください。詳しくは<a href="about.html">方法について</a>をご覧ください。</div>
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a9208190812d4511813a12aa4ed51229"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

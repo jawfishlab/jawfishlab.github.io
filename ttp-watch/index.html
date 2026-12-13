@@ -38,6 +38,66 @@
   </nav>
 
   <div class="rec">
+    <div class="date">報告日 2026-12-11 / 取り込み 2026-12-13</div>
+    <div class="title"><a href="record-tonrat.html">TonRAT／OXLoader — ホスピタリティ装い LNK と TON NFT メタデータによる第3段取得</a></div>
+    <div class="sum">乗っ取った取引先スレッドと予約のおとりで写真・動画 ZIP を配り、遅延展開 cmd.exe クレードルとポータブル Node.js 経由で、TON NFT メタデータ説明文の第3段 JS をメモリ内実行する。同じ LNK ビルダーの OXLoader トラックも並行。</div>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Unit 42</span>
+    <span class="tag">TonRAT</span>
+    <span class="tag">TON NFT</span>
+    <span class="tag tactic">Initial Access</span>
+    <span class="tag tactic">Command and Control</span>
+  </div>
+
+  <div class="rec">
+    <div class="date">報告日 2026-12-11 / 取り込み 2026-12-13</div>
+    <div class="title"><a href="record-secret-blizzard.html">Secret Blizzard の .NET 兵器庫 — ShadowWraith、FrostyStash、FrostyMorph</a></div>
+    <div class="sum">運用者供給コードをメモリ内動的コンパイルする ShadowWraith、3コンポーネント連携の FrostyStash、GUID メタデータを鍵材料にする難読化 FrostyMorph。アジアを狙うサブクラスタも存在し、設定例の C2 は日本ドメインだった。</div>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Microsoft</span>
+    <span class="tag">Secret Blizzard</span>
+    <span class="tag">ShadowWraith</span>
+    <span class="tag tactic">Defense Evasion</span>
+    <span class="tag tactic">Command and Control</span>
+  </div>
+
+  <div class="rec">
+    <div class="date">報告日 2026-12-10 / 取り込み 2026-12-11</div>
+    <div class="title"><a href="record-cellbudget.html">CVE-2026-140097 悪用／cellbudget — Vite 開発サーバーから電池化学データ表に隠したシェルコードへ</a></div>
+    <div class="sum">公開 Vite 開発サーバーの仮想モジュール注入で RCE を取り、LOLBin で配置した Rust ローダが電池化学データ表に隠したシェルコードを復号して Havoc Demon をメモリ内実行。C2 は Kubernetes API を装う HTTPS。</div>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Unit 42</span>
+    <span class="tag">CVE-2026-140097</span>
+    <span class="tag">Vite</span>
+    <span class="tag tactic">Initial Access</span>
+    <span class="tag tactic">Defense Evasion</span>
+  </div>
+
+  <div class="rec">
+    <div class="date">報告日 2026-12-09 / 取り込み 2026-12-10</div>
+    <div class="title"><a href="record-vip-keylogger.html">VIP Keylogger／JANET#LEDGER — Halkbank 明細を装い、Janet インタプリタと LuaJIT を経由してメモリ内実行</a></div>
+    <div class="sum">Halkbank の明細を装うメールから難読化 bat、正規 Janet インタプリタ、chrome_elf.dll を名乗る LuaJIT を経て、.NET 製スティーラをメモリ内だけで実行する。cmd、VBScript、Janet、Lua、.NET の5環境を乗り継ぐ。</div>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Securonix</span>
+    <span class="tag">VIP Keylogger</span>
+    <span class="tag">Janet</span>
+    <span class="tag tactic">Execution</span>
+    <span class="tag tactic">Defense Evasion</span>
+  </div>
+
+  <div class="rec">
+    <div class="date">報告日 2026-12-08 / 取り込み 2026-12-09</div>
+    <div class="title"><a href="record-kimsuky-japan.html">Kimsuky 対日キャンペーン — 時事ネタ ZIP と LNK から AnyDesk 遠隔制御へ</a></div>
+    <div class="sum">送信者偽装のスピアフィッシングから時事ネタ ZIP の LNK を起点に、VBS／bat チェーンと定期取得 bat の差し替えを経て、最終的に正規ツール AnyDesk で遠隔制御する。永続化はスタートアップとタスクスケジューラの二段構え。</div>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">JPCERT/CC</span>
+    <span class="tag">Kimsuky</span>
+    <span class="tag">AnyDesk</span>
+    <span class="tag tactic">Initial Access</span>
+    <span class="tag tactic">Persistence</span>
+  </div>
+
+  <div class="rec">
     <div class="date">報告日 2026-12-04 / 取り込み 2026-12-05</div>
     <div class="title"><a href="record-gskill-twake.html">G.SKILL 公式サイトのダウンロードリンク改変 — 署名済み Electron アプリの app.asar 差し替えで JavaScript バックドアを配布</a></div>
     <div class="sum">公式サイトのダウンロードリンクが 12/1 登録の外部ドメインへ書き換えられ、署名なし MSI で JavaScript バックドアを配布。署名済み Twake Desktop 本体は無改変で、Electron の app.asar 内 main.js だけがトロイ化され、約3分間隔で C2 に接続する。</div>

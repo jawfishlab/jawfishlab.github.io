@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIP Keylogger／JANET#LEDGER — Halkbank 明細を装い、Janet インタプリタと LuaJIT を経由してメモリ内実行 | TTP Watch</title>
+<style>
+  body { font-family: "Optimistic AI VF", system-ui, sans-serif; margin: 0; background: #fff; color: #1c1e21; line-height: 1.7; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 64px; }
+  .site { font-size: 13px; color: #606770; border-bottom: 2px solid #1c1e21; padding-bottom: 8px; }
+  .site b { color: #1c1e21; }
+  h1 { font-size: 24px; line-height: 1.4; margin: 20px 0 8px; }
+  .meta { font-size: 13px; color: #606770; border-bottom: 1px solid #ddd; padding-bottom: 12px; }
+  nav { font-size: 13.5px; margin: 12px 0 24px; }
+  nav a { margin-right: 16px; }
+  .tag { display: inline-block; font-size: 12px; border: 1px solid #999; border-radius: 999px; padding: 1px 9px; margin: 2px 3px 2px 0; color: #333; }
+  .tag.status { border-color: #2e7d32; color: #2e7d32; background: #eef7ee; }
+  .tag.tactic { border-color: #5b7fa6; color: #2f4d6d; }
+  h2 { font-size: 17px; margin: 28px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .chain { border: 1px solid #ddd; padding: 12px 16px; font-size: 14px; background: #fafafa; }
+  .chain .arrow { color: #888; padding: 0 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid #e3e3e3; text-align: left; padding: 6px 8px; vertical-align: top; }
+  th { width: 180px; color: #606770; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; background: #f2f2f2; padding: 0 4px; border-radius: 3px; word-break: break-all; }
+  .note { font-size: 13px; color: #606770; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; font-size: 14.5px; }
+  a { color: #1a5fb4; }
+  .footer { margin-top: 40px; border-top: 1px solid #ddd; font-size: 12.5px; color: #888; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b>Jawfish Lab.</b> / TTP Watch</div>
+  <nav>
+    <a href="index.html">一覧</a>
+    <a href="matrix.html">ATT&amp;CK マトリックス</a>
+    <a href="reports.html">統合レポート</a>
+    <a href="about.html">方法について</a>
+  </nav>
+
+  <h1>VIP Keylogger／JANET#LEDGER — Halkbank 明細を装い、Janet インタプリタと LuaJIT を経由してメモリ内実行</h1>
+  <div class="meta">
+    報告: 2026-12-09　取り込み: 2026-12-10<br>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Securonix</span>
+    <span class="tag">VIP Keylogger</span>
+    <span class="tag">Janet</span>
+    <span class="tag">LuaJIT</span>
+  </div>
+
+  <h2>手順の流れ</h2>
+  <div class="chain">
+    Halkbank 明細を装うメール（.z 添付） <span class="arrow">→</span> 難読化 bat（certutil 復号、ログオンスクリプト永続化） <span class="arrow">→</span> 正規 Janet インタプリタ <span class="arrow">→</span> chrome_elf.dll を名乗る LuaJIT <span class="arrow">→</span> Lua が AMSI 無効化と Donut 復号 <span class="arrow">→</span> .NET スティーラをメモリ内実行
+  </div>
+
+  <h2>要約</h2>
+  <p>トルコの Halkbank の口座明細を装うフィッシングが、VIP Keylogger を珍しい経路で配っていた。ZIP 添付の中の約2.2MB の難読化 bat ファイルが起点で、偽の証明書マーカーに埋めた Base64 を certutil で復号して3つのペイロードを取り出し、正規の Janet 言語インタプリタにスクリプトを実行させる。Janet スクリプトは chrome_elf.dll と名乗る LuaJIT を FFI 経由で読み、埋め込まれた Lua プログラムが AMSI を潰して Donut シェルコードを復号・実行し、メモリ内だけで .NET 製のスティーラが動く。cmd、VBScript、Janet、Lua、.NET と5つの実行環境を乗り継ぐのがこのチェーンの核である。</p>
+
+  <h2>観測・推論・仮説</h2>
+  <table>
+    <tr><th>観測（一次情報）</th><td>
+      <ul>
+      <li>配送メール: トルコの国営銀行 Halkbank（T. Halk Bankası A.Ş.）の口座明細通知を装い、差出人は halkbank.com.tr のアドレスを名乗るが、実際は逆引き DNS のない素の IP（36.255.97.185）から送られ、SPF／DKIM／DMARC の合格記録もなかった。添付は拡張子 .z の ZIP（実体は標準 ZIP）で、中身は同名の bat ファイル1つ</li>
+      <li>bat ドロッパー: 約2.2MB、31,756行。64文字の置換アルファベットと部分文字列展開でコマンドを組み立て、空に展開されるランダムな Unicode 変数名を散らして難読化されている。PowerShell 中心の定型を避け、ペイロードは偽の証明書マーカーの間に Base64 で埋め込まれ、標準ユーティリティの certutil で復号され、展開には標準の tar.exe が使われる</li>
+      <li>永続化と再起動: bat は自分を %APPDATA%\SystemUpdate\SystemUpdate.bat へコピーし、HKCU\Environment の UserInitMprLogonScript に登録してログオン時に自動実行させる。一時的な VBScript 経由で窓なしに自分を再起動し、元の bat は遅延削除する。永続化コピーはペイロード埋め込み済みの全体像を保持するため、ログオンのたびにネットワークなしでチェーン全体が再インストールされる</li>
+      <li>Janet 段: 取り出される実行ファイルは無改変の Janet 1.40.1 インタプリタで、.ini 拡張子の Janet スクリプトを実行する。スクリプトは FFI で chrome_elf.dll（実体は LuaJIT 2.1.0-beta3 の改名。vcruntime140.dll も同梱）を開き、Lua の C API を束縛する。スクリプト内の識別子には長い韓国語の名前が使われており、Securonix はキーワード照合を避ける難読化の選択とみるが、作者の言語は推測できないと留保している</li>
+      <li>Lua 段と最終ペイロード: 埋め込まれた Lua プログラムが clr.dll 内の AmsiScanBuffer と AmsiInitialize の文字列を上書きして AMSI を無効化し、3バイトの繰り返し XOR 鍵で Donut シェルコードを復号して RWX メモリで実行する。Donut が aPLib 圧縮のモジュールを展開し、.NET アセンブリ（Nobrella、233,472バイト）としてメモリ内に読み込む。スティーラのバイナリはディスクに書かれない</li>
+      <li>VIP Keylogger の機能: 約40件のブラウザプロファイルパス（Chromium 系と Firefox 系）の資格情報・Cookie・カード、メール／FTP／チャットクライアント、Discord トークン、Wi-Fi キー、Windows プロダクトキーの窃取に加え、キーストローク、クリップボード、スクリーンショットの記録。持ち出し経路として Telegram、Discord Webhook、SMTP、FTP、HTTP パネルのコードを持つが、どれが有効かは回収できなかった設定次第。なおコード内に存在する能力が VM 上ですべて実行されたわけではないと報告書は留保している</li>
+      <li>Securonix の評価: トルコの銀行顧客を狙う日和見的な地域テーマのフィッシングで、サプライチェーン攻撃でも特定の標的を狙ったものでもない。静的解析と物理 VM での振る舞い解析の突き合わせに基づく評価で、確認済みの振る舞いと推論は報告書内で分けられている</li>
+      </ul>
+    </td></tr>
+    <tr><th>推論</th><td>
+      <ul>
+      <li>実行環境を5つ乗り継ぐ設計は、単一ファイルの評判チェックに引っかかる面を最小化するためのものと読める。悪性の形をしているのは難読化 bat だけで、以降は正規インタプリタ、正規ランタイムの改名 DLL、メモリ内のコードと、単体では無害に見える部品が続く（Securonix の見立ての要約）</li>
+      <li>Janet のような普及度の低い言語のインタプリタをホストに選ぶことで、検知ルールの前提（PowerShell や主要スクリプトエンジンへの監視）から外れる効果が期待できる（推論）</li>
+      </ul>
+    </td></tr>
+    <tr><th>仮説（未確認）</th><td>
+      <ul>
+      <li>実際の被害件数と、持ち出し経路のうちどれが運用されていたかは未確認</li>
+      <li>作者の帰属は不明（韓国語の識別子は難読化の選択とされ、言語の推測は報告書が明示的に避けている）</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>ATT&amp;CK タグ（後付け・暫定）</h2>
+  <p class="note">対応付けは Securonix 自身の ATT&amp;CK 対応表を採用した（各テクニックに証拠の記述付き）。ただし現行バンドルで置き換え済みの2件は現行 ID に読み替えた（Securonix の T1562.001 → T1685、T1656 → T1684.001）。</p>
+  <p>
+    <span class="tag tactic">Initial Access</span><span class="tag tactic">Execution</span><span class="tag tactic">Persistence</span><span class="tag tactic">Defense Evasion</span><span class="tag tactic">Privilege Escalation</span><span class="tag tactic">Credential Access</span><span class="tag tactic">Discovery</span><span class="tag tactic">Collection</span><span class="tag tactic">Exfiltration</span>
+  </p>
+  <ul>
+    <li>T1566.001 Phishing: Spearphishing Attachment（Halkbank 明細を装う添付メール）</li>
+    <li>T1036.008 Masquerading: Masquerade File Type（ZIP を .z 拡張子で添付）</li>
+    <li>T1684.001 Social Engineering: Impersonation（Halkbank の装い）</li>
+    <li>T1564.003 Hide Artifacts: Hidden Window（VBScript 経由の窓なし再起動）</li>
+    <li>T1027.013 Obfuscated Files or Information: Encrypted/Encoded File（偽の証明書マーカー内の Base64、XOR シェルコード）</li>
+    <li>T1059.003 Command and Scripting Interpreter: Windows Command Shell（難読化 bat ドロッパー）</li>
+    <li>T1059.005 Command and Scripting Interpreter: Visual Basic（窓なし再起動の VBScript）</li>
+    <li>T1204.002 User Execution: Malicious File（bat ファイルの実行）</li>
+    <li>T1037.001 Boot or Logon Initialization Scripts: Logon Script (Windows)（UserInitMprLogonScript による永続化）</li>
+    <li>T1027 Obfuscated Files or Information（部分文字列展開の難読化、XOR、aPLib）</li>
+    <li>T1140 Deobfuscate/Decode Files or Information（certutil による埋め込みブロブの復号）</li>
+    <li>T1036 Masquerading（chrome_elf.dll、SystemUpdate.bat）</li>
+    <li>T1574 Hijack Execution Flow（chrome_elf.dll のモジュールプロキシ）</li>
+    <li>T1685 Disable or Modify Tools（clr.dll 内の AMSI 文字列上書き）</li>
+    <li>T1620 Reflective Code Loading（Donut によるメモリ内 .NET 読み込み）</li>
+    <li>T1070.004 Indicator Removal: File Deletion（bat、VBScript、アーカイブの削除）</li>
+    <li>T1112 Modify Registry（HKCU\Environment への値書き込み）</li>
+    <li>T1548.002 Abuse Elevation Control Mechanism: Bypass User Account Control</li>
+    <li>T1555.003 Credentials from Password Stores: Credentials from Web Browsers（Chromium／Firefox プロファイルの窃取）</li>
+    <li>T1539 Steal Web Session Cookie（ブラウザ Cookie の収集）</li>
+    <li>T1056.001 Input Capture: Keylogging</li>
+    <li>T1614 System Location Discovery</li>
+    <li>T1016 System Network Configuration Discovery</li>
+    <li>T1115 Clipboard Data（クリップボードの記録と置換）</li>
+    <li>T1113 Screen Capture（スクリーンショット）</li>
+    <li>T1114 Email Collection</li>
+    <li>T1567 Exfiltration Over Web Service（Telegram、Discord のコード経路）</li>
+    <li>T1048 Exfiltration Over Alternative Protocol（SMTP、FTP のコード経路）</li>
+  </ul>
+
+  <h2>検知</h2>
+  <table>
+    <tr><th>ソース記載</th><td>
+      <ul>
+      <li>Securonix が検知機会、ハンティングクエリ（差出人・件名・送信元 IP、添付名、UserInitMprLogonScript への言及など）、対応手順を報告書に示している</li>
+      <li>物理 VM の振る舞い解析では、大きな BAT ファイル、コマンドシェルからの VBS 投下、文書化されていない自動実行レジストリキー、モジュールプロキシ、ブラウザ情報窃取などが検出されている</li>
+      </ul>
+    </td></tr>
+    <tr><th>導いた観点（推論）</th><td>
+      <ul>
+      <li>UserInitMprLogonScript は Run キーやタスクスケジューラに比べて監視されにくい永続化点で、値の変更自体を監視対象に加える価値がある（Securonix の指摘に基づく観点）</li>
+      <li>Janet のような想定外のインタプリタ実行ファイルの出現や、chrome_elf.dll を名乗る DLL を通常と異なるプロセスが読み込む構成は、プロセスとモジュールの組み合わせで拾える可能性がある（推論）</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>裏付け</h2>
+  <p>一次情報は Securonix の報告書単独。振る舞い解析では Snake Keylogger ファミリーのコードとしても判定されている旨が報告書にある。</p>
+  <p>関連: 正規の実行環境をホストにする型として <a href="record-irahook.html">IRAHook</a>（Electron が Java ランタイムを起動するランチャー型）と接続する。スティーラの配送という点では <a href="record-lunex-stealer.html">Lunex Stealer</a> とも並ぶ。</p>
+
+  <h2>出典</h2>
+  <ul>
+    <li>一次情報: Securonix Threat Research、Akshay Gaikwad &amp; Sina Chehreghani「JANET#LEDGER: Fake Bank Statements Deliver VIP Keylogger via Janet Interpreter」（2026-12-09）— <a href="https://www.securonix.com/blog/janet-ledger-turkish-phishing-vip-keylogger">securonix.com</a></li>
+    <li>告知ポスト: @virusbtn（2026-12-10）: <a href="https://x.com/virusbtn/status/2130960588146966943">x.com/virusbtn/status/2130960588146966943</a></li>
+  </ul>
+  <p class="note">確度について: 一次情報は Securonix 単独の報告です。持ち出し経路のうちどれが実際に運用されていたかは、設定が回収できていないため未確認です。</p>
+
+  <div class="footer">TTP Watch — Jawfish Lab.<br>
+  このサイトのレコードは AI（LLM）を使って生成・レビューし、人間が承認したものです。内容の正確性は保証しませんので、必ず一次情報で確認してください。詳しくは<a href="about.html">方法について</a>をご覧ください。</div>
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a9208190812d4511813a12aa4ed51229"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
