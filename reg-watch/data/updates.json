@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-12T15:38:12Z",
-  "item_count": 95,
-  "filtered_out_count": 280,
+  "generated_at": "2026-12-16T12:27:39Z",
+  "item_count": 96,
+  "filtered_out_count": 273,
   "sources": [
     {
       "source_id": "mas_sg",
@@ -174,6 +174,31 @@
     }
   ],
   "items": [
+    {
+      "id": "apra_au_media-4284dcbe81fd3faa",
+      "source_id": "apra_au_media",
+      "country_code": "AU",
+      "country_name": "Australia",
+      "regulator": "APRA",
+      "title": "APRA data highlights changing trends in superannuation expenditure",
+      "title_ja": null,
+      "url": "https://www.apra.gov.au/news-and-publications/apra-data-highlights-changing-trends-superannuation-expenditure",
+      "published_at": "2026-12-16",
+      "collected_at": "2026-12-16T12:27:39Z",
+      "updated_at": "2026-12-16T12:27:39Z",
+      "topics": [
+        "cyber_security"
+      ],
+      "stage": "unknown",
+      "summary_ja": "The Australian Prudential Regulation Authority (APRA) has today published its annual expenditure data for 2025-26, providing greater transparency about how superannuation trustees are spending members’ money. Accompanying today’s data, APRA has published an expenditure fact sheet setting out the ma…",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: CyberResilience",
+        "Category: Forensics",
+        "Domain: Banking"
+      ]
+    },
     {
       "id": "csa_sg_press-c5a7f7cce7ef1d0d",
       "source_id": "csa_sg_press",

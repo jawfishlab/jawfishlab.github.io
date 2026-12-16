@@ -5,7 +5,15 @@
     <link>https://jawfishlab.com/reg-watch/</link>
     <description>APACの金融規制当局および関連政府機関による公式公表のうち、サイバーセキュリティ／AI／個人情報保護に関するものの一覧</description>
     <language>ja</language>
-    <lastBuildDate>Sat, 12 Dec 2026 15:38:12 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 12:27:39 GMT</lastBuildDate>
+    <item>
+      <title>[AU/APRA] APRA data highlights changing trends in superannuation expenditure</title>
+      <link>https://www.apra.gov.au/news-and-publications/apra-data-highlights-changing-trends-superannuation-expenditure</link>
+      <guid isPermaLink="false">apra_au_media-4284dcbe81fd3faa</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+      <description>The Australian Prudential Regulation Authority (APRA) has today published its annual expenditure data for 2025-26, providing greater transparency about how superannuation trustees are spending members’ money. Accompanying today’s data, APRA has published an expenditure fact sheet setting out the ma…</description>
+      <category>cyber_security</category>
+    </item>
     <item>
       <title>[SG/CSA] CSA Signs a Memorandum of Understanding with the Singapore Institute of Technology to Contribute to the Development of Punggol Digital District as a Cybersecurity Hub</title>
       <link>https://www.csa.gov.sg/news-events/press-releases/csa-signs-a-memorandum-of-understanding-with-the-singapore-institute-of-technology-to-contribute-to-the-development-of-punggol-digital-district-as-a-cybersecurity-hub</link>
@@ -406,15 +414,6 @@
       <guid isPermaLink="false">csa_sg_press-ba470f109b5bd67c</guid>
       <pubDate>Tue, 13 Oct 2026 00:00:00 GMT</pubDate>
       <description>1. [Singapore, 13 October 2026] Singapore’s Senior Minister, Coordinating Minister for National Security, and Minister for Home Affairs Mr K Shanmugam launched Singapore’s Cybersecurity Strategy (SCS) 2026 today at the Opening Ceremony of the 11 th Singapore International Cyber Week (SICW) at the S…</description>
-      <category>cyber_security</category>
-      <category>ai</category>
-    </item>
-    <item>
-      <title>[SG/CSA] Singapore Strengthens National Cyber Defence Through Enhanced Cybersecurity Command Centre</title>
-      <link>https://www.csa.gov.sg/news-events/press-releases/singapore-strengthens-national-cyber-defence-through-enhanced-cybersecurity-command-centre</link>
-      <guid isPermaLink="false">csa_sg_press-ffa6a54ce21def9b</guid>
-      <pubDate>Tue, 13 Oct 2026 00:00:00 GMT</pubDate>
-      <description>[Singapore, 13 October 2026] Singapore is strengthening its national cyber defence capabilities through enhancements to the National Cybersecurity Command Centre (NC3). The enhanced NC3 will enable the Cyber Security Agency (CSA) to better anticipate and detect sophisticated cyber threats, strength…</description>
       <category>cyber_security</category>
       <category>ai</category>
     </item>
