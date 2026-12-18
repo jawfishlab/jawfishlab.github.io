@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T12:27:39Z",
-  "item_count": 96,
-  "filtered_out_count": 273,
+  "generated_at": "2026-12-18T06:39:43Z",
+  "item_count": 97,
+  "filtered_out_count": 265,
   "sources": [
     {
       "source_id": "mas_sg",
@@ -174,6 +174,31 @@
     }
   ],
   "items": [
+    {
+      "id": "apra_au_media-0d4622a95d644467",
+      "source_id": "apra_au_media",
+      "country_code": "AU",
+      "country_name": "Australia",
+      "regulator": "APRA",
+      "title": "Australia's banking system remains resilient in APRA's most severe bank stress test",
+      "title_ja": null,
+      "url": "https://www.apra.gov.au/news-and-publications/australias-banking-system-remains-resilient-apras-most-severe-bank-stress",
+      "published_at": "2026-12-18",
+      "collected_at": "2026-12-18T06:39:43Z",
+      "updated_at": "2026-12-18T06:39:43Z",
+      "topics": [
+        "cyber_security"
+      ],
+      "stage": "unknown",
+      "summary_ja": "The Australian Prudential Regulation Authority (APRA) has published the findings of its 2026 Bank Stress Test, an exercise conducted jointly with the Reserve Bank of New Zealand - Te Pūtea Matua (RBNZ) as part of ongoing trans-Tasman cooperation to support financial stability.",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: CyberResilience",
+        "Category: Forensics",
+        "Domain: Banking"
+      ]
+    },
     {
       "id": "apra_au_media-4284dcbe81fd3faa",
       "source_id": "apra_au_media",

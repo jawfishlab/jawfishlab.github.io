@@ -5,7 +5,15 @@
     <link>https://jawfishlab.com/reg-watch/</link>
     <description>APACの金融規制当局および関連政府機関による公式公表のうち、サイバーセキュリティ／AI／個人情報保護に関するものの一覧</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 16 Dec 2026 12:27:39 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 06:39:43 GMT</lastBuildDate>
+    <item>
+      <title>[AU/APRA] Australia's banking system remains resilient in APRA's most severe bank stress test</title>
+      <link>https://www.apra.gov.au/news-and-publications/australias-banking-system-remains-resilient-apras-most-severe-bank-stress</link>
+      <guid isPermaLink="false">apra_au_media-0d4622a95d644467</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+      <description>The Australian Prudential Regulation Authority (APRA) has published the findings of its 2026 Bank Stress Test, an exercise conducted jointly with the Reserve Bank of New Zealand - Te Pūtea Matua (RBNZ) as part of ongoing trans-Tasman cooperation to support financial stability.</description>
+      <category>cyber_security</category>
+    </item>
     <item>
       <title>[AU/APRA] APRA data highlights changing trends in superannuation expenditure</title>
       <link>https://www.apra.gov.au/news-and-publications/apra-data-highlights-changing-trends-superannuation-expenditure</link>
@@ -407,15 +415,6 @@
       <pubDate>Tue, 13 Oct 2026 00:00:00 GMT</pubDate>
       <description>[Singapore, 13 October 2026] The Cyber Security Agency of Singapore (CSA) will take steps towards a national-level Cybersecurity Professional Accreditation Framework to establish clear professional standards, recognise the competencies of cybersecurity professionals, and raise the overall quality o…</description>
       <category>cyber_security</category>
-    </item>
-    <item>
-      <title>[SG/CSA] Singapore Launches Cybersecurity Strategy 2026 to Strengthen National Cyber Resilience</title>
-      <link>https://www.csa.gov.sg/news-events/press-releases/singapore-launches-cybersecurity-strategy-2026-to-strengthen-national-cyber-resilience</link>
-      <guid isPermaLink="false">csa_sg_press-ba470f109b5bd67c</guid>
-      <pubDate>Tue, 13 Oct 2026 00:00:00 GMT</pubDate>
-      <description>1. [Singapore, 13 October 2026] Singapore’s Senior Minister, Coordinating Minister for National Security, and Minister for Home Affairs Mr K Shanmugam launched Singapore’s Cybersecurity Strategy (SCS) 2026 today at the Opening Ceremony of the 11 th Singapore International Cyber Week (SICW) at the S…</description>
-      <category>cyber_security</category>
-      <category>ai</category>
     </item>
   </channel>
 </rss>
