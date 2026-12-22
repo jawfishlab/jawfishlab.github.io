@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T06:39:43Z",
-  "item_count": 97,
-  "filtered_out_count": 265,
+  "generated_at": "2026-12-22T07:35:36Z",
+  "item_count": 98,
+  "filtered_out_count": 248,
   "sources": [
     {
       "source_id": "mas_sg",
@@ -241,6 +241,31 @@
       ],
       "stage": "unknown",
       "summary_ja": "[12 December 2026] The Cyber Security Agency of Singapore (CSA) has inked a Memorandum of Understanding (MOU) with the Singapore Institute of Technology (SIT) to strengthen Singapore’s cybersecurity workforce and contribute to the country’s cybersecurity capability development. Ms Jasmin Lau, Senio…",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: CyberResilience",
+        "Category: Forensics",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "ojk_id-ca6a3a234cda777a",
+      "source_id": "ojk_id",
+      "country_code": "ID",
+      "country_name": "Indonesia",
+      "regulator": "OJK",
+      "title": "Press Release: OJK Strengthens Integrity and Governance to Maintain Public Trust and Support National Economic Growth",
+      "title_ja": null,
+      "url": "https://ojk.go.id/en/berita-dan-kegiatan/siaran-pers/Pages/OJK-Strengthens-Integrity-and-Governance-to-Maintain-Public-Trust-and-Support-National-Economic-Growth.aspx",
+      "published_at": "2026-12-10",
+      "collected_at": "2026-12-22T07:35:36Z",
+      "updated_at": "2026-12-22T07:35:36Z",
+      "topics": [
+        "cyber_security"
+      ],
+      "stage": "unknown",
+      "summary_ja": "​​ EN_SP 252 [Press Release] OJK Perkuat Integritas dan Tata Kelola untuk Menjaga Kepercayaan dan Mendukung Pertumbuhan Ekonomi Nasional.pdf ​ OJK STRENGTHENS INTEGRITY AND GOVERNANCE TO MAINTAIN PUBLIC TRUST AND SUPPORT NATIONAL ECONOMIC GROWTH",
       "summary_method": "extractive",
       "related_ids": [],
       "legacy_labels": [
