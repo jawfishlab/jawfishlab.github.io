@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cairn — 中国系アクターが AI エージェント攻撃基盤で50超の組織を攻撃 | TTP Watch</title>
+<style>
+  body { font-family: "Optimistic AI VF", system-ui, sans-serif; margin: 0; background: #fff; color: #1c1e21; line-height: 1.7; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 64px; }
+  .site { font-size: 13px; color: #606770; border-bottom: 2px solid #1c1e21; padding-bottom: 8px; }
+  .site b { color: #1c1e21; }
+  h1 { font-size: 24px; line-height: 1.4; margin: 20px 0 8px; }
+  .meta { font-size: 13px; color: #606770; border-bottom: 1px solid #ddd; padding-bottom: 12px; }
+  nav { font-size: 13.5px; margin: 12px 0 24px; }
+  nav a { margin-right: 16px; }
+  .tag { display: inline-block; font-size: 12px; border: 1px solid #999; border-radius: 999px; padding: 1px 9px; margin: 2px 3px 2px 0; color: #333; }
+  .tag.status { border-color: #2e7d32; color: #2e7d32; background: #eef7ee; }
+  .tag.tactic { border-color: #5b7fa6; color: #2f4d6d; }
+  h2 { font-size: 17px; margin: 28px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .chain { border: 1px solid #ddd; padding: 12px 16px; font-size: 14px; background: #fafafa; }
+  .chain .arrow { color: #888; padding: 0 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid #e3e3e3; text-align: left; padding: 6px 8px; vertical-align: top; }
+  th { width: 180px; color: #606770; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; background: #f2f2f2; padding: 0 4px; border-radius: 3px; word-break: break-all; }
+  .note { font-size: 13px; color: #606770; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; font-size: 14.5px; }
+  a { color: #1a5fb4; }
+  .footer { margin-top: 40px; border-top: 1px solid #ddd; font-size: 12.5px; color: #888; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b>Jawfish Lab.</b> / TTP Watch</div>
+  <nav>
+    <a href="index.html">一覧</a>
+    <a href="matrix.html">ATT&amp;CK マトリックス</a>
+    <a href="reports.html">統合レポート</a>
+    <a href="about.html">方法について</a>
+  </nav>
+
+  <h1>Cairn — 中国系アクターが AI エージェント攻撃基盤で50超の組織を攻撃</h1>
+  <div class="meta">
+    報告: 2026-12-09　取り込み: 2026-12-13<br>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Zscaler ThreatLabz</span>
+    <span class="tag">Cairn</span>
+    <span class="tag">AI エージェント攻撃</span>
+  </div>
+
+  <h2>手順の流れ</h2>
+  <div class="chain">
+    運用者が起点と目標を定義 <span class="arrow">→</span> Cairn（Claude Code ハーネス＋DeepSeek-Flash-Cyber）が探索・悪用を反復 <span class="arrow">→</span> RCE 達成（Power BI ゼロデイで __VIEWSTATE 偽造も） <span class="arrow">→</span> SNOWLIGHT／VSHELL 等の設置 <span class="arrow">→</span> 諜報と暗号資産窃取
+  </div>
+
+  <h2>要約</h2>
+  <p>中国語話者の未特定アクターが、オープンソースの AI エージェント攻撃基盤 Cairn を武器化し、2026年9月から11月にかけて50超の組織を攻撃していた。Cairn は Claude Code をハーネスに、未公開の DeepSeek-Flash-Cyber モデルを公式 API 経由で使い、運用者が起点と目標を与えると事実と意図の反復で目標達成を目指す。目標は主に RCE で、少なくとも1件は Power BI Report Server のゼロデイで ASP.NET マシンキーを漏らし、__VIEWSTATE を偽造して RCE に至った。後半は暗号資産取引プラットフォームへの金銭目的にも転じ、諜報と金銭の二重の動機を持つキャンペーンである。</p>
+
+  <h2>観測・推論・仮説</h2>
+  <table>
+    <tr><th>観測（一次情報）</th><td>
+      <ul>
+      <li>規模と標的: 2026年11月に ThreatLabz が特定したキャンペーンで、活動期間は2026年9月から11月。台湾と東南アジアを中心に50超の組織を狙い、初期はアジア太平洋と南北アメリカの政府機関（内務・入国管理・外務・防衛）が中心で、その後世界中へ偵察と探査を広げた。後半は暗号資産取引所と取引ボットへ転じ、20万 USDT の獲得を目標に与える例もあった</li>
+      <li>AI 基盤の構成: Cairn は共有ブラックボード方式で、運用者が起点と目標を定義し、実行中にヒントを注入して操縦できる。ハーネスは Claude Code、モデルは執筆時点で未公開の DeepSeek-Flash-Cyber を公式 DeepSeek API 経由で使用。開発環境では DeepSeek ハーネスでペイロード生成、脆弱性調査、EDR／AV 回避の開発を行っていた。ThreatLabz は意図・事実・ヒントの完全なログを入手している</li>
+      <li>目標設定: Cairn エージェントの主目標は RCE と明示され、読み取り専用アクセスや IDOR、データベースの行ダンプでは目標達成にならないとされていた</li>
+      <li>個別の侵入例: 東アジアの半導体メーカーでは未認証の任意ファイル読み取りでアプリのバイナリを持ち出し、逆コンパイルで検証のないファイルアップロード経路を見つけた。東南アジアの内務省系システムでは新規アカウント作成と JWT、壊れたアクセス制御で管理者権限を取り、ルート探索の末に PHP ウェブシェルをアップロードした。Power BI Report Server では、別経路で得た管理者資格情報の使用中、Cairn の探索の過程で攻撃者がゼロデイを発見し、ASP.NET マシンキーを漏らし、Cairn が __VIEWSTATE を偽造して RCE に至った</li>
+      <li>ARTEX への脆弱性調査: 攻撃者は ARTEX v0.3.15 の認証前 RCE バグの調査を Cairn に課し、ソースコードとローカルインスタンス、読み取り専用の探査対象として公開インスタンス2件を与えていた。その2件の所有者が攻撃者か他のアクターかは判定できていない</li>
+      <li>運用の秘匿: プロンプトには交戦規定として、DDoS・高頻度リクエストの禁止（ホストあたり毎秒2リクエスト以下）、パスワードスプレーと総当たりの禁止、破壊的な書き込みの禁止、実メールボックスへのパスワードリセット誘発の禁止などが明記されていた。Cloudflare 配下の標的ではオリジン IP の発見を優先し、見つからなければ断念するよう指示されていた</li>
+      <li>道具立て: Linux ドロッパー SNOWLIGHT と VSHELL、javaw.exe と悪性 jli.dll の DLL サイドローディングパッケージを作るカスタムビルダー Shellcode Loader Pro、Windows Defender 回避のために AI で反復改変した Mimikatz。秘匿には侵害した家庭用ネットワーク機器の住宅用プロキシと Tor 出口ノードを使い、アカウント作成には使い捨てメールサービス（主に mail.tm）を使っていた</li>
+      <li>帰属: ThreatLabz は、簡体字中国語プロンプトの多用、カスタム道具、FOFA の使用、東・東南アジアへの標的集中から、中国語話者のアクターへ高い確度で帰属する。既知の侵入セットへの帰属はしておらず、TTP は UNC5174 と重なる（SNOWLIGHT と VSHELL の使用、SNOWLIGHT のダウンロード URL の類似）が、同一視はしていない</li>
+      </ul>
+    </td></tr>
+    <tr><th>推論</th><td>
+      <ul>
+      <li>目標を RCE と明示し、交戦規定と時間制限（45分で進展がなければ次へ）をプロンプトで与える運用は、人間のペンテスターの作業規律をエージェントに移植したもので、規模の拡大と秘匿を両立させる設計と読める（推論）</li>
+      <li>ARTEX のような AI 攻撃基盤自体を次の AI で調査させる構図は、攻撃基盤同士の相互利用が進んでいることを示唆する（推論）</li>
+      </ul>
+    </td></tr>
+    <tr><th>仮説（未確認）</th><td>
+      <ul>
+      <li>アクターの正体と UNC5174 との関係は未確定</li>
+      <li>Power BI Report Server のゼロデイの詳細と修正状況は記事に記載なし</li>
+      <li>50超の組織のうち実際に侵害された件数は「複数組織」とされるのみで確定していない</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>ATT&amp;CK タグ（後付け・暫定）</h2>
+  <p class="note">Zscaler の記事に対応表はないため後付けで付けた。T1190 はウェブアプリの脆弱性とゼロデイの悪用、T1505.003 は PHP ウェブシェルの設置、T1090.003 は住宅用プロキシと Tor の多段経由、T1003 は改変 Mimikatz（LSASS アクセスの明記がないためサブテクニックなし）、T1574.001 は javaw.exe と jli.dll のサイドローディングに対応する</p>
+  <p>
+    <span class="tag tactic">Reconnaissance</span><span class="tag tactic">Initial Access</span><span class="tag tactic">Execution</span><span class="tag tactic">Persistence</span><span class="tag tactic">Defense Evasion</span><span class="tag tactic">Credential Access</span><span class="tag tactic">Collection</span><span class="tag tactic">Command and Control</span><span class="tag tactic">Exfiltration</span>
+  </p>
+  <ul>
+    <li>T1595.002 Vulnerability Scanning</li>
+    <li>T1190 Exploit Public-Facing Application</li>
+    <li>T1078 Valid Accounts</li>
+    <li>T1136 Create Account</li>
+    <li>T1505.003 Web Shell</li>
+    <li>T1059.004 Unix Shell</li>
+    <li>T1105 Ingress Tool Transfer</li>
+    <li>T1090.003 Multi-hop Proxy</li>
+    <li>T1003 OS Credential Dumping</li>
+    <li>T1027 Obfuscated Files or Information</li>
+    <li>T1574.001 DLL</li>
+    <li>T1005 Data from Local System</li>
+    <li>T1041 Exfiltration Over C2 Channel</li>
+  </ul>
+
+  <h2>検知</h2>
+  <table>
+    <tr><th>ソース記載</th><td>
+      <ul>
+      <li>Zscaler が検知名（Shell.Downloader.Snowlight、Shell.Downloader.VShell）と IOC を提示し、防御としてインターネット露出の最小化と最小権限の Zero Trust を挙げている</li>
+      </ul>
+    </td></tr>
+    <tr><th>導いた観点（推論）</th><td>
+      <ul>
+      <li>毎秒2リクエスト以下という低頻度の探査はレートベースの WAF ルールに掛かりにくいため、単発でも成立する異常な経路探索やファイル読み取りの検知が要る（推論）</li>
+      <li>使い捨てメールでのアカウント作成と、その直後の管理 API へのアクセスという組み合わせは、認証ログで拾える可能性がある（推論）</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>裏付け</h2>
+  <p>一次情報は Zscaler ThreatLabz の記事単独です。SNOWLIGHT の URL 類似については Sysdig の2025年の UNC5174 報告が参照されていますが、同一視はされていません。</p><p>関連: AI エージェント型攻撃基盤の悪用として <a href="record-artex-exposed-servers.html">ARTEX の露出サーバー</a> と直接接続します（本件では ARTEX 自体が調査対象になっています）。AI を攻撃に組み込む点では <a href="record-neural-override.html">Neural Override RAT</a> とも並びます。</p>
+
+  <h2>出典</h2>
+  <ul>
+    <li>一次情報: Zscaler ThreatLabz「China-Nexus Threat Actor Weaponizes Cairn In Large-Scale AI-Assisted Attack」（2026-12-09） — <a href="https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack">www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack</a></li>
+    <li>告知ポスト: @mgreen27（2026-12-11） — <a href="https://x.com/mgreen27/status/2131192710061023387">x.com/mgreen27/status/2131192710061023387</a></li>
+  </ul>
+  <p class="note">確度について: 一次情報は Zscaler 単独の報告です。帰属は中国語話者への高い確度までで、既知侵入セットへの帰属はありません。</p>
+
+  <div class="footer">TTP Watch — Jawfish Lab.<br>
+  このサイトのレコードは AI（LLM）を使って生成・レビューし、人間が承認したものです。内容の正確性は保証しませんので、必ず一次情報で確認してください。詳しくは<a href="about.html">方法について</a>をご覧ください。</div>
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a9208190812d4511813a12aa4ed51229"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlugX 亜種 — 日本のユーザーに感染、RDP ドライブリダイレクトで拡散 | TTP Watch</title>
+<style>
+  body { font-family: "Optimistic AI VF", system-ui, sans-serif; margin: 0; background: #fff; color: #1c1e21; line-height: 1.7; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 64px; }
+  .site { font-size: 13px; color: #606770; border-bottom: 2px solid #1c1e21; padding-bottom: 8px; }
+  .site b { color: #1c1e21; }
+  h1 { font-size: 24px; line-height: 1.4; margin: 20px 0 8px; }
+  .meta { font-size: 13px; color: #606770; border-bottom: 1px solid #ddd; padding-bottom: 12px; }
+  nav { font-size: 13.5px; margin: 12px 0 24px; }
+  nav a { margin-right: 16px; }
+  .tag { display: inline-block; font-size: 12px; border: 1px solid #999; border-radius: 999px; padding: 1px 9px; margin: 2px 3px 2px 0; color: #333; }
+  .tag.status { border-color: #2e7d32; color: #2e7d32; background: #eef7ee; }
+  .tag.tactic { border-color: #5b7fa6; color: #2f4d6d; }
+  h2 { font-size: 17px; margin: 28px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .chain { border: 1px solid #ddd; padding: 12px 16px; font-size: 14px; background: #fafafa; }
+  .chain .arrow { color: #888; padding: 0 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid #e3e3e3; text-align: left; padding: 6px 8px; vertical-align: top; }
+  th { width: 180px; color: #606770; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; background: #f2f2f2; padding: 0 4px; border-radius: 3px; word-break: break-all; }
+  .note { font-size: 13px; color: #606770; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; font-size: 14.5px; }
+  a { color: #1a5fb4; }
+  .footer { margin-top: 40px; border-top: 1px solid #ddd; font-size: 12.5px; color: #888; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b>Jawfish Lab.</b> / TTP Watch</div>
+  <nav>
+    <a href="index.html">一覧</a>
+    <a href="matrix.html">ATT&amp;CK マトリックス</a>
+    <a href="reports.html">統合レポート</a>
+    <a href="about.html">方法について</a>
+  </nav>
+
+  <h1>PlugX 亜種 — 日本のユーザーに感染、RDP ドライブリダイレクトで拡散</h1>
+  <div class="meta">
+    報告: 2026-12-23　取り込み: 2026-12-23<br>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">IIJ</span>
+    <span class="tag">PlugX</span>
+    <span class="tag">日本標的</span>
+  </div>
+
+  <h2>手順の流れ</h2>
+  <div class="chain">
+    正規 McAfee 関連 mccspsvcs.exe 実行 <span class="arrow">→</span> mytilus3.dll サイドローディング <span class="arrow">→</span> hips.dat のシェルコードが PlugX 本体をメモリ内復号・展開 <span class="arrow">→</span> プラグイン15種で遠隔操作 <span class="arrow">→</span> RDP ドライブリダイレクトでクライアント側へ拡散
+  </div>
+
+  <h2>要約</h2>
+  <p>実際に感染していた日本のユーザーが VirusTotal にアップロードした PlugX 関連ファイルの解析で、カスタムヘッダのマジック値や内部文字列が通常版と異なる亜種が確認された。正規の McAfee 関連実行ファイルへの DLL サイドローディングからシェルコードローダが動き、暗号化・圧縮された PlugX 本体をメモリ上で復号・展開する。RDP ドライブリダイレクトを悪用して、感染ホストへ RDP 接続したクライアント側へ拡散する機能を持つ。</p>
+
+  <h2>観測・推論・仮説</h2>
+  <table>
+    <tr><th>観測（一次情報）</th><td>
+      <ul>
+      <li>経緯: 2026年12月に IIJ が VirusTotal 上で PlugX 関係の複数ファイルを観測・分析した。検体は実際に感染していた日本のユーザーによってアップロードされていたもので、感染時期は2025年2月頃と推定される。PlugX は2008年頃から標的型攻撃で使われる RAT で、現在も亜種を中心に複数の攻撃者グループが使用している</li>
+      <li>実行フロー: 正規の McAfee 関連実行ファイル mccspsvcs.exe が DLL サイドローディングで mytilus3.dll を読み込み、このシェルコードローダが hips.dat 内のシェルコードをメモリ上で実行する。シェルコードは暗号化された設定情報と、暗号化・LZNT1 圧縮された PlugX 本体を含み、ローダが API アドレスを動的に解決して本体を復号・展開し、カスタムヘッダを生成して参照させる</li>
+      <li>亜種の特徴: 一般的な PlugX のカスタムヘッダのマジック値 0x504C5547（GULP）に対し、この検体は 0x4D415942（BYAM）を使用。プロセス ID 取得の書式文字列も一般的な PI[%8.8X] ではなく AC[%8.8X] で、IIJ は通常版から派生した亜種として開発・使用されたバージョンと分析している</li>
+      <li>設定情報: C2 は 45.76.199[.]23 の443、80、443、53番ポート。永続化フォルダは %ALLUSERSPROFILE%\Windows NT\Windows eset service、サービス名 Esetservice、表示名には綴りの誤りを含む Microsfot Window Eset Servicce、サーバ ID は AXS。設定ファイル boot.cfg がシェルコード埋め込み設定より優先されるが、内容に差異はなかった</li>
+      <li>プラグイン: Disk、Nethood、Netstat、Option、PortMap、Process、RegEdit、Service、Shell、SQL、Telnet、KeyLog、ClipLog、RDP、Screen の15種が実装され、C2 通信等の固定 ID は 0x20190520</li>
+      <li>RDP 拡散: ドライブリダイレクト有効で感染ホストへ RDP 接続すると、PlugX は RDP クライアント側へ実行に必要なファイルをコピーし、スタートアップフォルダに実行用 VBS を作成する。次回ログオン時にクライアント側でも実行される。Microsoft 公式もリスクとして説明している手法</li>
+      <li>指標: mytilus3.dll、hips.dat、boot.cfg の SHA-256 と、C2 の 45.76.199[.]23（JP、AS 20473、The Constant Company, LLC）が Appendix に列挙されている</li>
+      </ul>
+    </td></tr>
+    <tr><th>推論</th><td>
+      <ul>
+      <li>マジック値と内部文字列の差異は、既存 PlugX を改変して使う運用者の存在を示す（IIJ の分析）</li>
+      <li>RDP 拡散は、感染ホストを踏み台に管理者や運用者の端末へ逆向きに広がる経路になる（推論）</li>
+      </ul>
+    </td></tr>
+    <tr><th>仮説（未確認）</th><td>
+      <ul>
+      <li>攻撃者グループの帰属、被害の広がり、初期侵入経路は記事に記載なし</li>
+      <li>感染時期2025年2月頃はアップロードファイル情報からの推定</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>ATT&amp;CK タグ（後付け・暫定）</h2>
+  <p class="note">記事に対応表はないため後付けで付けた。T1574.001 は mccspsvcs.exe への DLL サイドローディング、T1620 はシェルコードのメモリ内実行、T1543.003 は設定情報のサービス名 Esetservice に基づく（記事はサービス登録の実行自体を明記していない）、T1036 は McAfee／Eset を装う命名、T1021.001 は被害側の RDP 接続に便乗する拡散への近似タグで、T1547.001 はスタートアップ VBS、T1071.001 と T1071.004 は C2 のポート番号からの推定（記事はプロトコルを明記していない）</p>
+  <p>
+    <span class="tag tactic">Persistence</span><span class="tag tactic">Stealth</span><span class="tag tactic">Credential Access</span><span class="tag tactic">Collection</span><span class="tag tactic">Lateral Movement</span><span class="tag tactic">Command and Control</span>
+  </p>
+  <ul>
+    <li>T1574.001 DLL</li>
+    <li>T1140 Deobfuscate/Decode Files or Information</li>
+    <li>T1620 Reflective Code Loading</li>
+    <li>T1543.003 Windows Service</li>
+    <li>T1036 Masquerading</li>
+    <li>T1056.001 Keylogging</li>
+    <li>T1115 Clipboard Data</li>
+    <li>T1113 Screen Capture</li>
+    <li>T1021.001 Remote Desktop Protocol</li>
+    <li>T1547.001 Registry Run Keys / Startup Folder</li>
+    <li>T1071.001 Web Protocols</li>
+    <li>T1071.004 DNS</li>
+  </ul>
+
+  <h2>検知</h2>
+  <table>
+    <tr><th>ソース記載</th><td>
+      <ul>
+      <li>記事に検知観点の明示はない。Appendix の IoC（3ファイルの SHA-256、C2 の 45.76.199[.]23）が提示されている</li>
+      </ul>
+    </td></tr>
+    <tr><th>導いた観点（推論）</th><td>
+      <ul>
+      <li>正規のセキュリティ製品実行ファイルが想定外の DLL を読み込む動きと、.dat ファイルからのシェルコード実行は検知点になる（推論）</li>
+      <li>RDP ドライブリダイレクト経由でスタートアップフォルダへ VBS が書かれる動きは、管理端末側で監視する価値がある（推論）</li>
+      <li>サービス表示名の綴り誤りのような偽装の粗さも棚卸しの手がかりになる（推論）</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>裏付け</h2>
+  <p>一次情報は IIJ の記事単独です。記事内で2026年2月の SOGU.SEC（STATICPLUGIN 実行の PlugX 亜種）記事と Microsoft 公式のドライブリダイレクト警告が参照されています。</p><p>関連: DLL サイドローディングとしては <a href="record-tonrat.html">TonRAT／OXLoader</a> トラック2、<a href="record-suomirat.html">SUOMIRAT</a> と同型です。日本標的としては <a href="record-kimsuky-japan.html">Kimsuky 対日キャンペーン</a> と並びます。</p>
+
+  <h2>出典</h2>
+  <ul>
+    <li>一次情報: IIJ Security Diary「日本のユーザに感染していたPlugX亜種」（2026-12-23、Naoki Takayama） — <a href="https://sect.iij.ad.jp/blog/2026/12/plugx-variant-infected-jp-user/">sect.iij.ad.jp/blog/2026/12/plugx-variant-infected-jp-user/</a></li>
+    <li>告知ポスト: @IIJSECT（2026-12-23） — <a href="https://x.com/IIJSECT/status/2135586892846715250">x.com/IIJSECT/status/2135586892846715250</a></li>
+  </ul>
+  <p class="note">確度について: 帰属と初期侵入経路は記事に記載がありません。感染時期2025年2月頃は推定です。</p>
+
+  <div class="footer">TTP Watch — Jawfish Lab.<br>
+  このサイトのレコードは AI（LLM）を使って生成・レビューし、人間が承認したものです。内容の正確性は保証しませんので、必ず一次情報で確認してください。詳しくは<a href="about.html">方法について</a>をご覧ください。</div>
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a9208190812d4511813a12aa4ed51229"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

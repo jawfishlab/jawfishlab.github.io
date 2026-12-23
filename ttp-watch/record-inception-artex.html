@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inception（CL-CRI-1331）の ARTEX 使用 — Com 系恐喝ブランドへの AI エージェント攻撃基盤の拡散 | TTP Watch</title>
+<style>
+  body { font-family: "Optimistic AI VF", system-ui, sans-serif; margin: 0; background: #fff; color: #1c1e21; line-height: 1.7; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 64px; }
+  .site { font-size: 13px; color: #606770; border-bottom: 2px solid #1c1e21; padding-bottom: 8px; }
+  .site b { color: #1c1e21; }
+  h1 { font-size: 24px; line-height: 1.4; margin: 20px 0 8px; }
+  .meta { font-size: 13px; color: #606770; border-bottom: 1px solid #ddd; padding-bottom: 12px; }
+  nav { font-size: 13.5px; margin: 12px 0 24px; }
+  nav a { margin-right: 16px; }
+  .tag { display: inline-block; font-size: 12px; border: 1px solid #999; border-radius: 999px; padding: 1px 9px; margin: 2px 3px 2px 0; color: #333; }
+  .tag.status { border-color: #2e7d32; color: #2e7d32; background: #eef7ee; }
+  .tag.tactic { border-color: #5b7fa6; color: #2f4d6d; }
+  h2 { font-size: 17px; margin: 28px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .chain { border: 1px solid #ddd; padding: 12px 16px; font-size: 14px; background: #fafafa; }
+  .chain .arrow { color: #888; padding: 0 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid #e3e3e3; text-align: left; padding: 6px 8px; vertical-align: top; }
+  th { width: 180px; color: #606770; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; background: #f2f2f2; padding: 0 4px; border-radius: 3px; word-break: break-all; }
+  .note { font-size: 13px; color: #606770; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; font-size: 14.5px; }
+  a { color: #1a5fb4; }
+  .footer { margin-top: 40px; border-top: 1px solid #ddd; font-size: 12.5px; color: #888; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b>Jawfish Lab.</b> / TTP Watch</div>
+  <nav>
+    <a href="index.html">一覧</a>
+    <a href="matrix.html">ATT&amp;CK マトリックス</a>
+    <a href="reports.html">統合レポート</a>
+    <a href="about.html">方法について</a>
+  </nav>
+
+  <h1>Inception（CL-CRI-1331）の ARTEX 使用 — Com 系恐喝ブランドへの AI エージェント攻撃基盤の拡散</h1>
+  <div class="meta">
+    報告: 2026-12-15　取り込み: 2026-12-16<br>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Unit 42</span>
+    <span class="tag">Inception</span>
+    <span class="tag">ARTEX</span>
+  </div>
+
+  <h2>手順の流れ</h2>
+  <div class="chain">
+    通常手口: ボイスフィッシング＋フィッシングキット <span class="arrow">→</span> ARTEX の api-recon スキルでインフラ列挙 <span class="arrow">→</span> ARTEX コンソールがポート 8787 で短時間露出 <span class="arrow">→</span> 医療・製造・ハイテク・小売への標的化
+  </div>
+
+  <h2>要約</h2>
+  <p>Unit 42 が、Com 系の恐喝ブランド Inception（活動クラスタ CL-CRI-1331）に結び付く攻撃者による、AI エージェント攻撃基盤 ARTEX の使用を特定した。Inception の恐喝事案の調査で、攻撃者が ARTEX の api-recon スキルでインフラを列挙していたことが分かり、送信元 IP では ARTEX コンソールがポート 8787 で短時間露出していた。医療、製造、ハイテク、小売の各業界の組織へのより広い標的化も確認されている。</p>
+
+  <h2>観測・推論・仮説</h2>
+  <table>
+    <tr><th>観測（一次情報）</th><td>
+      <ul>
+      <li>クラスタの位置付け: Unit 42 は Inception（CL-CRI-1331）を Com 系の恐喝ブランドとして追跡している。Com 系クラスタの攻撃者は通常、ボイスフィッシングと、被害者のログインポータルに合わせたフィッシングキットで初期アクセスを得る</li>
+      <li>ARTEX 使用の確認: Inception の恐喝事案の調査で、脅威アクターが api-recon スキルでインフラを列挙していた。送信元 IP アドレスでは ARTEX コンソールがポート 8787 で短時間露出していた</li>
+      <li>露出した証拠: 攻撃者は ARTEX の証拠をうっかり露出させており、i#### で始まるディレクトリ、artex&lt;n&gt;@ プレフィックスの一時メール、タスクファイルが含まれていた</li>
+      <li>標的の広がり: 初期調査で、医療、製造、ハイテク、小売の各業界で活動する組織へのより広い標的化が明らかになった</li>
+      <li>指標: ARTEX 関連の User-Agent 文字列として、spa-api-recon や artex-recon を含む Mozilla 形式の文字列と python-requests が提示されている</li>
+      <li>含意: CL-CRI-1331 の背後のグループ、または同グループと働く脅威アクターは標準的な手口からの変化を表しており、環境内で ARTEX を見た防御者は Com 系の恐喝アクターを相手にしている可能性がある</li>
+      </ul>
+    </td></tr>
+    <tr><th>推論</th><td>
+      <ul>
+      <li>ボイスフィッシングとフィッシングキットが定石のクラスタが、インフラ列挙を AI エージェント基盤に任せる形は、恐喝系アクターへの AOF 拡散を示す（推論）</li>
+      <li>コンソール露出や証拠のうっかり露出は、運用の未熟さか、基盤の既定設定のまま使った結果と読める（推論）</li>
+      </ul>
+    </td></tr>
+    <tr><th>仮説（未確認）</th><td>
+      <ul>
+      <li>ARTEX を使ったのが CL-CRI-1331 本体か、協働する別アクターかは確定していない</li>
+      <li>恐喝事案の被害組織や被害内容、観測時期の詳細は報告に記載なし</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>ATT&amp;CK タグ（後付け・暫定）</h2>
+  <p class="note">報告に対応表はないため後付けで付けた。T1595 は api-recon スキルによるインフラ列挙、T1566.004 はボイスフィッシング、T1056.003 はログインポータル向けフィッシングキットによる資格情報取得に対応する。後二者はクラスタの通常手口として報告に書かれたもので、本事案での実行確認ではない</p>
+  <p>
+    <span class="tag tactic">Reconnaissance</span><span class="tag tactic">Initial Access</span>
+  </p>
+  <ul>
+    <li>T1595 Active Scanning</li>
+    <li>T1566.004 Spearphishing Voice</li>
+    <li>T1056.003 Web Portal Capture</li>
+  </ul>
+
+  <h2>検知</h2>
+  <table>
+    <tr><th>ソース記載</th><td>
+      <ul>
+      <li>Unit 42 が ARTEX 関連の User-Agent 文字列を指標として提示している</li>
+      </ul>
+    </td></tr>
+    <tr><th>導いた観点（推論）</th><td>
+      <ul>
+      <li>spa-api-recon や artex-recon を含む User-Agent は、ウェブアクセスログで直接検索できる（推論）</li>
+      <li>ポート 8787 での ARTEX コンソール露出は、外部公開資産の棚卸しで拾える可能性がある（推論）</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>裏付け</h2>
+  <p>一次情報は Unit 42 のテキスト報告単独です。</p><p>関連: ARTEX の悪用としては <a href="record-artex-exposed-servers.html">ARTEX の露出サーバー</a>、<a href="record-cairn.html">Cairn</a>（ARTEX 自体が調査対象）と接続します。AI エージェント攻撃基盤の拡散という軸で3件が並びます。</p>
+
+  <h2>出典</h2>
+  <ul>
+    <li>一次情報: Unit 42 Timely Threat Intel「ARTEX Agentic Offensive Framework (AOF) Use Tied to CL-CRI-1331 (Inception Extortion Brand)」（2026-12-15） — <a href="https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt">github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt</a></li>
+    <li>告知ポスト: @Unit42_Intel（2026-12-16） — <a href="https://x.com/Unit42_Intel/status/2132908568378519805">x.com/Unit42_Intel/status/2132908568378519805</a></li>
+  </ul>
+  <p class="note">確度について: ARTEX 使用者が CL-CRI-1331 本体か協働する別アクターかは未確定です。</p>
+
+  <div class="footer">TTP Watch — Jawfish Lab.<br>
+  このサイトのレコードは AI（LLM）を使って生成・レビューし、人間が承認したものです。内容の正確性は保証しませんので、必ず一次情報で確認してください。詳しくは<a href="about.html">方法について</a>をご覧ください。</div>
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a9208190812d4511813a12aa4ed51229"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

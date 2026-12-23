@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUOMIRAT — KongTuke の ClickFix で配布されるワーム機能付き Rust バックドア | TTP Watch</title>
+<style>
+  body { font-family: "Optimistic AI VF", system-ui, sans-serif; margin: 0; background: #fff; color: #1c1e21; line-height: 1.7; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 64px; }
+  .site { font-size: 13px; color: #606770; border-bottom: 2px solid #1c1e21; padding-bottom: 8px; }
+  .site b { color: #1c1e21; }
+  h1 { font-size: 24px; line-height: 1.4; margin: 20px 0 8px; }
+  .meta { font-size: 13px; color: #606770; border-bottom: 1px solid #ddd; padding-bottom: 12px; }
+  nav { font-size: 13.5px; margin: 12px 0 24px; }
+  nav a { margin-right: 16px; }
+  .tag { display: inline-block; font-size: 12px; border: 1px solid #999; border-radius: 999px; padding: 1px 9px; margin: 2px 3px 2px 0; color: #333; }
+  .tag.status { border-color: #2e7d32; color: #2e7d32; background: #eef7ee; }
+  .tag.tactic { border-color: #5b7fa6; color: #2f4d6d; }
+  h2 { font-size: 17px; margin: 28px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .chain { border: 1px solid #ddd; padding: 12px 16px; font-size: 14px; background: #fafafa; }
+  .chain .arrow { color: #888; padding: 0 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid #e3e3e3; text-align: left; padding: 6px 8px; vertical-align: top; }
+  th { width: 180px; color: #606770; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; background: #f2f2f2; padding: 0 4px; border-radius: 3px; word-break: break-all; }
+  .note { font-size: 13px; color: #606770; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; font-size: 14.5px; }
+  a { color: #1a5fb4; }
+  .footer { margin-top: 40px; border-top: 1px solid #ddd; font-size: 12.5px; color: #888; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b>Jawfish Lab.</b> / TTP Watch</div>
+  <nav>
+    <a href="index.html">一覧</a>
+    <a href="matrix.html">ATT&amp;CK マトリックス</a>
+    <a href="reports.html">統合レポート</a>
+    <a href="about.html">方法について</a>
+  </nav>
+
+  <h1>SUOMIRAT — KongTuke の ClickFix で配布されるワーム機能付き Rust バックドア</h1>
+  <div class="meta">
+    報告: 2026-12-18　取り込み: 2026-12-20<br>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Elastic</span>
+    <span class="tag">SUOMIRAT</span>
+    <span class="tag">KongTuke</span>
+    <span class="tag">ClickFix</span>
+  </div>
+
+  <h2>手順の流れ</h2>
+  <div class="chain">
+    侵害サイトの KongTuke が ClickFix のおとりを表示 <span class="arrow">→</span> 貼り付けコマンドでブートストラップ取得 <span class="arrow">→</span> 改名した署名済み vclreg.exe＋ローダ DLL を配置 <span class="arrow">→</span> Rust エージェントをメモリ内マッピング <span class="arrow">→</span> HTTPS C2（DGA 解決）／ワーム・永続化・Node.js 監視
+  </div>
+
+  <h2>要約</h2>
+  <p>侵害したウェブサイトに仕込まれたトラフィック配分システム KongTuke が、選んだ訪問者に ClickFix のおとりを表示し、コピー＆ペーストさせたコマンドで感染チェーンを起動する。取得されるのは署名済み Embarcadero バイナリを改名したホスト実行ファイル vclreg.exe と、暗号化された Rust 製エージェントを内蔵するローダ DLL で、DLL サイドローディングで読み込まれ、エージェントはメモリ内に手動マッピングされる。バックドアは運用者の指示で起動するワームモジュール（SMB 共有への横展開）、永続化の棚卸し・設置・除去を行うフレームワーク、NodeSnake／InterlockRAT 系とみられる Node.js インプラントを監視するコンポーネントを持ち、C2 は感染チェーンと共有する DGA で解決する。</p>
+
+  <h2>観測・推論・仮説</h2>
+  <table>
+    <tr><th>観測（一次情報）</th><td>
+      <ul>
+      <li>位置付け: Elastic は SUOMIRAT を新規の Rust 製バックドアとして追跡する。Unit 42 が8月に同系統の初期版の指標を公開しており、その後ワームモジュール、永続化管理フレームワーク、Node.js 監視コンポーネントが追加された。Unit 42 はマルウェア自体を KongTuke と呼ぶが、Elastic は KongTuke を配布層、バックドアを SUOMIRAT と分けて追跡する。両者は SUOMI_ 環境変数、suomi_com_guard_ ミューテックス接頭辞、/agent/v2/handshake エンドポイントを共有する</li>
+      <li>配布: KongTuke は侵害サイト経由で ClickFix のおとりを表示する。WordPress インプラントはコントローラ glegchner[.]com/ads.php に問い合わせ、最新の JavaScript ローダの場所を Base64 の URL で受け取るため、侵害サイト側を触らずに配布コードを更新できる。ローダは外部ホストから直接、または /asset-cache/fjs のようなファーストパーティ経路でプロキシされて読み込まれる</li>
+      <li>貼り付けコマンド: 訪問者に実行させるコマンドは curl や bitsadmin でブートストラップスクリプトを取得する形で、/ue/c/ がブートストラップ、/ue/x/ が署名済みホスト実行ファイル（vclreg.exe として保存）、/ue/b/ が SUOMIRAT モジュール（vclx370.dat または vclx370.bpl として保存）を返す</li>
+      <li>設置: 作業ディレクトリは %APPDATA%\Microsoft\Windows\Themes。Zone.Identifier（Mark-of-the-Web）を削除して SmartScreen 等の検知を回避し、設定ファイル t（キャンペーントークンと C2 ホストの平文1行）を置き、vclreg.exe -q vclx370.bpl で最小化起動する。-q は COM 登録に見えるが実際は LoadLibraryW／GetProcAddress で DllRegisterServer を呼ぶ</li>
+      <li>ローダとエージェント: ローダは環境変数 SUOMI_H（C2 ホスト）、SUOMI_K（キャンペーントークン）、SUOMI_AGENT、SUOMI_BROWSER、SUOMI_WORKER で動作モードを制御する。設定は環境変数が優先し、なければファイル t、それもなければ DGA にフォールバックする。単一インスタンスは suomi_com_guard_ とコンピュータ名から作る Global ミューテックスで担保する。ブラウザホスト実行モードもあり、PowerShell ランチャーがサスペンド状態のヘッドレスブラウザにシェルコードを注入してエージェントをブラウザプロセス内で動かす</li>
+      <li>展開: ローダは303個の定数生成ルーチンで暗号文を再構成し、固定128ビット鍵で Speck128/128 CTR 復号、独自 LZSS 系で伸長して625 KB の Rust ペイロードを得て、NtCreateSection／NtMapViewOfSection で Windows イメージローダを経ずに自プロセスへマッピングする。開発者の診断ログ v.txt がリアルタイムで書かれる</li>
+      <li>C2: HTTPS（WinHTTP）。/agent/v2/handshake で一時 X25519 鍵交換を行い、HKDF-SHA256 で方向別鍵を導出して ChaCha20-Poly1305 で暗号化する。ビーコンは /agent/v2/beacon、結果は /agent/v2/result とチャンク送信。システムプロキシ、PAC、SOCKS4/5 に対応し、再接続間隔にはサーバー制御のジッターが入る</li>
+      <li>偵察とタスク: ハンドシェイク前にプロセス列挙、ローカル IP とルーティング表、レジストリからの Windows アカウントメール、ドメイン参加、OS ビルド、整合性レベル、SMBIOS（メーカー、製品名、System UUID、仮想化検知の文字列照合）等を収集する。タスクは cmd／shell、powershell、exec、file、screenshot、bof（Beacon Object File 実行）、worm、sleep（Ekko／Foliage 系のスリープ難読化）、persist_scan、persist、persist_remove</li>
+      <li>ワーム: 運用者のタスクでのみ起動し、感染時に自動実行はしない（テレメトリでの観測もない）。ARP キャッシュとサブネットから候補ホストを作り TCP 445 番を最大13件並行でプローブ、SMB 到達可能なホストの共有を列挙（IPC$、ADMIN$、PRINT$、FAX$ 等は除外）、C$ がある場合はユーザーフォルダ配下の Themes へ配置し Startup に ThemeCache.cmd を置く。書き込み可能な共有には vclreg.exe と vclx370.dat を配置し、既存スクリプト（.bat、.cmd、.ps1、.vbs、.vbe、.js、.jse、約1 MB 未満）に起動ブロックを注入する。AD 環境ではドメイン信頼関係やコンピュータ数も収集する</li>
+      <li>Node.js 監視: node.exe のプロセスと確立済み TCP 接続を常時ポーリングし、接続先がハードコードされた6件の IP（62.3.53[.]87、146.70.139[.]165、86.106.87[.]134、91.190.100[.]45、89.106.83[.]100、82.102.16[.]46）に一致すると監視を強化する。ホスト名 AUS1-WHSE-012 でも有効化する。候補スクリプトの先頭8キロバイトに a0_0x、websocket、encryptdata、fromdata、socks5 等の文字列があれば監視フックを前置し、子プロセスのコマンド、入出力、ファイルパス、ネットワーク接続、Buffer の読み書きを記録して thumbcache_idx.db に JSONL で蓄積、C2 へ送る。Elastic は高い確度で、この監視は NodeSnake／InterlockRAT 系 JavaScript インプラントを標的としていると評価する。ただし SUOMIRAT がそれらを設置する証拠はない</li>
+      <li>永続化: persist_scan／persist／persist_remove で、Run キー群、Winlogon、UserInitMprLogonScript、AutoRun、Active Setup、タスクスケジューラ、Startup フォルダ、Office スタートアップ、グループポリシースクリプト、NETLOGON／SYSVOL 等を棚卸しし、候補の評価・設置・除去を行う。フォールバックは HKCU Run キーの ThemeCache 値</li>
+      <li>DGA とシンクホール: DGA は2日ごとの時間窓で前・現・次の3窓×2件＝6候補ドメインを生成する（25語×25語の単語リスト＋4桁数字＋.com／.net）。配布ドメインと C2 候補が重なる。Elastic が12月1日から3件を登録して約2週間観測したところ、10か国・170件のユニーク IP からビーコンがあり、米国79%、カナダ14%。業種は教育、政府、住宅ブロードバンド、通信、クラウド等に散らばり、意図的な業種標的ではなく KongTuke 経由の日和見的配布を示唆する。シンクホール期間中は監視対象サイトの ClickFix 表示が消え、コントローラもローダ URL を返さなくなった</li>
+      <li>他系統との接続: 公開サンドボックス実行では SUOMIRAT 系バイナリが /agent/v2/ へ通信し、MINTSLOADER の /1.php?s= へ接続するエンコード済み PowerShell を起動した。運用者タスク経由で SUOMIRAT が MINTSLOADER を起動するチェーンが示唆されるが、元のタスクメッセージは回収できていない。両系統はアーキテクチャも DGA も異なり別々に追跡すべきとされる</li>
+      </ul>
+    </td></tr>
+    <tr><th>推論</th><td>
+      <ul>
+      <li>システムプロファイリング、コマンド実行、ワームによる伝播の組み合わせは、初期アクセスブローカーのワークフローを支えうるというのが Elastic の見立て（推論として提示されている）</li>
+      <li>他系統インプラントを監視する機能は、同じホストに同居する別アクターの道具を盗み見る、あるいは競合を把握する目的と読める（推論）</li>
+      <li>配布と C2 で DGA を共有する設計は、防御側が候補ドメインを先回り登録すれば配布と C2 の両方に干渉できるという弱点にもなる。実際にシンクホール期間中は配布が止まった（観測に基づく推論）</li>
+      </ul>
+    </td></tr>
+    <tr><th>仮説（未確認）</th><td>
+      <ul>
+      <li>運用者の正体、帰属、被害組織の具体像は報告に記載なし</li>
+      <li>ワームの実運用（テレメトリ観測なし）と、Node.js 監視の真の目的（自系統の品質確認か他系統の監視か）は未確定</li>
+      <li>MINTSLOADER 起動が運用者タスクによるものかは未確認</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>ATT&amp;CK タグ（後付け・暫定）</h2>
+  <p class="note">Elastic 自身の ATT&amp;CK v20 対応表（テクニック名のみ列挙）を採用し、ID へ読み替えた。T1204.004 は ClickFix のコピー＆ペースト実行、T1553.005 は Zone.Identifier 削除による Mark-of-the-Web 回避、T1197 は bitsadmin 経由の取得、T1570 と T1021.002 はワームの共有配置、T1568.002 は DGA に対応する。Elastic の tactic 一覧に initial-access は含まれていないため、そのまま踏襲した</p>
+  <p>
+    <span class="tag tactic">Collection</span><span class="tag tactic">Command and Control</span><span class="tag tactic">Defense Impairment</span><span class="tag tactic">Discovery</span><span class="tag tactic">Execution</span><span class="tag tactic">Exfiltration</span><span class="tag tactic">Lateral Movement</span><span class="tag tactic">Persistence</span><span class="tag tactic">Resource Development</span><span class="tag tactic">Stealth</span>
+  </p>
+  <ul>
+    <li>T1071.001 Web Protocols</li>
+    <li>T1119 Automated Collection</li>
+    <li>T1197 BITS Jobs</li>
+    <li>T1059 Command and Scripting Interpreter</li>
+    <li>T1584.004 Server</li>
+    <li>T1005 Data from Local System</li>
+    <li>T1074.001 Local Data Staging</li>
+    <li>T1140 Deobfuscate/Decode Files or Information</li>
+    <li>T1482 Domain Trust Discovery</li>
+    <li>T1568.002 Domain Generation Algorithms</li>
+    <li>T1573.001 Symmetric Cryptography</li>
+    <li>T1041 Exfiltration Over C2 Channel</li>
+    <li>T1105 Ingress Tool Transfer</li>
+    <li>T1570 Lateral Tool Transfer</li>
+    <li>T1046 Network Service Discovery</li>
+    <li>T1135 Network Share Discovery</li>
+    <li>T1027.002 Software Packing</li>
+    <li>T1057 Process Discovery</li>
+    <li>T1055 Process Injection</li>
+    <li>T1620 Reflective Code Loading</li>
+    <li>T1021.002 SMB/Windows Admin Shares</li>
+    <li>T1113 Screen Capture</li>
+    <li>T1553.005 Mark-of-the-Web Bypass</li>
+    <li>T1218 System Binary Proxy Execution</li>
+    <li>T1082 System Information Discovery</li>
+    <li>T1016 System Network Configuration Discovery</li>
+    <li>T1204.004 Malicious Copy and Paste</li>
+  </ul>
+
+  <h2>検知</h2>
+  <table>
+    <tr><th>ソース記載</th><td>
+      <ul>
+      <li>Elastic の検知・防止ルールとして、Run ダイアログ経由の疑わしいコマンド実行、ClickFix コマンド、ヘッドレスブラウザ経由のダウンロード、署名なしモジュールからのネイティブ API 呼び出し等と、Windows.Trojan.SuomiRAT が挙げられている</li>
+      <li>ハンティングクエリとして、Themes フォルダへの vclreg.exe 作成、コマンドラインに bpl／dat を含む vclreg.exe のネットワーク接続、v.txt への変更が提示されている</li>
+      <li>IOC として SUOMIRAT（vclimg370.bpl）の SHA-256 4件、バッチファイル6件、KongTuke JavaScript ローダ1件、C2 ドメイン4件が列挙されている</li>
+      </ul>
+    </td></tr>
+    <tr><th>導いた観点（推論）</th><td>
+      <ul>
+      <li>%APPDATA%\Microsoft\Windows\Themes 配下に実行ファイルと .bpl／.dat と設定ファイル t が並ぶ形は、ファイル作成監視で直接拾える（推論）</li>
+      <li>SUOMI_ 環境変数や suomi_com_guard_ ミューテックス、/agent/v2/ への HTTPS 通信は、プロセス・ネットワーク両面の検索キーになる（推論）</li>
+      <li>ワームは SMB 共有への一括書き込みと既存スクリプトへの起動ブロック注入を行うため、共有上のスクリプト変更監視と 445 番への水平スキャンが検知点になる（推論）</li>
+      <li>DGA の単語リストと生成規則が公開されているため、候補ドメインの先回り監視・登録が配布と C2 の両方に効く（推論）</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>裏付け</h2>
+  <p>一次情報は Elastic の報告単独です。ただし同系統の初期版は Unit 42 が2026年8月に指標公開し、KongTuke の配布は独立に文書化されていると記事内で参照されています。</p><p>関連: ClickFix の配布としては <a href="record-clickfix-evolution.html">ClickFix の進化</a>、<a href="record-olympic-rat.html">Olympic RAT</a> と接続します。署名済みバイナリへの DLL サイドローディングは <a href="record-tonrat.html">TonRAT／OXLoader</a> のトラック2とも同型です。</p>
+
+  <h2>出典</h2>
+  <ul>
+    <li>一次情報: Elastic Security Labs Threat Command「SUOMIRAT: Meet the Rust backdoor distributed via KongTuke with worm capabilities」（2026-12-18） — <a href="https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke">www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke</a></li>
+  </ul>
+  <p class="note">確度について: 運用者の帰属は報告に記載がありません。ワームは運用者タスクでのみ起動し、テレメトリでは未観測です。</p>
+
+  <div class="footer">TTP Watch — Jawfish Lab.<br>
+  このサイトのレコードは AI（LLM）を使って生成・レビューし、人間が承認したものです。内容の正確性は保証しませんので、必ず一次情報で確認してください。詳しくは<a href="about.html">方法について</a>をご覧ください。</div>
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a9208190812d4511813a12aa4ed51229"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

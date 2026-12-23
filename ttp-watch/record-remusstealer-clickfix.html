@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Issue 返信型 ClickFix／RemusStealer — 自動投稿とおとりスワップで配布 | TTP Watch</title>
+<style>
+  body { font-family: "Optimistic AI VF", system-ui, sans-serif; margin: 0; background: #fff; color: #1c1e21; line-height: 1.7; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 64px; }
+  .site { font-size: 13px; color: #606770; border-bottom: 2px solid #1c1e21; padding-bottom: 8px; }
+  .site b { color: #1c1e21; }
+  h1 { font-size: 24px; line-height: 1.4; margin: 20px 0 8px; }
+  .meta { font-size: 13px; color: #606770; border-bottom: 1px solid #ddd; padding-bottom: 12px; }
+  nav { font-size: 13.5px; margin: 12px 0 24px; }
+  nav a { margin-right: 16px; }
+  .tag { display: inline-block; font-size: 12px; border: 1px solid #999; border-radius: 999px; padding: 1px 9px; margin: 2px 3px 2px 0; color: #333; }
+  .tag.status { border-color: #2e7d32; color: #2e7d32; background: #eef7ee; }
+  .tag.tactic { border-color: #5b7fa6; color: #2f4d6d; }
+  h2 { font-size: 17px; margin: 28px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .chain { border: 1px solid #ddd; padding: 12px 16px; font-size: 14px; background: #fafafa; }
+  .chain .arrow { color: #888; padding: 0 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid #e3e3e3; text-align: left; padding: 6px 8px; vertical-align: top; }
+  th { width: 180px; color: #606770; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; background: #f2f2f2; padding: 0 4px; border-radius: 3px; word-break: break-all; }
+  .note { font-size: 13px; color: #606770; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; font-size: 14.5px; }
+  a { color: #1a5fb4; }
+  .footer { margin-top: 40px; border-top: 1px solid #ddd; font-size: 12.5px; color: #888; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b>Jawfish Lab.</b> / TTP Watch</div>
+  <nav>
+    <a href="index.html">一覧</a>
+    <a href="matrix.html">ATT&amp;CK マトリックス</a>
+    <a href="reports.html">統合レポート</a>
+    <a href="about.html">方法について</a>
+  </nav>
+
+  <h1>Issue 返信型 ClickFix／RemusStealer — 自動投稿とおとりスワップで配布</h1>
+  <div class="meta">
+    報告: 2026-12-22　取り込み: 2026-12-23<br>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Unit 42</span>
+    <span class="tag">RemusStealer</span>
+    <span class="tag">ClickFix</span>
+  </div>
+
+  <h2>手順の流れ</h2>
+  <div class="chain">
+    公開リポジトリの Issue へ自動返信（中央値48秒） <span class="arrow">→</span> ClickFix の貼り付けコマンド実行 <span class="arrow">→</span> .sbs ステージャー（HTTP 204 クローキング） <span class="arrow">→</span> RemusStealer 配置（短時間だけ実ペイロード、おとりへ差し替え） <span class="arrow">→</span> 未読ウェブメールを1分ごとに転送するブラウザ拡張
+  </div>
+
+  <h2>要約</h2>
+  <p>公開コードリポジトリの Issue に対し、バグ修正を装った自動返信を投稿し、ClickFix の貼り付けコマンドを実行させる6波のキャンペーンが、2026-12-01 から12-19まで RemusStealer を配布した。ステージャードメインは PowerShell の書式文字列で分割して隠され、ブラウザには HTTP 204 を返してスクリプトクライアントにだけ PowerShell を返すクローキングと、実ペイロードを短時間だけ配信して正規の署名済みユーティリティに差し替えるおとりスワップで、後からのスキャンをすり抜ける。ペイロードは未読ウェブメールを1分ごとに転送するブラウザ拡張も落とす。</p>
+
+  <h2>観測・推論・仮説</h2>
+  <table>
+    <tr><th>観測（一次情報）</th><td>
+      <ul>
+      <li>規模と速度: 12-19 00:24〜09:10 UTC に、繰り返し使われる85アカウントが386リポジトリへ516件の固有な返信を投稿。返信までの中央値は48秒で、12-02 以降 AI コーディング系とデスクトップ系リポジトリを繰り返し狙った。返信は Issue ごとに内容を合わせた自動投稿</li>
+      <li>隠蔽: 各コメントは .sbs ステージャードメインを PowerShell の -f 書式文字列で分割してテキストフィルタを回避する（例: iex (irm ("s{0}slog.s{1}" -f "y","bs"))）。6件のローテーションする .sbs ステージャー（syscache、wincache、winsys、syscore、syslab、syslog）はブラウザに HTTP 204 を返し、スクリプトクライアントにだけ PowerShell を返す</li>
+      <li>第1段: 復号した Wave 6 スクリプトは、ハードコードされた X-Auth-Token と偽装 User-Agent（Chrome/159.0.0.0）で 135.126.63[.]96/storage/id から ZIP を取得し、%LOCALAPPDATA%\Microsoft\Windows\Caches 配下の8桁16進フォルダに data.zip として保存、展開して最初の exe を実行し、ZIP を削除する</li>
+      <li>おとりスワップ: Wave 6 の URL は12-18 03:36〜05:00 UTC に RemusStealer を配信し、05:22 UTC 以降は正規の署名済みユーティリティを返すよう差し替えられており、後のスキャンがペイロードを見逃した理由とみられる（Unit 42 の推測）。Wave 5 でも12-13 21:29 UTC までに署名済みユーティリティ browserupdate.exe へ差し替えられていた</li>
+      <li>ペイロード: runtime.exe を展開すると未見の第2段 RemusStealer PE が得られ、C2 debugfix[.]onl、POST フィールド access_token、ハニーポット確認用 honey@pot[.]com[.]pst を含む。複数組織から共有の .tattoo、.onl、.wiki C2 への接続が観測された</li>
+      <li>ブラウザ拡張: 落とされる拡張（ID cfmepkojgnkahbmgablgdahdomjdppgf）は1分間隔のアラームで最大10スロットのウェブメールをポーリングし、未読メールの生 MIME を取得して https://m1xed[.]onl/m へ POST する。このウェブメール転送モジュールは2026年11月に Gen Threat Labs と Invoke RE が先に文書化している</li>
+      <li>波の経緯: Wave 1（12-01、syscache[.]sbs）から Wave 6（12-18〜19、syslog[.]sbs）まで、ステージャードメインとペイロードサーバーを替えながら継続。ThreatFox の公開エントリ（regulad、12-19）は syslog[.]sbs と 135.126.63[.]96 を Unknown Loader として追跡していた</li>
+      </ul>
+    </td></tr>
+    <tr><th>推論</th><td>
+      <ul>
+      <li>48秒という中央値と Issue ごとの文面調整は、Issue 作成を検知して自動生成・投稿する仕組みの存在を示す（推論）</li>
+      <li>おとりスワップは、報告やスキャンが来る頃には無害なファイルが返るため、再現確認を難しくし、初期報道でペイロードが不明とされた一因と読める（Unit 42 の含意）</li>
+      <li>AI コーディング系リポジトリを狙うのは、開発者の端末に資格情報と API キーが集まるためと読める（推論）</li>
+      </ul>
+    </td></tr>
+    <tr><th>仮説（未確認）</th><td>
+      <ul>
+      <li>運用者の正体、85アカウントの調達方法、実際の感染数は報告に記載なし</li>
+      <li>拡張によるウェブメール窃取の実被害は未確認</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>ATT&amp;CK タグ（後付け・暫定）</h2>
+  <p class="note">報告に対応表はないため後付けで付けた。T1204.004 は ClickFix のコピー＆ペースト実行、T1027 は書式文字列によるドメイン分割とクローキング、T1176 は落とされるブラウザ拡張、T1114.002 はウェブメールのポーリング取得、T1036 は User-Agent 偽装に対応する（署名済みユーティリティへの差し替えは無害ファイルによる再現回避で、定義とはやや異なる）</p>
+  <p>
+    <span class="tag tactic">Execution</span><span class="tag tactic">Persistence</span><span class="tag tactic">Stealth</span><span class="tag tactic">Collection</span><span class="tag tactic">Command and Control</span><span class="tag tactic">Exfiltration</span>
+  </p>
+  <ul>
+    <li>T1204.004 Malicious Copy and Paste</li>
+    <li>T1059.001 PowerShell</li>
+    <li>T1027 Obfuscated Files or Information</li>
+    <li>T1105 Ingress Tool Transfer</li>
+    <li>T1071.001 Web Protocols</li>
+    <li>T1176 Software Extensions</li>
+    <li>T1114.002 Remote Email Collection</li>
+    <li>T1041 Exfiltration Over C2 Channel</li>
+    <li>T1036 Masquerading</li>
+  </ul>
+
+  <h2>検知</h2>
+  <table>
+    <tr><th>ソース記載</th><td>
+      <ul>
+      <li>PowerShell やスクリプトブロックログ（4104）で、iex／irm と -f によるドメイン分割が .sbs ホストを狙う組み合わせ</li>
+      <li>Windows\Caches 配下での ZipFile::ExtractToDirectory や NewGuid 由来の8桁フォルダ生成</li>
+      <li>指標の X-Auth-Token と Chrome/159.0.0.0 を含む User-Agent の HTTP GET</li>
+      <li>Idempotency-Key ヘッダ付きの /m への HTTPS POST、拡張 ID のローカルサイドローディングや Secure Preferences の編集</li>
+      <li>Windows Caches のバイナリが公開 RPC rpc.mevblocker[.]io を照会する動き（正規サービスのため遮断はしないよう注記あり）</li>
+      </ul>
+    </td></tr>
+    <tr><th>導いた観点（推論）</th><td>
+      <ul>
+      <li>Issue への返信で PowerShell の貼り付け実行を促すコメントは、リポジトリ側のモデレーションと開発者教育の両面で検知点になる（推論）</li>
+      <li>おとりスワップがあるため、URL の再取得で無害でも感染なしとは判定できず、初回取得時のハッシュと時刻の記録が要る（推論）</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>裏付け</h2>
+  <p>一次情報は Unit 42 のテキスト報告単独です。元報道 BleepingComputer、拡張モジュールの先行文書化（Gen Threat Labs、Invoke RE）、ThreatFox の公開エントリが記事内で参照されています。</p><p>関連: ClickFix 配布としては <a href="record-clickfix-evolution.html">ClickFix の進化</a>、<a href="record-suomirat.html">SUOMIRAT</a> と接続します。開発者を狙う軸では <a href="record-overlord-campaign.html">OverLord キャンペーンの内側</a> と並びます。</p>
+
+  <h2>出典</h2>
+  <ul>
+    <li>一次情報: Unit 42 Timely Threat Intel「Automated Issue-Tracker Replies Deliver RemusStealer via Multi-Wave ClickFix Campaign」（2026-12-22） — <a href="https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-(Tuesday)-Remus-Stealer-Activity.txt">github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-(Tuesday)-Remus-Stealer-Activity.txt</a></li>
+    <li>告知ポスト: @Unit42_Intel（2026-12-23） — <a href="https://x.com/Unit42_Intel/status/2135573117837652137">x.com/Unit42_Intel/status/2135573117837652137</a></li>
+  </ul>
+  <p class="note">確度について: 運用者と実際の感染数は報告に記載がありません。</p>
+
+  <div class="footer">TTP Watch — Jawfish Lab.<br>
+  このサイトのレコードは AI（LLM）を使って生成・レビューし、人間が承認したものです。内容の正確性は保証しませんので、必ず一次情報で確認してください。詳しくは<a href="about.html">方法について</a>をご覧ください。</div>
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a9208190812d4511813a12aa4ed51229"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

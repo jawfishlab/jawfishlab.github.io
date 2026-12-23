@@ -38,6 +38,78 @@
   </nav>
 
   <div class="rec">
+    <div class="date">報告日 2026-12-23 / 取り込み 2026-12-23</div>
+    <div class="title"><a href="record-plugx-variant-japan.html">PlugX 亜種 — 日本のユーザーに感染、RDP ドライブリダイレクトで拡散</a></div>
+    <div class="sum">実際に感染していた日本のユーザーが VirusTotal に上げた検体の解析で、マジック値が通常の GULP ではなく BYAM に変わった PlugX 亜種が確認された。McAfee 関連実行ファイルへの DLL サイドローディングからメモリ内実行し、RDP ドライブリダイレクト経由で接続してきたクライアント側へ拡散する。</div>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">IIJ</span>
+    <span class="tag">PlugX</span>
+    <span class="tag">RDP</span>
+    <span class="tag tactic">Persistence</span>
+    <span class="tag tactic">Lateral Movement</span>
+  </div>
+
+  <div class="rec">
+    <div class="date">報告日 2026-12-22 / 取り込み 2026-12-23</div>
+    <div class="title"><a href="record-mirth-connect-cve-2026-128050.html">Mirth Connect CVE-2026-128050 — 公表13時間未満での実悪用とクラウド／AI API キー収穫</a></div>
+    <div class="sum">医療連携エンジン Mirth Connect 等の既定資格情報による遠隔スクリプト実行 CVE-2026-128050 が公表から13時間未満で実悪用された。mcservice.exe からシェルを起動し、SSH 鍵、クラウド資格情報、LLM API キーを収穫してマイニングプールにも接続した。</div>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Unit 42</span>
+    <span class="tag">CVE-2026-128050</span>
+    <span class="tag">Mirth Connect</span>
+    <span class="tag tactic">Initial Access</span>
+    <span class="tag tactic">Credential Access</span>
+  </div>
+
+  <div class="rec">
+    <div class="date">報告日 2026-12-22 / 取り込み 2026-12-23</div>
+    <div class="title"><a href="record-remusstealer-clickfix.html">Issue 返信型 ClickFix／RemusStealer — 自動投稿とおとりスワップで配布</a></div>
+    <div class="sum">85アカウントが386リポジトリへ516件の自動返信を中央値48秒で投稿し、バグ修正を装って ClickFix の貼り付けコマンドを実行させる6波キャンペーン。ドメイン分割、HTTP 204 クローキング、おとりスワップでスキャンをすり抜け、未読ウェブメールを転送するブラウザ拡張も落とす。</div>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Unit 42</span>
+    <span class="tag">RemusStealer</span>
+    <span class="tag">ClickFix</span>
+    <span class="tag tactic">Execution</span>
+    <span class="tag tactic">Collection</span>
+  </div>
+
+  <div class="rec">
+    <div class="date">報告日 2026-12-18 / 取り込み 2026-12-20</div>
+    <div class="title"><a href="record-suomirat.html">SUOMIRAT — KongTuke の ClickFix で配布されるワーム機能付き Rust バックドア</a></div>
+    <div class="sum">トラフィック配分システム KongTuke が ClickFix のおとりを表示し、署名済みバイナリ改名の vclreg.exe とローダ DLL を配置して Rust 製バックドアをメモリ内実行する。SMB 共有へ横展開するワーム、永続化フレームワーク、Node.js インプラント監視を持ち、C2 は DGA で解決する。</div>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Elastic</span>
+    <span class="tag">SUOMIRAT</span>
+    <span class="tag">ClickFix</span>
+    <span class="tag tactic">Execution</span>
+    <span class="tag tactic">Lateral Movement</span>
+  </div>
+
+  <div class="rec">
+    <div class="date">報告日 2026-12-15 / 取り込み 2026-12-16</div>
+    <div class="title"><a href="record-inception-artex.html">Inception（CL-CRI-1331）の ARTEX 使用 — Com 系恐喝ブランドへの AI エージェント攻撃基盤の拡散</a></div>
+    <div class="sum">Com 系恐喝ブランド Inception（CL-CRI-1331）に結び付く攻撃者が AI エージェント攻撃基盤 ARTEX の api-recon スキルでインフラを列挙していたことを Unit 42 が特定。医療・製造・ハイテク・小売の組織へのより広い標的化も確認されている。</div>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Unit 42</span>
+    <span class="tag">Inception</span>
+    <span class="tag">ARTEX</span>
+    <span class="tag tactic">Reconnaissance</span>
+    <span class="tag tactic">Initial Access</span>
+  </div>
+
+  <div class="rec">
+    <div class="date">報告日 2026-12-14 / 取り込み 2026-12-15</div>
+    <div class="title"><a href="record-nemesiis-blackhat-seo.html">ブラックハット SEO／NemesIIS 悪用 — 悪性 IIS モジュールによる遠隔制御と SEO 改ざん</a></div>
+    <div class="sum">自動化ブラックハット SEO キャンペーンが ASP.NET の脆弱性 NemesIIS を悪用し、Potato 系で SYSTEM 昇格、Defender 除外を経て悪性 IIS モジュールを設置。クローラーへの SEO コンテンツ返却と検索経由訪問者のリダイレクトに加え、完全な遠隔制御バックドアとして動く。</div>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Symantec</span>
+    <span class="tag">NemesIIS</span>
+    <span class="tag">IIS</span>
+    <span class="tag tactic">Initial Access</span>
+    <span class="tag tactic">Persistence</span>
+  </div>
+
+  <div class="rec">
     <div class="date">報告日 2026-12-11 / 取り込み 2026-12-13</div>
     <div class="title"><a href="record-tonrat.html">TonRAT／OXLoader — ホスピタリティ装い LNK と TON NFT メタデータによる第3段取得</a></div>
     <div class="sum">乗っ取った取引先スレッドと予約のおとりで写真・動画 ZIP を配り、遅延展開 cmd.exe クレードルとポータブル Node.js 経由で、TON NFT メタデータ説明文の第3段 JS をメモリ内実行する。同じ LNK ビルダーの OXLoader トラックも並行。</div>
@@ -86,6 +158,18 @@
   </div>
 
   <div class="rec">
+    <div class="date">報告日 2026-12-09 / 取り込み 2026-12-13</div>
+    <div class="title"><a href="record-cairn.html">Cairn — 中国系アクターが AI エージェント攻撃基盤で50超の組織を攻撃</a></div>
+    <div class="sum">中国語話者の未特定アクターがオープンソースの AI エージェント攻撃基盤 Cairn を武器化し、2026年9〜11月に50超の組織を攻撃。目標は主に RCE で、Power BI Report Server のゼロデイ発見も含む。後半は暗号資産取引プラットフォームへの金銭目的にも転じた。</div>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Zscaler</span>
+    <span class="tag">Cairn</span>
+    <span class="tag">AI エージェント</span>
+    <span class="tag tactic">Initial Access</span>
+    <span class="tag tactic">Execution</span>
+  </div>
+
+  <div class="rec">
     <div class="date">報告日 2026-12-08 / 取り込み 2026-12-09</div>
     <div class="title"><a href="record-kimsuky-japan.html">Kimsuky 対日キャンペーン — 時事ネタ ZIP と LNK から AnyDesk 遠隔制御へ</a></div>
     <div class="sum">送信者偽装のスピアフィッシングから時事ネタ ZIP の LNK を起点に、VBS／bat チェーンと定期取得 bat の差し替えを経て、最終的に正規ツール AnyDesk で遠隔制御する。永続化はスタートアップとタスクスケジューラの二段構え。</div>
@@ -95,6 +179,18 @@
     <span class="tag">AnyDesk</span>
     <span class="tag tactic">Initial Access</span>
     <span class="tag tactic">Persistence</span>
+  </div>
+
+  <div class="rec">
+    <div class="date">報告日 2026-12-06 / 取り込み 2026-12-13</div>
+    <div class="title"><a href="record-exchange-owa-cve-2026-145693.html">Exchange Server OWA ゼロデイ CVE-2026-145693 — 細工メールで OWA セッション内 JavaScript 実行</a></div>
+    <div class="sum">Proofpoint が実悪用中の Exchange Server ゼロデイを特定。OWA の XSS（CVE-2026-145693、CVSS 9.3）で、細工メールを開くと被害者セッションで任意 JavaScript が実行される。恒久修正は未提供で、2026年5月の同型脆弱性と同じ緊急緩和策で対処されている。</div>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Microsoft</span>
+    <span class="tag">Exchange</span>
+    <span class="tag">ゼロデイ</span>
+    <span class="tag tactic">Initial Access</span>
+    <span class="tag tactic">Collection</span>
   </div>
 
   <div class="rec">

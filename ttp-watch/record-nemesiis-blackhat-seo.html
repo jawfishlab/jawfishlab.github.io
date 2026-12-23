@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ブラックハット SEO／NemesIIS 悪用 — 悪性 IIS モジュールによる遠隔制御と SEO 改ざん | TTP Watch</title>
+<style>
+  body { font-family: "Optimistic AI VF", system-ui, sans-serif; margin: 0; background: #fff; color: #1c1e21; line-height: 1.7; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 64px; }
+  .site { font-size: 13px; color: #606770; border-bottom: 2px solid #1c1e21; padding-bottom: 8px; }
+  .site b { color: #1c1e21; }
+  h1 { font-size: 24px; line-height: 1.4; margin: 20px 0 8px; }
+  .meta { font-size: 13px; color: #606770; border-bottom: 1px solid #ddd; padding-bottom: 12px; }
+  nav { font-size: 13.5px; margin: 12px 0 24px; }
+  nav a { margin-right: 16px; }
+  .tag { display: inline-block; font-size: 12px; border: 1px solid #999; border-radius: 999px; padding: 1px 9px; margin: 2px 3px 2px 0; color: #333; }
+  .tag.status { border-color: #2e7d32; color: #2e7d32; background: #eef7ee; }
+  .tag.tactic { border-color: #5b7fa6; color: #2f4d6d; }
+  h2 { font-size: 17px; margin: 28px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .chain { border: 1px solid #ddd; padding: 12px 16px; font-size: 14px; background: #fafafa; }
+  .chain .arrow { color: #888; padding: 0 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid #e3e3e3; text-align: left; padding: 6px 8px; vertical-align: top; }
+  th { width: 180px; color: #606770; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; background: #f2f2f2; padding: 0 4px; border-radius: 3px; word-break: break-all; }
+  .note { font-size: 13px; color: #606770; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; font-size: 14.5px; }
+  a { color: #1a5fb4; }
+  .footer { margin-top: 40px; border-top: 1px solid #ddd; font-size: 12.5px; color: #888; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b>Jawfish Lab.</b> / TTP Watch</div>
+  <nav>
+    <a href="index.html">一覧</a>
+    <a href="matrix.html">ATT&amp;CK マトリックス</a>
+    <a href="reports.html">統合レポート</a>
+    <a href="about.html">方法について</a>
+  </nav>
+
+  <h1>ブラックハット SEO／NemesIIS 悪用 — 悪性 IIS モジュールによる遠隔制御と SEO 改ざん</h1>
+  <div class="meta">
+    報告: 2026-12-14　取り込み: 2026-12-15<br>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Symantec</span>
+    <span class="tag">NemesIIS</span>
+    <span class="tag">ブラックハット SEO</span>
+  </div>
+
+  <h2>手順の流れ</h2>
+  <div class="chain">
+    NemesIIS（CVE-2026-142748）悪用 <span class="arrow">→</span> w3wp.exe が PowerShell スクリプト取得 <span class="arrow">→</span> Potato 系で SYSTEM 昇格＋Defender 除外 <span class="arrow">→</span> 悪性 xmllite.dll を inetsrv に配置し DLL ハイジャック <span class="arrow">→</span> IIS モジュールが SEO 改ざん＋遠隔制御
+  </div>
+
+  <h2>要約</h2>
+  <p>自動化されたブラックハット SEO キャンペーンが、ASP.NET の重大な脆弱性 NemesIIS（CVE-2026-142748）を悪用して Windows IIS サーバーを侵害している。悪用成功後、w3wp.exe が PowerShell スクリプトを取得し、Potato 系ツールで SYSTEM へ昇格、Defender の除外設定を経て悪性 xmllite.dll を IIS の inetsrv フォルダーに置き、DLL ハイジャックで w3wp.exe に読み込ませる。設置された IIS モジュールはクローラーに SEO 用コンテンツを返し検索経由の訪問者をリダイレクトする一方、コマンド実行・ファイル操作・トンネリングを備えた完全な遠隔制御バックドアでもある。</p>
+
+  <h2>観測・推論・仮説</h2>
+  <table>
+    <tr><th>観測（一次情報）</th><td>
+      <ul>
+      <li>キャンペーン: OIS Threat Research の報告に基づく自動化ブラックハット SEO キャンペーンで、Microsoft のアドバイザリと公開 PoC が出てから数日以内に観測された。影響分野は政府、製造業、卸売業などで、世界規模と位置付けられている</li>
+      <li>初期侵入: ASP.NET の重大な脆弱性 CVE-2026-142748（NemesIIS）の悪用で Windows IIS サーバーを侵害する</li>
+      <li>侵害後の流れ: w3wp.exe が PowerShell スクリプト x.ps1 を取得する。x.ps1 はセキュリティ製品の有無を確認し、Potato 系ツールで SYSTEM 権限へ昇格する。その後、作業フォルダーを Defender の除外対象に設定し、2つ目のスクリプト i.ps1 を実行する</li>
+      <li>永続化: i.ps1 が悪意のある xmllite.dll を IIS の inetsrv フォルダーに書き込み、DLL ハイジャックによって w3wp.exe に読み込ませる</li>
+      <li>排他的支配と痕跡消去: 攻撃者は IIS の URL フィルタリング規則で当初の悪用経路を遮断し、ステージング用ファイルを削除して痕跡を消す。継続的な改訂とフォレンジック対策の変更、ホストの排他的支配の維持が特徴とされる</li>
+      <li>モジュールの機能: クローラーには SEO 用コンテンツを返し、検索経由の訪問者はリダイレクトする。加えてコマンド実行、ファイル操作、トンネリング、独自の権限昇格機能を備えた完全な遠隔制御バックドアを搭載する</li>
+      <li>検知: Symantec の検知名として Hacktool.EfsPotato、Trojan.Badiis、ネットワーク署名「Web Attack: ASP.NET Code Injection CVE-2026-142748」「Attack: Server Spawned PowerShell Script Download」などが提示されている。速報自体に個別のハッシュやドメイン／IP の一覧はない</li>
+      </ul>
+    </td></tr>
+    <tr><th>推論</th><td>
+      <ul>
+      <li>悪用経路を自分で塞ぐ動きは、他の攻撃者やスキャナーからホストを守る排他的支配の意図と読める（推論。速報も排他的支配の維持を特徴として挙げている）</li>
+      <li>SEO 目的のモジュールに完全な遠隔制御を同梱する形は、収益化と足場維持を同一ホストで両立させる設計と読める（推論）</li>
+      </ul>
+    </td></tr>
+    <tr><th>仮説（未確認）</th><td>
+      <ul>
+      <li>攻撃者の正体と被害規模の具体数は速報に記載なし</li>
+      <li>CVE-2026-142748 の悪用機構の詳細は速報の範囲外（OIS のブログ参照とされている）</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>ATT&amp;CK タグ（後付け・暫定）</h2>
+  <p class="note">速報に対応表はないため後付けで付けた。T1190 は NemesIIS 悪用、T1059.001 は PowerShell スクリプト、T1068 は Potato 系による権限昇格、T1685 は Defender 除外設定（旧 T1562.001 の現行 ID）、T1574.001 は xmllite.dll の DLL ハイジャック、T1070.004 はステージングファイル削除、T1505.004 は IIS モジュールとしての永続化に対応する</p>
+  <p>
+    <span class="tag tactic">Initial Access</span><span class="tag tactic">Execution</span><span class="tag tactic">Privilege Escalation</span><span class="tag tactic">Defense Impairment</span><span class="tag tactic">Stealth</span><span class="tag tactic">Persistence</span><span class="tag tactic">Command and Control</span>
+  </p>
+  <ul>
+    <li>T1190 Exploit Public-Facing Application</li>
+    <li>T1059.001 PowerShell</li>
+    <li>T1068 Exploitation for Privilege Escalation</li>
+    <li>T1685 Disable or Modify Tools</li>
+    <li>T1574.001 DLL</li>
+    <li>T1070.004 File Deletion</li>
+    <li>T1505.004 IIS Components</li>
+  </ul>
+
+  <h2>検知</h2>
+  <table>
+    <tr><th>ソース記載</th><td>
+      <ul>
+      <li>Symantec がファイルベース・機械学習ベース・ネットワークベースの検知名を提示している（上記）</li>
+      </ul>
+    </td></tr>
+    <tr><th>導いた観点（推論）</th><td>
+      <ul>
+      <li>w3wp.exe が PowerShell スクリプトを取得する動きは、IIS ワーカープロセスの通常挙動から外れるため検知点になる（推論）</li>
+      <li>inetsrv フォルダーへの新規 DLL 配置と、IIS URL フィルタリング規則の変更は監査対象にできる（推論）</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>裏付け</h2>
+  <p>一次情報は Broadcom / Symantec の保護速報単独で、元報告は OIS Threat Research です。</p><p>関連: 公表直後からの悪用という点では <a href="record-mirth-connect-cve-2026-128050.html">Mirth Connect CVE-2026-128050</a> と並びます。</p>
+
+  <h2>出典</h2>
+  <ul>
+    <li>一次情報: Broadcom / Symantec 保護速報「Automated Black Hat SEO Campaign Targets IIS Servers Through NemesIIS Vulnerability」（2026-12-14） — <a href="https://www.broadcom.com/support/security-center/protection-bulletin/automated-black-hat-seo-campaign-targets-iis-servers-through-nemesiis-vulnerability">www.broadcom.com/support/security-center/protection-bulletin/automated-black-hat-seo-campaign-targets-iis-servers-through-nemesiis-vulnerability</a></li>
+    <li>告知ポスト: @threatintel（Symantec、2026-12-15） — <a href="https://x.com/threatintel/status/2132631320975290772">x.com/threatintel/status/2132631320975290772</a></li>
+  </ul>
+  <p class="note">確度について: 速報本文は JavaScript 必須ページからのブラウザ抽出に基づくため、抽出漏れの可能性は排除できません。攻撃者の正体と被害規模の具体数は速報の範囲外です。</p>
+
+  <div class="footer">TTP Watch — Jawfish Lab.<br>
+  このサイトのレコードは AI（LLM）を使って生成・レビューし、人間が承認したものです。内容の正確性は保証しませんので、必ず一次情報で確認してください。詳しくは<a href="about.html">方法について</a>をご覧ください。</div>
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a9208190812d4511813a12aa4ed51229"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
