@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T07:17:33Z",
-  "item_count": 99,
-  "filtered_out_count": 254,
+  "generated_at": "2026-12-24T07:27:56Z",
+  "item_count": 100,
+  "filtered_out_count": 255,
   "sources": [
     {
       "source_id": "mas_sg",
@@ -192,6 +192,31 @@
       ],
       "stage": "unknown",
       "summary_ja": "1. I am writing to urge every organisation in Singapore to take immediate action to strengthen its cyber defences and resilience . CSA has raised the National Cyber Threat Alert Level (NCTAL) to a heightened state of alert. The cyber threats facing us are intensifying. We cannot afford to continue…",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: CyberResilience",
+        "Category: Forensics",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "hkma_hk-ec70db57aeb17f9e",
+      "source_id": "hkma_hk",
+      "country_code": "HK",
+      "country_name": "Hong Kong",
+      "regulator": "HKMA",
+      "title": "HKMA welcomes official linkage between Shenzhen-Hong Kong and Guangdong-Macao Cross-boundary Data Validation Platforms",
+      "title_ja": null,
+      "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261223-4",
+      "published_at": "2026-12-23",
+      "collected_at": "2026-12-24T07:27:56Z",
+      "updated_at": "2026-12-24T07:27:56Z",
+      "topics": [
+        "cyber_security"
+      ],
+      "stage": "unknown",
+      "summary_ja": "The Guangdong provincial, Shenzhen municipal, Hong Kong and Macao authorities jointly announced today (23 December) the official linkage between the Shenzhen-Hong Kong Cross-boundary Data Validation Platform (SZ-HK DVP) and the Guangdong-Macao Cross-boundary Data Validation Platform (GD-MO DVP), br…",
       "summary_method": "extractive",
       "related_ids": [],
       "legacy_labels": [

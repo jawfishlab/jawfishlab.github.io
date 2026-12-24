@@ -5,7 +5,7 @@
     <link>https://jawfishlab.com/reg-watch/</link>
     <description>APACの金融規制当局および関連政府機関による公式公表のうち、サイバーセキュリティ／AI／個人情報保護に関するものの一覧</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 23 Dec 2026 07:17:33 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 07:27:56 GMT</lastBuildDate>
     <item>
       <title>[SG/CSA] Open Letter from the Commissioner of Cybersecurity to Leaders of Organisations in Singapore on the Cyber Threat</title>
       <link>https://www.csa.gov.sg/news-events/press-releases/open-letter-from-the-commissioner-of-cybersecurity-to-leaders-of-organisations-in-singapore-on-the-cyber-threat</link>
@@ -14,6 +14,14 @@
       <description>1. I am writing to urge every organisation in Singapore to take immediate action to strengthen its cyber defences and resilience . CSA has raised the National Cyber Threat Alert Level (NCTAL) to a heightened state of alert. The cyber threats facing us are intensifying. We cannot afford to continue…</description>
       <category>cyber_security</category>
       <category>ai</category>
+    </item>
+    <item>
+      <title>[HK/HKMA] HKMA welcomes official linkage between Shenzhen-Hong Kong and Guangdong-Macao Cross-boundary Data Validation Platforms</title>
+      <link>https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261223-4</link>
+      <guid isPermaLink="false">hkma_hk-ec70db57aeb17f9e</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <description>The Guangdong provincial, Shenzhen municipal, Hong Kong and Macao authorities jointly announced today (23 December) the official linkage between the Shenzhen-Hong Kong Cross-boundary Data Validation Platform (SZ-HK DVP) and the Guangdong-Macao Cross-boundary Data Validation Platform (GD-MO DVP), br…</description>
+      <category>cyber_security</category>
     </item>
     <item>
       <title>[AU/APRA] Australia's banking system remains resilient in APRA's most severe bank stress test</title>
@@ -406,14 +414,6 @@
       <guid isPermaLink="false">csa_sg_press-c1f40ea132587bba</guid>
       <pubDate>Wed, 14 Oct 2026 00:00:00 GMT</pubDate>
       <description>[Singapore, 14 October 2026] The Cyber Security Agency of Singapore (CSA) has issued guidance on quantum-safe migration milestones for organisations in Singapore. The migration of Critical Information Infrastructure (CII) systems should be completed by 2031, while other organisations exposed to the…</description>
-      <category>cyber_security</category>
-    </item>
-    <item>
-      <title>[SG/CSA] Cyber Incidents Remain Widespread: New Helpline Launched to Support Organisations</title>
-      <link>https://www.csa.gov.sg/news-events/press-releases/cyber-incidents-remain-widespread-new-helpline-launched-to-support-organisations</link>
-      <guid isPermaLink="false">csa_sg_press-ed93390b15a01f08</guid>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 GMT</pubDate>
-      <description>[Singapore, 14 October 2026] The Cyber Security Agency of Singapore (CSA) released the Singapore Cybersecurity Health Report 2025 today at the Singapore International Cyber Week (SICW) 2026. The report found that cyber incidents remain widespread, with almost nine in 10 organisations surveyed repor…</description>
       <category>cyber_security</category>
     </item>
   </channel>
