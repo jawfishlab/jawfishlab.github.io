@@ -1,34 +1,34 @@
 {
  "site": "Perimeter Risk Monitor",
- "last_checked": "2026-12-25T06:34:09+00:00",
- "run_id": "20261225T063003Z",
+ "last_checked": "2026-12-25T18:54:27+00:00",
+ "run_id": "20261225T185104Z",
  "sources": {
   "kev": {
    "status": "ok",
-   "finished_at": "2026-12-25T06:30:03+00:00"
+   "finished_at": "2026-12-25T18:51:04+00:00"
   },
   "nvd": {
    "status": "ok",
-   "finished_at": "2026-12-25T06:31:58+00:00"
+   "finished_at": "2026-12-25T18:52:38+00:00"
   },
   "nvd_carry_lastmod": {
    "status": "ok",
-   "finished_at": "2026-12-25T06:32:05+00:00"
+   "finished_at": "2026-12-25T18:52:45+00:00"
   },
   "nvd_carry_cache": {
    "status": "ok"
   },
   "epss": {
    "status": "ok",
-   "finished_at": "2026-12-25T06:32:06+00:00"
+   "finished_at": "2026-12-25T18:52:46+00:00"
   },
   "vendor": {
    "status": "partial",
-   "finished_at": "2026-12-25T06:34:09+00:00"
+   "finished_at": "2026-12-25T18:54:27+00:00"
   }
  },
  "epss_model_version": "v2026.06.15",
- "epss_score_date": "2026-12-24T12:00:20Z",
+ "epss_score_date": "2026-12-25T12:00:20Z",
  "dictionary": "v1.1",
  "counts": {
   "対応必須": 19,
