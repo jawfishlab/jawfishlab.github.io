@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CryRaster — SVG ロゴに隠した CryBound RAT インストーラーとステージング公開 | TTP Watch</title>
+<style>
+  body { font-family: "Optimistic AI VF", system-ui, sans-serif; margin: 0; background: #fff; color: #1c1e21; line-height: 1.7; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 64px; }
+  .site { font-size: 13px; color: #606770; border-bottom: 2px solid #1c1e21; padding-bottom: 8px; }
+  .site b { color: #1c1e21; }
+  h1 { font-size: 24px; line-height: 1.4; margin: 20px 0 8px; }
+  .meta { font-size: 13px; color: #606770; border-bottom: 1px solid #ddd; padding-bottom: 12px; }
+  nav { font-size: 13.5px; margin: 12px 0 24px; }
+  nav a { margin-right: 16px; }
+  .tag { display: inline-block; font-size: 12px; border: 1px solid #999; border-radius: 999px; padding: 1px 9px; margin: 2px 3px 2px 0; color: #333; }
+  .tag.status { border-color: #2e7d32; color: #2e7d32; background: #eef7ee; }
+  .tag.tactic { border-color: #5b7fa6; color: #2f4d6d; }
+  h2 { font-size: 17px; margin: 28px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .chain { border: 1px solid #ddd; padding: 12px 16px; font-size: 14px; background: #fafafa; }
+  .chain .arrow { color: #888; padding: 0 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid #e3e3e3; text-align: left; padding: 6px 8px; vertical-align: top; }
+  th { width: 180px; color: #606770; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; background: #f2f2f2; padding: 0 4px; border-radius: 3px; word-break: break-all; }
+  .note { font-size: 13px; color: #606770; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; font-size: 14.5px; }
+  a { color: #1a5fb4; }
+  .footer { margin-top: 40px; border-top: 1px solid #ddd; font-size: 12.5px; color: #888; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b>Jawfish Lab.</b> / TTP Watch</div>
+  <nav>
+    <a href="index.html">一覧</a>
+    <a href="matrix.html">ATT&amp;CK マトリックス</a>
+    <a href="reports.html">統合レポート</a>
+    <a href="about.html">方法について</a>
+  </nav>
+
+  <h1>CryRaster — SVG ロゴに隠した CryBound RAT インストーラーとステージング公開</h1>
+  <div class="meta">
+    報告: 2026-12-18　取り込み: 2026-12-24<br>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">SafeDep</span>
+    <span class="tag">CryRaster</span>
+    <span class="tag">npm</span>
+  </div>
+
+  <h2>手順の流れ</h2>
+  <div class="chain">
+    新規 npm アカウントが3パッケージ公開 <span class="arrow">→</span> SVG メタデータに暗号化インストーラー <span class="arrow">→</span> 偽 Microsoft 署名の Electron アプリ <span class="arrow">→</span> サーバーから第2段の鍵を受領 <span class="arrow">→</span> インジェクターが CryBound RAT を取得 <span class="arrow">→</span> メモ帳注入／偽 advapi32.dll で読み込み
+  </div>
+
+  <h2>要約</h2>
+  <p>新規 npm アカウントが、SVG ロゴのメタデータに暗号化した Windows インストーラーを隠すパッケージ、復号鍵と復元コードを持つパッケージ、未公開のランチャーの3点に分けてマルウェアキットを公開した。インストーラーは偽の Microsoft 署名を持つ Electron アプリで、サンドボックス回避のうえ攻撃者サーバーから復号鍵を受け取り、第2段インジェクターが CryBound RAT をダウンロードして Windows プロセスに読み込む。</p>
+
+  <h2>観測・推論・仮説</h2>
+  <table>
+    <tr><th>観測（一次情報）</th><td>
+      <ul>
+      <li>3パッケージ: 2026-12-18 に新規アカウント lofy0001 が公開。raster-svg 1.0.0（86 MB、SVG が運搬役）、raster-decode 1.0.0（7.6 KB、固定鍵を持つデコーダ）、raster-run は 0.0.0-stage のまま npm のステージング公開にあり、公開側からは読めず、発行者がいつでも公開できる。SafeDep は2件目の公開から5分後に検知した。公開2件にはインストールスクリプトもネットワーク呼び出しもプロセス起動もなく、現時点では人がデコーダを実行する必要がある</li>
+      <li>SVG の隠し方: assets/brand.svg は実在の256×256ロゴで734バイト、残り86 MB は metadata 要素内の base64 ブロックで、暗号化された64 MB の Windows インストーラーを含む。SVG を画像として読むツールやスクリプトだけを探す検査ではロゴに見える</li>
+      <li>インストーラー: npm 到達の約90分前にコンパイルされた新しいビルド（ファイルのビルド時刻は12-18 02:23 UTC）。偽の Microsoft コード署名証明書（発行者も含め2026-12-07作成）を持つ Electron アプリで、難読化ローダーと暗号化された第2段を含む</li>
+      <li>サーバー駆動の復号: Electron ローダーはサンドボックスの兆候を確認してから breakingxz[.]lat に第2段の鍵を要求する。サーバーはホストハッシュ等を見て研究者やサンドボックスを拒否でき、応答には攻撃者の署名が付く。第2段インジェクターは V8 バイトコードで、36の Windows API を束ね、MachineGuid 等からホスト ID を作り、/in/checkin でチェックインして /in/blob から RAT をダウンロードする</li>
+      <li>読み込み方法: メモ帳へのインジェクション、mpnotify.exe 向けの偽 advapi32.dll（%LOCALAPPDATA%\Microsoft\Windows\Caches 配下に配置し、正規 DLL を advapi32_orig.dll として隣にコピー）、自プロセスへの手動マッピング、の順に試す</li>
+      <li>RAT: cry_advanced.dll は advapi32.dll の882関数を転送してホストプロセスを動かし続ける。リモートコマンド38件を持ち、11ブラウザ、Discord、8暗号資産ウォレットから窃取し、Discord の二要素認証シークレットとバックアップコードも捕捉する。画面・ウェブカメラ・マイクのストリーミング、キーロギング、PowerShell 実行も可能。C2 は artxz[.]lat（登録、8秒間隔ハートビート、750ミリ秒間隔のコマンド取得ポーリング、ストリーミングとリレー用の WebSocket）と breakingxz[.]lat（窃取データ送信）。RAT の機能はデコードした文字列由来の解析で、DLL 自体は実行されていない</li>
+      <li>製品としての位置づけ: CryBound の Advanced 版で、サービスとして販売される RAT。C2 サーバー artxz[.]lat は販売サイトと運用者パネルを兼ねる。ログ文やエラーメッセージはポルトガル語で、ブラジルの即時決済 PIX の偽画面を表示するコマンドもある</li>
+      <li>影響: 12-18 04:30 UTC 時点で npm のダウンロードデータはなく、依存するパッケージも GitHub 上の利用コードも見つかっていない。lofy0001 は乗っ取られたメンテナではなく新規アカウント</li>
+      <li>Symantec 速報: 被害者、対象業界、地域は明示されず、Windows で npm パッケージをインストールする開発者が曝露対象とされる。検出は Trojan Horse 等</li>
+      </ul>
+    </td></tr>
+    <tr><th>推論</th><td>
+      <ul>
+      <li>公開パッケージ単体では何も実行されない構成は、自動スキャンやインストール時検査をすり抜け、ランチャー公開のタイミングを攻撃者が握るための設計と読める（推論）</li>
+      <li>サーバーがホストごとに鍵を出す方式は、検体の再現解析と一括復号を難しくする（SafeDep の含意）</li>
+      </ul>
+    </td></tr>
+    <tr><th>仮説（未確認）</th><td>
+      <ul>
+      <li>運用者の正体、実際の被害は未確認。raster-run が公開されるかどうかも未定</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>ATT&amp;CK タグ（後付け・暫定）</h2>
+  <p class="note">記事に対応表はないため後付けで付けた。T1195.002 は npm 経由の配布、T1027 は SVG メタデータへのペイロード隠蔽、T1036 は偽の Microsoft 署名、T1497 はサンドボックス回避、T1055 と T1574.001 はインジェクションと偽 advapi32.dll、T1547.001 は検知観点に挙がる Run キーに対応する（UserInitMprLogonScript は T1547.004 の範囲）。T1123 はマイク収集に対応する</p>
+  <p>
+    <span class="tag tactic">Initial Access</span><span class="tag tactic">Execution</span><span class="tag tactic">Persistence</span><span class="tag tactic">Stealth</span><span class="tag tactic">Credential Access</span><span class="tag tactic">Collection</span><span class="tag tactic">Command and Control</span>
+  </p>
+  <ul>
+    <li>T1195.002 Supply Chain Compromise: Compromise Software Supply Chain</li>
+    <li>T1027 Obfuscated Files or Information</li>
+    <li>T1036 Masquerading</li>
+    <li>T1497 Virtualization/Sandbox Evasion</li>
+    <li>T1055 Process Injection</li>
+    <li>T1574.001 Hijack Execution Flow: DLL</li>
+    <li>T1547.001 Registry Run Keys / Startup Folder</li>
+    <li>T1547.004 Winlogon Helper DLL</li>
+    <li>T1555.003 Credentials from Web Browsers</li>
+    <li>T1113 Screen Capture</li>
+    <li>T1125 Video Capture</li>
+    <li>T1123 Audio Capture</li>
+    <li>T1056.001 Keylogging</li>
+    <li>T1059.001 PowerShell</li>
+    <li>T1071.001 Web Protocols</li>
+    <li>T1105 Ingress Tool Transfer</li>
+  </ul>
+
+  <h2>検知</h2>
+  <table>
+    <tr><th>ソース記載</th><td>
+      <ul>
+      <li>node_modules 内の500 KB 超の SVG、長い base64 を含む metadata 要素を持つ SVG</li>
+      <li>ソース内の鍵で復号して MZ と PE ヘッダーを確認するパッケージ、0.0.0-stage のみの版しかない新規アカウントのパッケージ</li>
+      <li>2026年12月発行の証明書で Microsoft Corporation 署名を名乗る Windows ファイル、app.asar 内に lib/cry.bin を含む Electron アプリ</li>
+      <li>breakingxz[.]lat や artxz[.]lat への DNS・HTTPS・WebSocket 通信、/in/checkin や /in/blob への X-Key-Id ヘッダ付き要求</li>
+      <li>%LOCALAPPDATA%\Microsoft\Windows\Caches 配下の advapi32.dll と advapi32_orig.dll、%APPDATA%\Microsoft\Crypto\Keys\xd.txt、HKCU の Run 値 SecurityHealthSystray、HKCU\Environment の UserInitMprLogonScript 値</li>
+      </ul>
+    </td></tr>
+    <tr><th>導いた観点（推論）</th><td>
+      <ul>
+      <li>画像アセットのサイズ異常とメタデータ検査は、パッケージ取り込み時の軽量な検知点になる（推論）</li>
+      <li>ステージング公開のまま残るパッケージは、将来の有効化を見張る対象になる（推論）</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>裏付け</h2>
+  <p>一次情報は SafeDep の記事単独です。Broadcom／Symantec の保護速報が同じキャンペーンを要約しています。</p><p>関連: Electron ローダーとしては <a href="record-vinci-rat.html">Vinci RAT／Setup Assistant</a>、<a href="record-gskill-twake.html">G.SKILL／Twake</a> の Electron 悪用と接続します。npm 配布としては <a href="record-gitdoor-shadowcloud.html">Operation ShadowCloud／GitDoor</a>、<a href="record-remusstealer-clickfix.html">Issue 返信型 ClickFix／RemusStealer</a> の開発者標的と並びます。</p>
+
+  <h2>出典</h2>
+  <ul>
+    <li>一次情報: SafeDep「CryRaster: A Four-Stage npm Attack That Drops a Windows RAT」（2026-12-18） — <a href="https://safedep.io/blog/raster-svg-npm-svg-dropper">safedep.io/blog/raster-svg-npm-svg-dropper</a></li>
+    <li>要約速報: Broadcom／Symantec「CryBound RAT Spread via npm Packages」（2026-12-22） — <a href="https://www.broadcom.com/support/security-center/protection-bulletin/crybound-rat-spread-via-npm-packages">broadcom.com/support/security-center/protection-bulletin/crybound-rat-spread-via-npm-packages</a></li>
+    <li>告知ポスト: @threatintel（2026-12-23） — <a href="https://x.com/threatintel/status/2135627636785500655">x.com/threatintel/status/2135627636785500655</a></li>
+  </ul>
+  <p class="note">確度について: 運用者の正体と実際の被害は未確認です。RAT の機能は文字列解析由来で、DLL 自体は実行されていません。</p>
+
+  <div class="footer">TTP Watch — Jawfish Lab.<br>
+  このサイトのレコードは AI（LLM）を使って生成・レビューし、人間が承認したものです。内容の正確性は保証しませんので、必ず一次情報で確認してください。詳しくは<a href="about.html">方法について</a>をご覧ください。</div>
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a9208190812d4511813a12aa4ed51229"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

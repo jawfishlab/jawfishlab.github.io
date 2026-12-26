@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>欧州貨物を狙う3経路キャンペーン — CorpMDM・PavinLoader・GGOL | TTP Watch</title>
+<style>
+  body { font-family: "Optimistic AI VF", system-ui, sans-serif; margin: 0; background: #fff; color: #1c1e21; line-height: 1.7; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 64px; }
+  .site { font-size: 13px; color: #606770; border-bottom: 2px solid #1c1e21; padding-bottom: 8px; }
+  .site b { color: #1c1e21; }
+  h1 { font-size: 24px; line-height: 1.4; margin: 20px 0 8px; }
+  .meta { font-size: 13px; color: #606770; border-bottom: 1px solid #ddd; padding-bottom: 12px; }
+  nav { font-size: 13.5px; margin: 12px 0 24px; }
+  nav a { margin-right: 16px; }
+  .tag { display: inline-block; font-size: 12px; border: 1px solid #999; border-radius: 999px; padding: 1px 9px; margin: 2px 3px 2px 0; color: #333; }
+  .tag.status { border-color: #2e7d32; color: #2e7d32; background: #eef7ee; }
+  .tag.tactic { border-color: #5b7fa6; color: #2f4d6d; }
+  h2 { font-size: 17px; margin: 28px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .chain { border: 1px solid #ddd; padding: 12px 16px; font-size: 14px; background: #fafafa; }
+  .chain .arrow { color: #888; padding: 0 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid #e3e3e3; text-align: left; padding: 6px 8px; vertical-align: top; }
+  th { width: 180px; color: #606770; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; background: #f2f2f2; padding: 0 4px; border-radius: 3px; word-break: break-all; }
+  .note { font-size: 13px; color: #606770; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; font-size: 14.5px; }
+  a { color: #1a5fb4; }
+  .footer { margin-top: 40px; border-top: 1px solid #ddd; font-size: 12.5px; color: #888; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b>Jawfish Lab.</b> / TTP Watch</div>
+  <nav>
+    <a href="index.html">一覧</a>
+    <a href="matrix.html">ATT&amp;CK マトリックス</a>
+    <a href="reports.html">統合レポート</a>
+    <a href="about.html">方法について</a>
+  </nav>
+
+  <h1>欧州貨物を狙う3経路キャンペーン — CorpMDM・PavinLoader・GGOL</h1>
+  <div class="meta">
+    報告: 2026-12-22　取り込み: 2026-12-24<br>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Cyble</span>
+    <span class="tag">CorpMDM</span>
+    <span class="tag">PavinLoader</span>
+  </div>
+
+  <h2>手順の流れ</h2>
+  <div class="chain">
+    偽 Google Play で CorpMDM 配布 <span class="arrow">→</span> USSD で通信事業者側に着信転送を設定 <span class="arrow">→</span> 偽車両追跡ソフトから改名 MSBuild 経由で PavinLoader <span class="arrow">→</span> GGOL が資格情報と MFA をリアルタイム中継
+  </div>
+
+  <h2>要約</h2>
+  <p>欧州の貨物・物流企業を標的に、Android、Windows、Web の3経路が単一の運用者インフラを共有するキャンペーン。Android では貨物交換アプリを装う CorpMDM が通信事業者レベルの無条件着信転送を遠隔で有効化し、音声ワンタイムパスコードや本人確認コールバックを攻撃者の番号へ転送する。Windows では偽の車両追跡ソフトが改名した Microsoft 署名 MSBuild 経由で PavinLoader をメモリ内実行し、Web では運用者コンソール GGOL が資格情報と MFA コードをリアルタイムに捕捉して被害者を誘導する。</p>
+
+  <h2>観測・推論・仮説</h2>
+  <table>
+    <tr><th>観測（一次情報）</th><td>
+      <ul>
+      <li>Android 経路: cargo-portal-europe[.]com の偽 Google Play ページが貨物交換アプリ IC Transport を装い（開発者は実在と異なる Furet Company、評価は4.8星・36Kレビューに水増し）、cargo-portal.apk を配布。TLS 証明書は検体公開と同日の2026-11-23 発行。実在の IC Transport は Infocentar 貨物交換のモバイルクライアントで、流用スクリーンショットはロシア語でボスニア・ヘルツェゴビナからモスクワへの路線を示す</li>
+      <li>CorpMDM 新版: 2026年9月に Have I Been Squatted が文書化した系統の新ビルドで、旧版の SMS 窃取コード（SMS 権限、SmsReceiver、報告エンドポイント、sync_sms コマンド）を落とし、USSD コードによる無条件着信転送の遠隔有効化・無効化に特化。C2 は同じ 69.55.61[.]82:3456。権限は CALL_PHONE と Android 13 以降の POST_NOTIFICATIONS のみ。約10秒の偽セットアップ画面の後、ランチャーアイコンを隠し、「Android System」という無音のフォアグラウンドサービス通知で常駐し、再起動や更新後も BootReceiver で復帰する。端末登録後は30秒間隔で電池残量と転送状態を送り、10秒間隔でコマンド（forward_on、forward_off、ping、self_destroy）を取得する。forward_on は **21*&lt;番号&gt;# を USSD で送信して通信事業者側に転送を設定するため、アプリを削除しても転送は残る。self_destroy はコンポーネントを無効化してデータを消すが、アンインストールも転送解除もしない</li>
+      <li>Windows 経路: 同じ AWS サーバー 13.63.66[.]26 上の gps-trucking[.]com（2026-11-02 初観測）が偽の車両追跡ソフトを装い GPS-Trucking.zip を配布。中身は改名した Microsoft 署名 MSBuild 実行ファイル GPS-Trucking.exe、プロジェクトファイル GPS-Trucking.csproj、トロイ化した PhoneNumbers.dll（約58 MB）で、ダブルクリックだけで MSBuild がプロジェクトをビルドし、UsingTask 経由で DLL 内の悪性タスクが Microsoft 署名プロセス内で動く。次段は DLL 内の暗号化リソース（本文では44.5 MB、ATT&amp;CK 表では42 MB と表記が揺れる）に隠され、文字列は256オペコードの独自バイトコード VM で生成、ホスト・デバッグ・タイミング確認の後に PE ヘッダー由来の鍵で復号して AppDomain.Load でメモリ内読み込みし、ディスクに触れない。回収された段は LockHandler と Prism ベースの第3段で、Netskope が報告した Pegasus.Common 第2段とは異なり、環境確認で止まって C2 に到達しなかったため最終ペイロードと C2 は不明。従来の PavinLoader は ClickFix や Inno Setup 経由で、物流テーマの偽追跡サイトからの配布は新しい</li>
+      <li>Web 経路: 同サーバー上の5ドメイン（carriers-access[.]com、registrations-logistics[.]com、registrations-logistic[.]com、eurotransportportal[.]com、logistics-carriers[.]com）が運用者コンソール GGOL（バージョン1.0.0）をホスト。被害者セッションごとにメールアドレス、パスワード、OTP コードと方式、IP、User-Agent、セッショントークンを記録し、コピーボタンで即時再利用できる。運用者は13件のアクションボタンで被害者のブラウザに応答し、SMS、認証アプリ、電話番号、「別の方法を試す」の各検証手順をリアルタイムに誘導する。WebSocket と Web Push、着信音で新規被害者を数秒で拾う。google. や outlook. サブドメインの存在から、物流スタッフのメールアカウントが標的とみられる</li>
+      <li>帰属の手がかり: GGOL のソースにロシア語 UI 文字列、ru-RU ロケール、ロシア形式の電話番号例、アルメニア語の開発者コメントがあり、旧 CorpMDM 調査の言語指標と一致する。11月のドメインは2026-12-13 時点で AWS ホストへ解決を続けており、キャンペーンは継続中とされる</li>
+      <li>Symantec 速報の検出名: ファイルベースは Trojan Horse、Trojan.Gen.MBT、Trojan.Gen.NPE、WS.Malware.1、モバイルは Android.Reputation.2 と AppRisk:Generisk。速報自体に個別ハッシュやドメイン一覧はない</li>
+      </ul>
+    </td></tr>
+    <tr><th>推論</th><td>
+      <ul>
+      <li>電話コールバック、デスクトップ端末、オンラインアカウントという、貨物の予約と本人確認の3つの要をそれぞれ狙う設計と読める（Cyble の整理）</li>
+      <li>SMS 窃取を落として権限を減らしたのは、利用者の警戒と検知を避けるためとみられる（Cyble の推測）</li>
+      </ul>
+    </td></tr>
+    <tr><th>仮説（未確認）</th><td>
+      <ul>
+      <li>運用者の正体、被害組織、実際の荷物窃取の有無は報告に記載なし。荷物窃取の動機はアカウント乗っ取りと確認電話の傍受からの評価</li>
+      <li>PavinLoader の最終ペイロードと C2 は不明</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>ATT&amp;CK タグ（後付け・暫定）</h2>
+  <p class="note">Cyble 自身の ATT&amp;CK 対応表（モバイルとエンタープライズ混在15件）のうち、エンタープライズ側6件を technique タグに採用した（tactic タグはモバイル側を含む全体の範囲で付けた）。モバイル側9件（1660、1655.001、1628.001、1624.001、1541、1426、1437.001、1616、1630.002。各 ID の前に T が付く）は現行エンタープライズ体系にないためタグには入れず、ここに記録する。1616 は着信転送の有効化、T1127.001 は改名 MSBuild の悪用、T1111 は GGOL の MFA 中継に対応する</p>
+  <p>
+    <span class="tag tactic">Initial Access</span><span class="tag tactic">Execution</span><span class="tag tactic">Persistence</span><span class="tag tactic">Stealth</span><span class="tag tactic">Discovery</span><span class="tag tactic">Credential Access</span><span class="tag tactic">Collection</span><span class="tag tactic">Command and Control</span>
+  </p>
+  <ul>
+    <li>T1204.002 User Execution: Malicious File</li>
+    <li>T1127.001 Trusted Developer Utilities Proxy Execution: MSBuild</li>
+    <li>T1036.003 Rename Legitimate Utilities</li>
+    <li>T1027 Obfuscated Files or Information</li>
+    <li>T1056.003 Web Portal Capture</li>
+    <li>T1111 Multi-Factor Authentication Interception</li>
+  </ul>
+
+  <h2>検知</h2>
+  <table>
+    <tr><th>ソース記載</th><td>
+      <ul>
+      <li>着信転送状態の確認（*#21# で確認、##21# で解除）。事業用回線では通信事業者側で転送変更の警告や制限</li>
+      <li>MSBuild.exe など開発者ツールのアプリケーション制御による遮断、ダウンロードや一時フォルダからの MSBuild 実行への警告</li>
+      <li>物流用語と form.、web.、google.、outlook.、playgoogle. サブドメインを組み合わせた新規ドメインの証明書透明性ログ監視</li>
+      <li>フィッシング耐性 MFA（FIDO2 セキュリティキー、パスキー）の優先</li>
+      </ul>
+    </td></tr>
+    <tr><th>導いた観点（推論）</th><td>
+      <ul>
+      <li>転送設定が通信事業者側に残るため、端末側のマルウェア除去だけでは傍受が止まらない点が点検の核になる（推論）</li>
+      <li>改名した署名済み開発者ツールと巨大 DLL の組み合わせは、サイズ上限でスキャンを逃れる手口として横断的に見る価値がある（推論）</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>裏付け</h2>
+  <p>一次情報は Cyble 単独で、Symantec 速報はその要約です。CorpMDM 旧版は Have I Been Squatted（2026年9月）、PavinLoader は Netskope Threat Labs（2026年11月）が先行文書化しています。</p><p>関連: 開発者ツール悪用としては <a href="record-cryraster-crybound.html">CryRaster</a> の Electron ローダー、MFA 中継としては <a href="record-device-code-phishing.html">Device Code Phishing</a> と接続します。</p>
+
+  <h2>出典</h2>
+  <ul>
+    <li>一次情報: Cyble Research &amp; Intelligence Labs「Cargo Hijack: Three-Pronged Attack on European Logistics」（2026-12-22） — <a href="https://cyble.com/blog/cargo-hijack-attack-on-european-logistics/">cyble.com/blog/cargo-hijack-attack-on-european-logistics/</a></li>
+    <li>要約速報: Broadcom／Symantec「CorpMDM and PavinLoader Malware Distributed in Campaign Targeting European Freight Sector」（2026-12-23） — <a href="https://www.broadcom.com/support/security-center/protection-bulletin/corpmdm-and-pavinloader-malware-distributed-in-campaign-targeting-european-freight-sector">broadcom.com/support/security-center/protection-bulletin/corpmdm-and-pavinloader-malware-distributed-in-campaign-targeting-european-freight-sector</a></li>
+    <li>告知ポスト: @threatintel（2026-12-24） — <a href="https://x.com/threatintel/status/2135767182495957376">x.com/threatintel/status/2135767182495957376</a></li>
+  </ul>
+  <p class="note">確度について: 運用者の正体、被害組織、実際の荷物窃取の有無は報告に記載がありません。PavinLoader の最終ペイロードと C2 は不明です。</p>
+
+  <div class="footer">TTP Watch — Jawfish Lab.<br>
+  このサイトのレコードは AI（LLM）を使って生成・レビューし、人間が承認したものです。内容の正確性は保証しませんので、必ず一次情報で確認してください。詳しくは<a href="about.html">方法について</a>をご覧ください。</div>
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a9208190812d4511813a12aa4ed51229"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>偽ソフトウェアリポジトリ群 — 同一リリース URL の SalatStealer→Remus 差し替え | TTP Watch</title>
+<style>
+  body { font-family: "Optimistic AI VF", system-ui, sans-serif; margin: 0; background: #fff; color: #1c1e21; line-height: 1.7; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 64px; }
+  .site { font-size: 13px; color: #606770; border-bottom: 2px solid #1c1e21; padding-bottom: 8px; }
+  .site b { color: #1c1e21; }
+  h1 { font-size: 24px; line-height: 1.4; margin: 20px 0 8px; }
+  .meta { font-size: 13px; color: #606770; border-bottom: 1px solid #ddd; padding-bottom: 12px; }
+  nav { font-size: 13.5px; margin: 12px 0 24px; }
+  nav a { margin-right: 16px; }
+  .tag { display: inline-block; font-size: 12px; border: 1px solid #999; border-radius: 999px; padding: 1px 9px; margin: 2px 3px 2px 0; color: #333; }
+  .tag.status { border-color: #2e7d32; color: #2e7d32; background: #eef7ee; }
+  .tag.tactic { border-color: #5b7fa6; color: #2f4d6d; }
+  h2 { font-size: 17px; margin: 28px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .chain { border: 1px solid #ddd; padding: 12px 16px; font-size: 14px; background: #fafafa; }
+  .chain .arrow { color: #888; padding: 0 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid #e3e3e3; text-align: left; padding: 6px 8px; vertical-align: top; }
+  th { width: 180px; color: #606770; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; background: #f2f2f2; padding: 0 4px; border-radius: 3px; word-break: break-all; }
+  .note { font-size: 13px; color: #606770; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; font-size: 14.5px; }
+  a { color: #1a5fb4; }
+  .footer { margin-top: 40px; border-top: 1px solid #ddd; font-size: 12.5px; color: #888; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b>Jawfish Lab.</b> / TTP Watch</div>
+  <nav>
+    <a href="index.html">一覧</a>
+    <a href="matrix.html">ATT&amp;CK マトリックス</a>
+    <a href="reports.html">統合レポート</a>
+    <a href="about.html">方法について</a>
+  </nav>
+
+  <h1>偽ソフトウェアリポジトリ群 — 同一リリース URL の SalatStealer→Remus 差し替え</h1>
+  <div class="meta">
+    報告: 2026-12-23　取り込み: 2026-12-24<br>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Unit 42</span>
+    <span class="tag">SalatStealer</span>
+    <span class="tag">Remus</span>
+  </div>
+
+  <h2>手順の流れ</h2>
+  <div class="chain">
+    偽ソフトウェアのガイドページ352件 <span class="arrow">→</span> リダイレクタ6件をローテーション <span class="arrow">→</span> 同一リリース URL から Software.zip <span class="arrow">→</span> 約30時間差で SalatStealer→Remus に差し替え <span class="arrow">→</span> 別系統は TCP 30番のプロキシ子バイナリ
+  </div>
+
+  <h2>要約</h2>
+  <p>ホスト型ソースコードプラットフォーム上の偽 Windows ソフトウェア配布キャンペーンが、352件のガイドページ、6件のローテーションするリダイレクタドメイン、13件のリリースリポジトリを使ってインフォスティーラーを配布した。同一のリリース URL が約30時間の間隔で SalatStealer と Remus の異なる中身を返し、別系統では TCP 30番ポートで通信するプロキシ機能付きの子バイナリも落とされた。</p>
+
+  <h2>観測・推論・仮説</h2>
+  <table>
+    <tr><th>観測（一次情報）</th><td>
+      <ul>
+      <li>規模: 2026-10-24〜12-15 に Unit 42 が追跡。偽ソフトウェアのガイドページ352件、リダイレクタドメイン6件（bipfdjnk[.]com から lcdxuygt[.]com）、リリースリポジトリ13件。ガイドページはスクリーンショット、ダウンロードボタン、Software.zip のアーカイブパスワードを表示し、ダウンロードリンクは5回の編集波で6ドメインをローテーションした</li>
+      <li>中身の差し替え: 11-22〜23 に、同一の AI アプリ系リダイレクト経路とリリース URL が、約30時間の間隔で SalatStealer 入り Software.zip と Remus 入り Software.zip を返した。同伴するおとりファイル9件のハッシュは差し替え前後で同一で、Setup.exe のダイジェストだけが変わった。2日後の11-25 には同じリリース URL から ZINCCASK 設定とされる第3のインストーラーが配信された</li>
+      <li>収束: 12-13 には無関係な3件のおとりが2リポジトリにまたがって同一の Remus アーカイブに収束し、うち2件は1.193秒差だった。編集されたガイド220件・ホスト編集686件では、連続する波で編集順序が保たれていた（Spearman rho = 0.942、N=179）</li>
+      <li>サンドボックス観測: SalatStealer はホスト指紋採取とドライブ列挙を行い cazar[.]cc へ443番で通信。Remus インストーラーは3ホストの C2 セットと、ブロックチェーン参照に紐づく11-07 の動的取得ドメイン4件を解決した。ZINCCASK 設定の検体は tibow[.]cc へ443番で POST した</li>
+      <li>別系統: 11-05 の系統は子バイナリを落とし、Startup\JavaUpdate.lnk を作成して TCP 30番ポートで通信した。7回のサンドボックス実行で、親インストーラー4件と子バイナリ2件が 45.151.100[.]245 の TCP 30番に結びついた。報告された内部 PE の自動解析では FRP 形式のリバースプロキシ機能が示唆されるが未検証</li>
+      <li>Unit 42 の推奨: おとりの名前ではなく、インストーラーハッシュ、リダイレクタ、スタートアップ永続化、TCP 30番ポートを狩ること</li>
+      </ul>
+    </td></tr>
+    <tr><th>推論</th><td>
+      <ul>
+      <li>同一 URL の中身だけを差し替える運用は、リンク側の評判や掲載を保ったままペイロードを切り替えるための設計と読める（推論）</li>
+      <li>編集順序の保存は、ガイド群が一括管理・自動編集されていることを示す（推論）</li>
+      </ul>
+    </td></tr>
+    <tr><th>仮説（未確認）</th><td>
+      <ul>
+      <li>運用者の正体、被害規模、差し替えの理由は報告に記載なし</li>
+      <li>FRP 形式プロキシ機能は自動解析の示唆で未検証</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>ATT&amp;CK タグ（後付け・暫定）</h2>
+  <p class="note">報告に対応表はないため後付けで付けた。T1036 は偽ソフトウェアガイド、T1204.002 は Software.zip 内 Setup.exe の実行、T1547.001 は Startup\JavaUpdate.lnk、T1090 は FRP 形式とされるリバースプロキシ機能（未検証）、T1005 と T1041 はスティーラーという分類からの推定（一次情報にデータ収集・持ち出しの観測はない）に対応する</p>
+  <p>
+    <span class="tag tactic">Initial Access</span><span class="tag tactic">Execution</span><span class="tag tactic">Persistence</span><span class="tag tactic">Stealth</span><span class="tag tactic">Collection</span><span class="tag tactic">Command and Control</span><span class="tag tactic">Exfiltration</span>
+  </p>
+  <ul>
+    <li>T1036 Masquerading</li>
+    <li>T1204.002 User Execution: Malicious File</li>
+    <li>T1105 Ingress Tool Transfer</li>
+    <li>T1071.001 Web Protocols</li>
+    <li>T1547.001 Registry Run Keys / Startup Folder</li>
+    <li>T1090 Proxy</li>
+    <li>T1005 Data from Local System</li>
+    <li>T1041 Exfiltration Over C2 Channel</li>
+  </ul>
+
+  <h2>検知</h2>
+  <table>
+    <tr><th>ソース記載</th><td>
+      <ul>
+      <li>6件の履歴的リダイレクタドメインへの DNS 照会や HTTP 要求</li>
+      <li>パスワード付き Software.zip の展開に続く、一時フォルダやダウンロードフォルダからの Setup.exe 実行</li>
+      <li>Start Menu\Programs\Startup\JavaUpdate.lnk の作成、%LOCALAPPDATA% 配下の jucheck.exe や JavaUpdate.vbs</li>
+      <li>45.151.100[.]245 への TCP 30番外向き接続、ログオン時の wscript.exe による JavaUpdate.vbs 実行</li>
+      </ul>
+    </td></tr>
+    <tr><th>導いた観点（推論）</th><td>
+      <ul>
+      <li>リリース URL の中身が変わるため、URL の評判ではなく取得時点のハッシュ記録が検知の前提になる（推論）</li>
+      <li>おとりファイルが同一で実行ファイルだけ変わる構成は、差分検知の手がかりになる（推論）</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>裏付け</h2>
+  <p>一次情報は Unit 42 のテキスト報告単独です。</p><p>関連: Remus としては <a href="record-remusstealer-clickfix.html">Issue 返信型 ClickFix／RemusStealer</a> と同一系統のスティーラーを扱います。おとり差し替えとしては同レコードのおとりスワップ、<a href="record-cryraster-crybound.html">CryRaster</a> のステージング公開と、配布面の時間差利用という軸で接続します。</p>
+
+  <h2>出典</h2>
+  <ul>
+    <li>一次情報: Unit 42 Timely Threat Intel「Coordinated Download Campaign Swaps Infostealers Behind One Release URL」（2026-12-23、Tomer Sharabi、Ran Kamay、Guy Singer） — <a href="https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-23-Campaign-switches-from-SalatStealer-to-Remus.txt">github.com/PaloAltoNetworks/Unit42-timely-threat-intel</a></li>
+    <li>告知ポスト: @Unit42_Intel（2026-12-24） — <a href="https://x.com/unit42_intel/status/2135855726085968294">x.com/unit42_intel/status/2135855726085968294</a></li>
+  </ul>
+  <p class="note">確度について: 運用者の正体、被害規模、差し替えの理由は報告に記載がありません。プロキシ機能は自動解析の示唆で未検証です。</p>
+
+  <div class="footer">TTP Watch — Jawfish Lab.<br>
+  このサイトのレコードは AI（LLM）を使って生成・レビューし、人間が承認したものです。内容の正確性は保証しませんので、必ず一次情報で確認してください。詳しくは<a href="about.html">方法について</a>をご覧ください。</div>
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a9208190812d4511813a12aa4ed51229"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

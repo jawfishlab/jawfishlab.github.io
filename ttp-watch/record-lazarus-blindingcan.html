@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lazarus のほぼ全工程 — 新世代 BLINDINGCAN とサイドローディング拠点 | TTP Watch</title>
+<style>
+  body { font-family: "Optimistic AI VF", system-ui, sans-serif; margin: 0; background: #fff; color: #1c1e21; line-height: 1.7; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 64px; }
+  .site { font-size: 13px; color: #606770; border-bottom: 2px solid #1c1e21; padding-bottom: 8px; }
+  .site b { color: #1c1e21; }
+  h1 { font-size: 24px; line-height: 1.4; margin: 20px 0 8px; }
+  .meta { font-size: 13px; color: #606770; border-bottom: 1px solid #ddd; padding-bottom: 12px; }
+  nav { font-size: 13.5px; margin: 12px 0 24px; }
+  nav a { margin-right: 16px; }
+  .tag { display: inline-block; font-size: 12px; border: 1px solid #999; border-radius: 999px; padding: 1px 9px; margin: 2px 3px 2px 0; color: #333; }
+  .tag.status { border-color: #2e7d32; color: #2e7d32; background: #eef7ee; }
+  .tag.tactic { border-color: #5b7fa6; color: #2f4d6d; }
+  h2 { font-size: 17px; margin: 28px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .chain { border: 1px solid #ddd; padding: 12px 16px; font-size: 14px; background: #fafafa; }
+  .chain .arrow { color: #888; padding: 0 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid #e3e3e3; text-align: left; padding: 6px 8px; vertical-align: top; }
+  th { width: 180px; color: #606770; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; background: #f2f2f2; padding: 0 4px; border-radius: 3px; word-break: break-all; }
+  .note { font-size: 13px; color: #606770; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; font-size: 14.5px; }
+  a { color: #1a5fb4; }
+  .footer { margin-top: 40px; border-top: 1px solid #ddd; font-size: 12.5px; color: #888; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b>Jawfish Lab.</b> / TTP Watch</div>
+  <nav>
+    <a href="index.html">一覧</a>
+    <a href="matrix.html">ATT&amp;CK マトリックス</a>
+    <a href="reports.html">統合レポート</a>
+    <a href="about.html">方法について</a>
+  </nav>
+
+  <h1>Lazarus のほぼ全工程 — 新世代 BLINDINGCAN とサイドローディング拠点</h1>
+  <div class="meta">
+    報告: 2026-12-23　取り込み: 2026-12-26<br>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Gen Threat Labs</span>
+    <span class="tag">Lazarus</span>
+    <span class="tag">BLINDINGCAN</span>
+  </div>
+
+  <h2>手順の流れ</h2>
+  <div class="chain">
+    svchost.exe サービス内のステージャー <span class="arrow">→</span> C2 から新世代 BLINDINGCAN をメモリ内読み込み <span class="arrow">→</span> プロキシ DLL ローダー3拠点を配置 <span class="arrow">→</span> キーロガーとブラウザ鍵取得ツールを展開 <span class="arrow">→</span> ChromElevator でブラウザ秘密を窃取
+  </div>
+
+  <h2>要約</h2>
+  <p>日本の1台で観測された Lazarus の侵入で、初期アクセスを除くほぼ全工程が捕捉された。svchost.exe サービス内のステージャーが C2 から書き換えられた新世代 BLINDINGCAN をダウンロードしてメモリ内に読み込み、バックドアが署名済み Microsoft 実行ファイルと並ぶ3件のプロキシ DLL ローダー、キーロガー、ブラウザの App-Bound Encryption 鍵取得ツール、公開スティーラー ChromElevator を配置した。</p>
+
+  <h2>観測・推論・仮説</h2>
+  <table>
+    <tr><th>観測（一次情報）</th><td>
+      <ul>
+      <li>観測範囲: 2026年11月に日本の1台で、既に永続化済みの svchost.exe サービス（WmdmPmSp）内で未知コードが動き、続く2週間でサイドローディングローダー、キーロガー、ブラウザ資格情報ツールを次々と書き出した。メモリスキャンが各ファイルの作成コードを記録するため、各部品の役割を配置元に結び付けられる。初期アクセスだけが欠けており、最古の痕跡2026-11-09 より前。同じローダー族は日本の第2の機械（2026年12月）とフィリピンの機械（2026-09-02、最古の目撃）でも見つかった</li>
+      <li>ステージャー: バックドアの縮小版で4コマンドのみ。設定は Windows コードページ表を装う C_27098.NLS から C_27102.NLS のファイル群に保持し、C2 は coolinfo.online と directormanage.site の /main.php。セッションは X25519 鍵合意と ChaCha20 暗号化で、コマンドでモジュールを受け取り LZMA 伸長してリフレクティブに読み込む。LSA セキュリティパッケージとしてインストールされた場合は lsass.exe 内で起動するが、そこからは C2 に接続せず、WMI サービスホストへ DLL を読み込ませてネットワーク活動をサービスホスト側へ移す。スリープ中は30秒ごとにドライブ追加と新規ユーザーセッションを確認して早期起床する</li>
+      <li>新世代 BLINDINGCAN: 旧版とコードを共有せず、コマンド集合と応答形式だけを維持する全面書き換え。X25519、ChaCha20、LZMA、libcurl 転送、間接システムコール（38ラッパー、戻りアドレスがマルウェアを指さない形）を使う。35コマンドスロットでファイル・プロセス制御、注入、永続化、プラグイン hosting を担い、管理コマンド22では schtasks、netstat、whoami など28工具名のうち23件を内蔵実装して実ツールを起動せず偵察する。親プロセス偽装、他プロセスのファイルハンドル列挙と閉鎖（ブラウザ DB のロック解除）、ファイル転送時のランダムデータ追記によるハッシュ変更と大型化も持つ。永続化は未登録の netsvcs 名を選ぶサービス登録と、LSA セキュリティパッケージ登録の2方式で、永続化先には新しいキャンペーン識別子が割り当てられる</li>
+      <li>サイドローディング拠点3件: %LOCALAPPDATA% 配下の OpenAI、DnsCache、LINE フォルダーに署名済み Microsoft 実行ファイル（wkspbroker.exe、AppVShNotify.exe）と悪性システム DLL（wininet.dll、sspicli.dll）を並べ、DLL は正規ライブラリへ全エクスポートを転送しつつ別スレッドでペイロードファイルを復号して署名プロセス内で実行する。2件は ChaCha20、LINE の1件は静的リンク OpenSSL の AES-256-CBC。暗号化ペイロードファイル自体は回収されておらず、DnsCache 拠点では ChromElevator が動いていたことがメモリ捕捉で確認されたが、OpenAI と LINE のペイロードは不明</li>
+      <li>プラグインとツール: キーロガー兼クリップボードプラグイン3ビルド（侵入中に開発が進み、旧ビルドは平文文字列、新ビルドはバックドアと同じ文字列暗号化と間接システムコール表）。ブラウザの App-Bound Encryption 鍵をブラウザ自身の昇格サービス経由で取得する自作ツール対（1.exe と 1.dll、2026-11-16 配置）と、その4日前に使われた公開ツール ChromElevator v0.20.0 の2方式でブラウザ秘密を窃取した。2026-11-23 には PowerShell がウィンドウ列挙ヘルパーをその場でコンパイルした</li>
+      </ul>
+    </td></tr>
+    <tr><th>推論</th><td>
+      <ul>
+      <li>コマンドと出力形式を保ったまま暗号・転送・設定保存・回避だけを置き換えたのは、運用者側サーバーツールをそのまま使うための維持の形と読める（Gen の評価）</li>
+      <li>DnsCache 拠点のペイロードが ChromElevator だった可能性が高い（Gen の推定。メモリ捕捉の位置と時刻に基づく）</li>
+      </ul>
+    </td></tr>
+    <tr><th>仮説（未確認）</th><td>
+      <ul>
+      <li>初期アクセスと永続化の初回設置方法は観測範囲外で不明</li>
+      <li>OpenAI と LINE 拠点のペイロードは不明。被害組織の属性や実被害も報告に記載なし</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>ATT&amp;CK タグ（後付け・暫定）</h2>
+  <p class="note">報告に対応表はないため後付けで付けた。T1543.003 は netsvcs サービス永続化、T1547.005 は LSA セキュリティパッケージ、T1574.001 はプロキシ DLL サイドローディング、T1620 はリフレクティブ読み込み、T1056.001 はキーロガー、T1115 はクリップボード取得、T1555.003 はブラウザ資格情報窃取、T1005 と T1041 は収集ツールの性質からの推定（持ち出しの観測はない）に対応する。discovery tactic は内蔵管理コマンドによる偵察に対応し、個別 technique タグは付けていない</p>
+  <p>
+    <span class="tag tactic">Persistence</span><span class="tag tactic">Stealth</span><span class="tag tactic">Privilege Escalation</span><span class="tag tactic">Discovery</span><span class="tag tactic">Collection</span><span class="tag tactic">Command and Control</span><span class="tag tactic">Exfiltration</span>
+  </p>
+  <ul>
+    <li>T1543.003 Windows Service</li>
+    <li>T1547.005 Security Support Provider</li>
+    <li>T1574.001 Hijack Execution Flow: DLL</li>
+    <li>T1620 Reflective Code Loading</li>
+    <li>T1055 Process Injection</li>
+    <li>T1036 Masquerading</li>
+    <li>T1027 Obfuscated Files or Information</li>
+    <li>T1056.001 Keylogging</li>
+    <li>T1115 Clipboard Data</li>
+    <li>T1555.003 Credentials from Web Browsers</li>
+    <li>T1071.001 Web Protocols</li>
+    <li>T1105 Ingress Tool Transfer</li>
+    <li>T1005 Data from Local System</li>
+    <li>T1041 Exfiltration Over C2 Channel</li>
+  </ul>
+
+  <h2>検知</h2>
+  <table>
+    <tr><th>ソース記載</th><td>
+      <ul>
+      <li>Gen はローダーに基づく検知を作成し、日本の第2の機械とフィリピンの機械で同じローダー族を発見した（検知の具体条件は記事に記載なし）</li>
+      </ul>
+    </td></tr>
+    <tr><th>導いた観点（推論）</th><td>
+      <ul>
+      <li>未登録の netsvcs 名で動くサービス、System32 配下のコードページ表を装う設定ファイル、署名済み実行ファイルと並ぶシステム DLL の組み合わせが点検の軸になる（推論）</li>
+      <li>管理コマンドを内蔵実装するため、偵察がプロセス生成ログに現れない前提で、サービスプロセスのネットワーク活動を見る必要がある（推論）</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>裏付け</h2>
+  <p>一次情報は Gen Threat Labs 単独です。BLINDINGCAN 旧版は同社の2025年10月分析、ChromElevator は公開ツールです。</p><p>関連: DLL サイドローディングとしては <a href="record-suomirat.html">SUOMIRAT</a>、<a href="record-plugx-variant-japan.html">PlugX 亜種</a>、<a href="record-corpmdm-pavinloader-ggol.html">CorpMDM／PavinLoader</a> と同型です。日本標的としては <a href="record-kimsuky-japan.html">Kimsuky 対日キャンペーン</a>、PlugX 亜種と並びます。</p>
+
+  <h2>出典</h2>
+  <ul>
+    <li>一次情報: Gen Threat Labs「An almost complete Lazarus attack chain: new Sideloading, rewritten BLINDINGCAN, &amp; Plugins」（2026-12-23、Alexandru-Cristian Bardaș） — <a href="https://www.gendigital.com/blog/insights/research/lazarus-blindingcan-attack-chain">gendigital.com/blog/insights/research/lazarus-blindingcan-attack-chain</a></li>
+  </ul>
+  <p class="note">確度について: 初期アクセスと2拠点のペイロードは不明です。被害組織の属性や実被害も報告に記載がありません。</p>
+
+  <div class="footer">TTP Watch — Jawfish Lab.<br>
+  このサイトのレコードは AI（LLM）を使って生成・レビューし、人間が承認したものです。内容の正確性は保証しませんので、必ず一次情報で確認してください。詳しくは<a href="about.html">方法について</a>をご覧ください。</div>
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a9208190812d4511813a12aa4ed51229"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

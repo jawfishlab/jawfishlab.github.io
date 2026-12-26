@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>二重ローダー ClickFix — RemusStealer と Vidar 系の並行注入 | TTP Watch</title>
+<style>
+  body { font-family: "Optimistic AI VF", system-ui, sans-serif; margin: 0; background: #fff; color: #1c1e21; line-height: 1.7; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 64px; }
+  .site { font-size: 13px; color: #606770; border-bottom: 2px solid #1c1e21; padding-bottom: 8px; }
+  .site b { color: #1c1e21; }
+  h1 { font-size: 24px; line-height: 1.4; margin: 20px 0 8px; }
+  .meta { font-size: 13px; color: #606770; border-bottom: 1px solid #ddd; padding-bottom: 12px; }
+  nav { font-size: 13.5px; margin: 12px 0 24px; }
+  nav a { margin-right: 16px; }
+  .tag { display: inline-block; font-size: 12px; border: 1px solid #999; border-radius: 999px; padding: 1px 9px; margin: 2px 3px 2px 0; color: #333; }
+  .tag.status { border-color: #2e7d32; color: #2e7d32; background: #eef7ee; }
+  .tag.tactic { border-color: #5b7fa6; color: #2f4d6d; }
+  h2 { font-size: 17px; margin: 28px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .chain { border: 1px solid #ddd; padding: 12px 16px; font-size: 14px; background: #fafafa; }
+  .chain .arrow { color: #888; padding: 0 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid #e3e3e3; text-align: left; padding: 6px 8px; vertical-align: top; }
+  th { width: 180px; color: #606770; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; background: #f2f2f2; padding: 0 4px; border-radius: 3px; word-break: break-all; }
+  .note { font-size: 13px; color: #606770; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; font-size: 14.5px; }
+  a { color: #1a5fb4; }
+  .footer { margin-top: 40px; border-top: 1px solid #ddd; font-size: 12.5px; color: #888; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b>Jawfish Lab.</b> / TTP Watch</div>
+  <nav>
+    <a href="index.html">一覧</a>
+    <a href="matrix.html">ATT&amp;CK マトリックス</a>
+    <a href="reports.html">統合レポート</a>
+    <a href="about.html">方法について</a>
+  </nav>
+
+  <h1>二重ローダー ClickFix — RemusStealer と Vidar 系の並行注入</h1>
+  <div class="meta">
+    報告: 2026-12-23　取り込み: 2026-12-24<br>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Unit 42</span>
+    <span class="tag">ClickFix</span>
+    <span class="tag">RemusStealer</span>
+  </div>
+
+  <h2>手順の流れ</h2>
+  <div class="chain">
+    侵害サイトの ClickFix で PowerShell 貼り付け <span class="arrow">→</span> 1スクリプトから2ビルドの .NET ローダー <span class="arrow">→</span> 別々の Donut ペイロードを取得 <span class="arrow">→</span> 2つの Taskmgr.exe へ並行注入 <span class="arrow">→</span> RemusStealer と Vidar 系の両 C2 へ接続
+  </div>
+
+  <h2>要約</h2>
+  <p>侵害サイトの ClickFix で被害者に難読化 PowerShell を Windows の「ファイル名を指定して実行」に貼り付けさせ、1つのスクリプトから2ビルドの .NET ローダーをメモリ内実行して、それぞれ別の AES-256-CBC 暗号化 Donut ペイロードを取得し、2つの Taskmgr.exe プロセスへ並行注入する。一方は RemusStealer、他方は Vidar 系スティーラーの C2 に接続した。</p>
+
+  <h2>観測・推論・仮説</h2>
+  <table>
+    <tr><th>観測（一次情報）</th><td>
+      <ul>
+      <li>追跡期間は2026-11-24〜12-10。被害者は侵害サイトにアクセスし、難読化 PowerShell を Win+R に貼り付けた。リダイレクタは offshoreboards[.]com と zyklonpop[.]com で、初期（11-24〜25）は offshoreboards[.]com から cmd.exe／curl.exe で %TEMP%\sfasf.ps1 を配置する形、後期（11-30〜12-10）は両ドメインで符号化した irm クレードルへ移行した</li>
+      <li>二重実行チェーン（2026-11-30 観測）: explorer.exe が powershell -E を起動し、復号すると offshoreboards[.]com を irm で取得する形。子 PowerShell は 185.141.216[.]42 と、185.141.216[.]219 上の PowerShell ローダースクリプトを取得した。スクリプトは2ビルドの loader.exe を XOR 復号してメモリ内に展開し、Reflection.Assembly.Load で両方を実行した</li>
+      <li>ローダー1は /we/wev.enc を取得し、停止状態の Taskmgr.exe を起動して Donut シェルコードを注入。第1の Taskmgr.exe は ProcessInstrumentationCallback を消去（0に設定）し、wolf7[.]tattoo へ IPv6 の443番で接続した</li>
+      <li>ローダー2は /we/bkp/wev.enc を取得し、第2の Taskmgr.exe を起動して注入。第2の Taskmgr.exe は ntdll.dll の EtwEventWrite のパッチを試み、TS_&lt;8桁16進&gt; を書き込み、62.238.87[.]24:443 に接続した。C:\ProgramData 配下にランダムな16進名のステージングフォルダーも作成した</li>
+      <li>帰属の根拠: 公開脅威インテリジェンス（2026-12-19）が wolf7[.]tattoo を RemusStealer の C2 とし、公開の単一ローダー分析（2026-12-11）が 62.238.87[.]24:443 と TS_&lt;8桁16進&gt; を Vidar 系スティーラーに結び付けている。1スクリプトから2つの Donut インプラントを並行実行する形は、単一ローダーの公開報告を拡張するものと Unit 42 は位置づける</li>
+      </ul>
+    </td></tr>
+    <tr><th>推論</th><td>
+      <ul>
+      <li>2系統のスティーラーを並行させるのは、片方が遮断されても他方が残る冗長化、または収穫先の使い分けと読める（推論）</li>
+      <li>ProcessInstrumentationCallback 消去と EtwEventWrite パッチは、それぞれ EDR の監視と ETW テレメトリを弱める狙いと読める（推論）</li>
+      </ul>
+    </td></tr>
+    <tr><th>仮説（未確認）</th><td>
+      <ul>
+      <li>運用者の正体、被害規模、2系統の関係（同一運用者の併用か分業か）は報告に記載なし</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>ATT&amp;CK タグ（後付け・暫定）</h2>
+  <p class="note">報告に対応表はないため後付けで付けた。T1204.004 は ClickFix の貼り付け実行、T1620 は Reflection.Assembly.Load によるメモリ内読み込み、T1055 は Taskmgr.exe への注入、T1685 は ProcessInstrumentationCallback 消去と EtwEventWrite パッチ、T1005 と T1041 はスティーラーという分類からの推定（一次情報にデータ収集・持ち出しの観測はない）に対応する</p>
+  <p>
+    <span class="tag tactic">Initial Access</span><span class="tag tactic">Execution</span><span class="tag tactic">Stealth</span><span class="tag tactic">Defense Impairment</span><span class="tag tactic">Collection</span><span class="tag tactic">Command and Control</span><span class="tag tactic">Exfiltration</span>
+  </p>
+  <ul>
+    <li>T1204.004 User Execution: Malicious Copy and Paste</li>
+    <li>T1059.001 PowerShell</li>
+    <li>T1027 Obfuscated Files or Information</li>
+    <li>T1620 Reflective Code Loading</li>
+    <li>T1055 Process Injection</li>
+    <li>T1685 Disable or Modify Tools</li>
+    <li>T1071.001 Web Protocols</li>
+    <li>T1105 Ingress Tool Transfer</li>
+    <li>T1005 Data from Local System</li>
+    <li>T1041 Exfiltration Over C2 Channel</li>
+  </ul>
+
+  <h2>検知</h2>
+  <table>
+    <tr><th>ソース記載</th><td>
+      <ul>
+      <li>explorer.exe が符号化 irm クレードル付き PowerShell を起動し、RunMRU に Submit Request のパディングが残る形</li>
+      <li>powershell.exe が停止状態の Taskmgr.exe を起動し、リモート RWX 確保と CreateRemoteThread 注入を行う形</li>
+      <li>Taskmgr.exe が ProcessInstrumentationCallback を設定したり、EtwEventWrite をパッチしたり、TCP 443番の外向き通信を行う形</li>
+      <li>Taskmgr.exe が C:\ProgramData 配下にランダム16進名フォルダーを作り、HKCU 配下の Explorer キーに TS_&lt;8桁16進&gt; 値を書く形</li>
+      </ul>
+    </td></tr>
+    <tr><th>導いた観点（推論）</th><td>
+      <ul>
+      <li>Taskmgr.exe の通常の親プロセスと通信先からの逸脱は、単体でも強い異常信号になる（推論）</li>
+      <li>2系統並行のため、片方の C2 遮断で対処完了とみなさない点検が要る（推論）</li>
+      </ul>
+    </td></tr>
+  </table>
+
+  <h2>裏付け</h2>
+  <p>一次情報は Unit 42 単独です。C2 の帰属は公開脅威インテリジェンスと公開の単一ローダー分析に依拠しています。</p><p>関連: RemusStealer としては <a href="record-remusstealer-clickfix.html">Issue 返信型 ClickFix</a>、<a href="record-salatstealer-remus-swap.html">偽ソフトウェアリポジトリ群の SalatStealer→Remus 差し替え</a> と接続します。ClickFix 配布としては <a href="record-clickfix-evolution.html">ClickFix の進化</a>、<a href="record-suomirat.html">SUOMIRAT</a> とも同系統です。</p>
+
+  <h2>出典</h2>
+  <ul>
+    <li>一次情報: Unit 42 Timely Threat Intel「ClickFix Wave Uses Dual Reflective .NET Loaders to Inject Parallel Donut Payloads into Taskmgr.exe」（2026-12-23、Tomer Sharabi、Akash Labade、Andrea Dsilva） — <a href="https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-23-ClickFix-wave-uses-dual-loaders.txt">github.com/PaloAltoNetworks/Unit42-timely-threat-intel</a></li>
+    <li>告知ポスト: @Unit42_Intel（2026-12-24） — <a href="https://x.com/unit42_intel/status/2135873848562082252">x.com/unit42_intel/status/2135873848562082252</a></li>
+  </ul>
+  <p class="note">確度について: 運用者の正体、被害規模、2系統の関係は報告に記載がありません。</p>
+
+  <div class="footer">TTP Watch — Jawfish Lab.<br>
+  このサイトのレコードは AI（LLM）を使って生成・レビューし、人間が承認したものです。内容の正確性は保証しませんので、必ず一次情報で確認してください。詳しくは<a href="about.html">方法について</a>をご覧ください。</div>
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a9208190812d4511813a12aa4ed51229"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

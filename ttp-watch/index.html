@@ -38,6 +38,42 @@
   </nav>
 
   <div class="rec">
+    <div class="date">報告日 2026-12-23 / 取り込み 2026-12-26</div>
+    <div class="title"><a href="record-lazarus-blindingcan.html">Lazarus のほぼ全工程 — 新世代 BLINDINGCAN とサイドローディング拠点</a></div>
+    <div class="sum">日本の1台で初期アクセス以外ほぼ全工程が捕捉された Lazarus の侵入。svchost.exe サービス内のステージャーが新世代 BLINDINGCAN を読み込み、OpenAI・DnsCache・LINE を装うフォルダーへプロキシ DLL ローダーを配置し、キーロガー、App-Bound Encryption 鍵取得ツール、ChromElevator を展開した。</div>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Gen Threat Labs</span>
+    <span class="tag">Lazarus</span>
+    <span class="tag">BLINDINGCAN</span>
+    <span class="tag tactic">Persistence</span>
+    <span class="tag tactic">Collection</span>
+  </div>
+
+  <div class="rec">
+    <div class="date">報告日 2026-12-23 / 取り込み 2026-12-24</div>
+    <div class="title"><a href="record-salatstealer-remus-swap.html">偽ソフトウェアリポジトリ群 — 同一リリース URL の SalatStealer→Remus 差し替え</a></div>
+    <div class="sum">352件の偽ソフトウェアガイドページ、6件のリダイレクタ、13件のリリースリポジトリでインフォスティーラーを配布。同一リリース URL が約30時間差で SalatStealer 入りから Remus 入りへ中身を差し替え、おとりファイル9件は同一のまま Setup.exe だけが変わった。</div>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Unit 42</span>
+    <span class="tag">SalatStealer</span>
+    <span class="tag">Remus</span>
+    <span class="tag tactic">Initial Access</span>
+    <span class="tag tactic">Stealth</span>
+  </div>
+
+  <div class="rec">
+    <div class="date">報告日 2026-12-23 / 取り込み 2026-12-24</div>
+    <div class="title"><a href="record-clickfix-dual-loader.html">二重ローダー ClickFix — RemusStealer と Vidar 系の並行注入</a></div>
+    <div class="sum">貼り付けた PowerShell が2ビルドの .NET ローダーをメモリ内実行し、別々の Donut ペイロードを2つの Taskmgr.exe へ並行注入。一方は ProcessInstrumentationCallback を消去して RemusStealer の C2 へ、他方は EtwEventWrite のパッチを試みて Vidar 系の C2 へ接続した。</div>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Unit 42</span>
+    <span class="tag">ClickFix</span>
+    <span class="tag">RemusStealer</span>
+    <span class="tag tactic">Execution</span>
+    <span class="tag tactic">Stealth</span>
+  </div>
+
+  <div class="rec">
     <div class="date">報告日 2026-12-23 / 取り込み 2026-12-23</div>
     <div class="title"><a href="record-plugx-variant-japan.html">PlugX 亜種 — 日本のユーザーに感染、RDP ドライブリダイレクトで拡散</a></div>
     <div class="sum">実際に感染していた日本のユーザーが VirusTotal に上げた検体の解析で、マジック値が通常の GULP ではなく BYAM に変わった PlugX 亜種が確認された。McAfee 関連実行ファイルへの DLL サイドローディングからメモリ内実行し、RDP ドライブリダイレクト経由で接続してきたクライアント側へ拡散する。</div>
@@ -74,6 +110,18 @@
   </div>
 
   <div class="rec">
+    <div class="date">報告日 2026-12-22 / 取り込み 2026-12-24</div>
+    <div class="title"><a href="record-corpmdm-pavinloader-ggol.html">欧州貨物を狙う3経路キャンペーン — CorpMDM・PavinLoader・GGOL</a></div>
+    <div class="sum">欧州貨物・物流を狙う Android・Windows・Web の3経路キャンペーン。CorpMDM は通信事業者側に着信転送を設定するためアプリ削除後も音声 OTP やコールバック確認の傍受が残り、PavinLoader は改名 MSBuild と巨大 DLL でメモリ内実行、GGOL は MFA をリアルタイム中継する。</div>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Cyble</span>
+    <span class="tag">CorpMDM</span>
+    <span class="tag">PavinLoader</span>
+    <span class="tag tactic">Credential Access</span>
+    <span class="tag tactic">Stealth</span>
+  </div>
+
+  <div class="rec">
     <div class="date">報告日 2026-12-18 / 取り込み 2026-12-20</div>
     <div class="title"><a href="record-suomirat.html">SUOMIRAT — KongTuke の ClickFix で配布されるワーム機能付き Rust バックドア</a></div>
     <div class="sum">トラフィック配分システム KongTuke が ClickFix のおとりを表示し、署名済みバイナリ改名の vclreg.exe とローダ DLL を配置して Rust 製バックドアをメモリ内実行する。SMB 共有へ横展開するワーム、永続化フレームワーク、Node.js インプラント監視を持ち、C2 は DGA で解決する。</div>
@@ -83,6 +131,18 @@
     <span class="tag">ClickFix</span>
     <span class="tag tactic">Execution</span>
     <span class="tag tactic">Lateral Movement</span>
+  </div>
+
+  <div class="rec">
+    <div class="date">報告日 2026-12-18 / 取り込み 2026-12-24</div>
+    <div class="title"><a href="record-cryraster-crybound.html">CryRaster — SVG ロゴに隠した CryBound RAT インストーラーとステージング公開</a></div>
+    <div class="sum">新規 npm アカウントが、SVG ロゴのメタデータに暗号化インストーラーを隠すパッケージ、デコーダ、未公開ランチャーの3点に分けてマルウェアキットを公開。インストーラーは偽の Microsoft 署名を持つ Electron アプリで、サーバー駆動の復号を経て CryBound RAT を読み込む。</div>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">SafeDep</span>
+    <span class="tag">CryRaster</span>
+    <span class="tag">npm</span>
+    <span class="tag tactic">Initial Access</span>
+    <span class="tag tactic">Stealth</span>
   </div>
 
   <div class="rec">
