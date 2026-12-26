@@ -1,7 +1,8 @@
 {
   "schema_version": 1,
   "country_count": 9,
-  "regulator_count": 13,
+  "regulator_count": 16,
+  "request_form_url": "https://forms.gle/j2yNBcLK7qAiXa789",
   "countries": [
     {
       "country_code": "SG",
@@ -46,6 +47,18 @@
           "name_en": null,
           "url": "https://www.hkma.gov.hk/",
           "enabled": true
+        },
+        {
+          "abbreviation": "SFC",
+          "name_ja": "香港証券先物委員会",
+          "name": "Securities and Futures Commission",
+          "name_en": null,
+          "url": "https://www.sfc.hk/",
+          "enabled": true,
+          "notices": {
+            "copyright": "Copyright © Securities and Futures Commission",
+            "link": "You should pay careful attention to the Disclaimer on of the SFC's website when referring to information using this link."
+          }
         }
       ]
     },
@@ -60,7 +73,32 @@
           "name": "Financial Services Agency",
           "name_en": null,
           "url": "https://www.fsa.go.jp/",
-          "enabled": true
+          "enabled": true,
+          "notices": {
+            "credit": "出典：金融庁ウェブサイト"
+          }
+        },
+        {
+          "abbreviation": "PPC",
+          "name_ja": "個人情報保護委員会",
+          "name": "Personal Information Protection Commission",
+          "name_en": null,
+          "url": "https://www.ppc.go.jp/",
+          "enabled": true,
+          "notices": {
+            "credit": "出典：個人情報保護委員会ウェブサイト"
+          }
+        },
+        {
+          "abbreviation": "NCO",
+          "name_ja": "国家サイバー統括室",
+          "name": "National Cybersecurity Office",
+          "name_en": null,
+          "url": "https://www.cyber.go.jp/",
+          "enabled": true,
+          "notices": {
+            "credit": "出典：国家サイバー統括室ウェブサイト"
+          }
         }
       ]
     },

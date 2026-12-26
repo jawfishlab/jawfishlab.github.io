@@ -28,6 +28,7 @@
 
   var state = {
     items: [],
+    notices: {},
     generatedAt: null,
     sortKey: "date",
     sortDir: "desc",
@@ -50,6 +51,8 @@
     generated: document.getElementById("meta-generated"),
     checked: document.getElementById("meta-checked"),
     sources: document.getElementById("meta-sources"),
+    requestNote: document.getElementById("request-note"),
+    requestLink: document.getElementById("request-link"),
     sortButtons: document.querySelectorAll("th button[data-sort]")
   };
   var COLUMN_COUNT = document.querySelectorAll("#table thead th").length;
@@ -173,21 +176,49 @@
     });
   }
 
+  // Notices a regulator's website terms require next to its material (SFC:
+  // copyright, link; FSA / PPC / NCO: credit, the PDL1.0 source statement),
+  // from data.sources[].notices (config.yaml directory). Shown as written.
+  function noticesOf(item) {
+    var n = state.notices[item.source_id];
+    return n && (n.copyright || n.credit || n.link) ? n : null;
+  }
+
+  // The copyright / credit notices, in that order, each as written.
+  function attributionNodes(notices, tag) {
+    var nodes = [];
+    if (!notices) return nodes;
+    if (notices.copyright) nodes.push(make(tag, { className: "copyright-notice", lang: "en" }, notices.copyright));
+    if (notices.credit) nodes.push(make(tag, { className: "copyright-notice credit-notice", lang: "ja" }, notices.credit));
+    return nodes;
+  }
+
   function renderRow(item) {
     var tr = make("tr");
+    var notices = noticesOf(item);
+    var noticeId = notices && notices.link ? "link-notice-" + item.id : null;
 
     tr.appendChild(make("td", { className: "c-date" }, item.published_at || "日付不明"));
 
     var titleCell = make("td", { className: "c-title" });
     var link = make("a", { href: item.url, rel: "noopener", target: "_blank", lang: item.country_code === "JP" ? "ja" : "en" }, item.title);
+    if (noticeId) link.setAttribute("aria-describedby", noticeId);
     titleCell.appendChild(make("div", { className: "title" })).appendChild(link);
+    if (noticeId) {
+      // Hyperlink policy: right beside (below) the link to the regulator's site.
+      titleCell.appendChild(make("p", { className: "link-notice", id: noticeId, lang: "en" }, notices.link));
+    }
     if (item.summary_ja) {
       // summary_ja holds an extractive excerpt in the source language (English for
       // non-JP sources), so it is labelled as an excerpt, not a Japanese summary.
       var excerpt = make("p", { className: "summary" });
       excerpt.appendChild(make("span", { className: "excerpt-label" }, "原文抜粋"));
       excerpt.appendChild(make("span", { lang: item.country_code === "JP" ? "ja" : "en" }, item.summary_ja));
+      attributionNodes(notices, "span").forEach(function (node) { excerpt.appendChild(node); });
       titleCell.appendChild(excerpt);
+    } else {
+      // No excerpt: the copyright / credit notice still goes next to the source link.
+      attributionNodes(notices, "p").forEach(function (node) { titleCell.appendChild(node); });
     }
     tr.appendChild(titleCell);
 
@@ -203,7 +234,9 @@
     tr.appendChild(topics);
 
     var linkCell = make("td", { className: "c-link" });
-    linkCell.appendChild(make("a", { href: item.url, rel: "noopener", target: "_blank", "aria-label": "出典を開く: " + item.title }, "公式公表"));
+    var sourceLink = make("a", { href: item.url, rel: "noopener", target: "_blank", "aria-label": "出典を開く: " + item.title }, "公式公表");
+    if (noticeId) sourceLink.setAttribute("aria-describedby", noticeId);
+    linkCell.appendChild(sourceLink);
     tr.appendChild(linkCell);
     return tr;
   }
@@ -250,6 +283,9 @@
   }
 
   function init(data) {
+    (data.sources || []).forEach(function (s) {
+      if (s && s.notices && typeof s.notices === "object") state.notices[s.source_id] = s.notices;
+    });
     state.items = data.items.map(function (item) {
       item._search = searchText(item);
       item._ym = publishedYearMonth(item.published_at);
@@ -319,8 +355,9 @@
       el.checked.textContent = "—";
     });
 
-  // "収集対象" counts (enabled sources in config.yaml, via sources.json).
-  // Optional like status.json: on failure only the counts stay "—"; the link
+  // "収集対象" counts (enabled sources in config.yaml) and the request form URL
+  // (index.site.request_form_url), via sources.json. Optional like status.json:
+  // on failure the counts stay "—" and the request note stays hidden; the link
   // to the list page is static HTML.
   fetch(SOURCES_URL, { cache: "no-cache" })
     .then(function (res) {
@@ -330,6 +367,10 @@
     .then(function (dir) {
       var ok = dir && typeof dir.country_count === "number" && typeof dir.regulator_count === "number";
       el.sources.textContent = ok ? dir.country_count + "か国・地域／" + dir.regulator_count + "当局" : "—";
+      var formUrl = dir && dir.request_form_url;
+      var hasForm = typeof formUrl === "string" && /^https?:\/\//i.test(formUrl);
+      if (hasForm) el.requestLink.setAttribute("href", formUrl);
+      el.requestNote.hidden = !hasForm;
     })
     .catch(function () {
       el.sources.textContent = "—";

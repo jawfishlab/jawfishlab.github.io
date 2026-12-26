@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T07:27:56Z",
-  "item_count": 100,
-  "filtered_out_count": 255,
+  "generated_at": "2026-12-26T02:00:33Z",
+  "item_count": 130,
+  "filtered_out_count": 312,
   "sources": [
     {
       "source_id": "mas_sg",
@@ -19,11 +19,66 @@
       "listing_url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/"
     },
     {
+      "source_id": "sfc_hk_circulars",
+      "country_code": "HK",
+      "country_name": "Hong Kong",
+      "regulator": "SFC",
+      "listing_url": "https://www.sfc.hk/en/RSS-Feeds/Circulars",
+      "notices": {
+        "copyright": "Copyright © Securities and Futures Commission",
+        "link": "You should pay careful attention to the Disclaimer on of the SFC's website when referring to information using this link."
+      }
+    },
+    {
+      "source_id": "sfc_hk_press",
+      "country_code": "HK",
+      "country_name": "Hong Kong",
+      "regulator": "SFC",
+      "listing_url": "https://www.sfc.hk/en/RSS-Feeds/Press-releases",
+      "notices": {
+        "copyright": "Copyright © Securities and Futures Commission",
+        "link": "You should pay careful attention to the Disclaimer on of the SFC's website when referring to information using this link."
+      }
+    },
+    {
       "source_id": "fsa_jp",
       "country_code": "JP",
       "country_name": "Japan",
       "regulator": "FSA",
-      "listing_url": "https://www.fsa.go.jp/fsaNewsListAll_rss2.xml"
+      "listing_url": "https://www.fsa.go.jp/news/index.html",
+      "notices": {
+        "credit": "出典：金融庁ウェブサイト"
+      }
+    },
+    {
+      "source_id": "ppc_jp_press",
+      "country_code": "JP",
+      "country_name": "Japan",
+      "regulator": "PPC",
+      "listing_url": "https://www.ppc.go.jp/news/press/",
+      "notices": {
+        "credit": "出典：個人情報保護委員会ウェブサイト"
+      }
+    },
+    {
+      "source_id": "ppc_jp_alerts",
+      "country_code": "JP",
+      "country_name": "Japan",
+      "regulator": "PPC",
+      "listing_url": "https://www.ppc.go.jp/news/careful_information/",
+      "notices": {
+        "credit": "出典：個人情報保護委員会ウェブサイト"
+      }
+    },
+    {
+      "source_id": "nco_jp",
+      "country_code": "JP",
+      "country_name": "Japan",
+      "regulator": "NCO",
+      "listing_url": "https://www.cyber.go.jp/news/list/index.html",
+      "notices": {
+        "credit": "出典：国家サイバー統括室ウェブサイト"
+      }
     },
     {
       "source_id": "asic_au",
@@ -175,6 +230,30 @@
   ],
   "items": [
     {
+      "id": "nco_jp-c5d84f5f0e662460",
+      "source_id": "nco_jp",
+      "country_code": "JP",
+      "country_name": "Japan",
+      "regulator": "NCO",
+      "title": "サイバーセキュリティ戦略本部第８回会合を開催",
+      "title_ja": "サイバーセキュリティ戦略本部第８回会合を開催",
+      "url": "https://www.cyber.go.jp/pdf/council/cs/n08/08cs_press.pdf",
+      "published_at": "2026-12-25",
+      "collected_at": "2026-12-26T02:00:33Z",
+      "updated_at": "2026-12-26T02:00:33Z",
+      "topics": [
+        "cyber_security"
+      ],
+      "stage": "unknown",
+      "summary_ja": "サイバーセキュリティ戦略本部第８回会合を開催",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegulatoryUpdate",
+        "Domain: Banking"
+      ]
+    },
+    {
       "id": "csa_sg_press-a75e68eb94bb9aa9",
       "source_id": "csa_sg_press",
       "country_code": "SG",
@@ -226,6 +305,220 @@
       ]
     },
     {
+      "id": "sfc_hk_circulars-b17639f1d6b59cca",
+      "source_id": "sfc_hk_circulars",
+      "country_code": "HK",
+      "country_name": "Hong Kong",
+      "regulator": "SFC",
+      "title": "Circular on examination requirements for licensed individuals engaging in virtual asset-related activities",
+      "title_ja": null,
+      "url": "https://apps.sfc.hk/edistributionWeb/gateway/EN/circular/doc?refNo=26EC76",
+      "published_at": "2026-12-23",
+      "collected_at": "2026-12-26T02:00:33Z",
+      "updated_at": "2026-12-26T02:00:33Z",
+      "topics": [
+        "cyber_security"
+      ],
+      "stage": "guidance",
+      "summary_ja": "This circular sets out the Securities and Futures Commission’s (SFC) examination requirements for licensed individuals engaging in virtual asset (VA)-related activities. These requirements aim to raise standards among licensed corporations (LCs) and licensed VA trading platforms (collectively, SFC-…",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: CyberResilience",
+        "Category: Forensics",
+        "Domain: Banking",
+        "Category: RegReporting",
+        "Category: Supervision",
+        "Domain: Compliance",
+        "Category: AML",
+        "Category: FinancialCrime"
+      ]
+    },
+    {
+      "id": "nco_jp-1efed67e365ec045",
+      "source_id": "nco_jp",
+      "country_code": "JP",
+      "country_name": "Japan",
+      "regulator": "NCO",
+      "title": "サイバー対処能力強化に関する有識者会議（第1回）について",
+      "title_ja": "サイバー対処能力強化に関する有識者会議（第1回）について",
+      "url": "https://www.cyber.go.jp/council/cskyouka/index.html",
+      "published_at": "2026-12-22",
+      "collected_at": "2026-12-26T02:00:33Z",
+      "updated_at": "2026-12-26T02:00:33Z",
+      "topics": [
+        "cyber_security"
+      ],
+      "stage": "unknown",
+      "summary_ja": "サイバー対処能力強化に関する有識者会議（第1回）について",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegulatoryUpdate",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "fsa_jp-849c3ac44e29ddac",
+      "source_id": "fsa_jp",
+      "country_code": "JP",
+      "country_name": "Japan",
+      "regulator": "FSA",
+      "title": "SNS等で著名人になりすました広告による詐欺にご注意ください！",
+      "title_ja": "SNS等で著名人になりすました広告による詐欺にご注意ください！",
+      "url": "https://www.fsa.go.jp/receipt/toushisagi_koukoku/chuui.html",
+      "published_at": "2026-12-21",
+      "collected_at": "2026-12-26T02:00:33Z",
+      "updated_at": "2026-12-26T02:00:33Z",
+      "topics": [
+        "ai"
+      ],
+      "stage": "unknown",
+      "summary_ja": "SNSや動画共有サイトなどで、著名人の画像・映像・音声を無断で使った広告（なりすまし広告）が出回っており、この広告をきっかけとした投資詐欺などの被害が多く起きています。特に近年、生成AI（ディープフェイク）で本人そっくりに作られた映像や音声もあり、見た目だけで本物かどうかを判断することが難しくなっております。SNS等利用時には以下の事項に特にご注意いただきますようお願いいたします。 現在、政府では関係省庁連携のもと、政府広報等を通じて詐欺の具体的な手口や対策に関する周知を強化しております。より具体的な対策や、相談窓口等については下記関連ページをご覧ください。",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegulatoryUpdate",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "nco_jp-782d27b4403ccb2c",
+      "source_id": "nco_jp",
+      "country_code": "JP",
+      "country_name": "Japan",
+      "regulator": "NCO",
+      "title": "中小企業のサイバーセキュリティ能力強化に関するG7サイバーセキュリティ・ワーキンググループ共同声明が公表されました",
+      "title_ja": "中小企業のサイバーセキュリティ能力強化に関するG7サイバーセキュリティ・ワーキンググループ共同声明が公表されました",
+      "url": "https://www.cyber.go.jp/news/press_g7statement_smescybersecurity.html",
+      "published_at": "2026-12-21",
+      "collected_at": "2026-12-26T02:00:33Z",
+      "updated_at": "2026-12-26T02:00:33Z",
+      "topics": [
+        "cyber_security"
+      ],
+      "stage": "announcement",
+      "summary_ja": "12月15日（火曜日）、2026年のG7議長国であるフランス共和国の下、サイバーセキュリティ・ワーキンググループにおいて、「中小企業のサイバーセキュリティ能力の強化に関する声明」（以下「本共同声明」という。）が発出されました。とりまとめにあたっては内閣官房国家サイバー統括室が議論に参加し、本共同声明では、経済産業省及び独立行政法人情報処理推進機構で実施する、中小企業向けのサイバーセキュリティ対策支援の取組を紹介しています。",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: CyberResilience",
+        "Category: Forensics",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "sfc_hk_circulars-13ec0b40288c548f",
+      "source_id": "sfc_hk_circulars",
+      "country_code": "HK",
+      "country_name": "Hong Kong",
+      "regulator": "SFC",
+      "title": "Circular to licensed virtual asset service providers, associated entities and licensed corporations providing virtual asset dealing services Safeguarding client assets from unauthorised virtual asset withdrawals",
+      "title_ja": null,
+      "url": "https://apps.sfc.hk/edistributionWeb/gateway/EN/circular/intermediaries/supervision/doc?refNo=26EC88",
+      "published_at": "2026-12-21",
+      "collected_at": "2026-12-26T02:00:33Z",
+      "updated_at": "2026-12-26T02:00:33Z",
+      "topics": [
+        "cyber_security"
+      ],
+      "stage": "guidance",
+      "summary_ja": "A firm should offer virtual asset (VA) withdrawal services only if it can demonstrate that it safeguards the entire withdrawal process, including third-party arrangements, and can detect and stop unauthorised activity before client assets leave its control. This circular sets out the Securities and…",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: CyberResilience",
+        "Category: Forensics",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "sfc_hk_circulars-32295ea052086050",
+      "source_id": "sfc_hk_circulars",
+      "country_code": "HK",
+      "country_name": "Hong Kong",
+      "regulator": "SFC",
+      "title": "Circular to licensed corporations – Safeguarding internet trading systems, monitoring client transactions and responding to and reporting suspicious transactions",
+      "title_ja": null,
+      "url": "https://apps.sfc.hk/edistributionWeb/gateway/EN/circular/intermediaries/supervision/doc?refNo=26EC89",
+      "published_at": "2026-12-21",
+      "collected_at": "2026-12-26T02:00:33Z",
+      "updated_at": "2026-12-26T02:00:33Z",
+      "topics": [
+        "cyber_security"
+      ],
+      "stage": "guidance",
+      "summary_ja": "The Securities and Futures Commission (SFC) has recently received reports of suspected hacking of internet trading systems operated by licensed corporations (LCs). The suspected intrusions may have led to unauthorised trades in client accounts. This circular reminds LCs to safeguard their internet…",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: CyberResilience",
+        "Category: Forensics",
+        "Domain: Banking",
+        "Category: RegReporting",
+        "Category: Supervision",
+        "Domain: Compliance"
+      ]
+    },
+    {
+      "id": "sfc_hk_circulars-58f866b154b68fdc",
+      "source_id": "sfc_hk_circulars",
+      "country_code": "HK",
+      "country_name": "Hong Kong",
+      "regulator": "SFC",
+      "title": "Circular to intermediaries, SFC-licensed virtual asset service providers and associated entities – Reporting and notification of cybersecurity incidents",
+      "title_ja": null,
+      "url": "https://apps.sfc.hk/edistributionWeb/gateway/EN/circular/intermediaries/supervision/doc?refNo=26EC87",
+      "published_at": "2026-12-21",
+      "collected_at": "2026-12-26T02:00:33Z",
+      "updated_at": "2026-12-26T02:00:33Z",
+      "topics": [
+        "cyber_security"
+      ],
+      "stage": "guidance",
+      "summary_ja": "The Securities and Futures Commission (SFC) reminds all intermediaries, SFC-licensed virtual asset service providers and their associated entities (collectively, “licensed or registered firms”) to notify the SFC immediately upon identifying a reportable cybersecurity incident, whether actual or sus…",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: CyberResilience",
+        "Category: Forensics",
+        "Domain: Banking",
+        "Category: ThirdPartyRisk",
+        "Category: OperationalResilience",
+        "Category: RegReporting",
+        "Category: Supervision",
+        "Domain: Compliance"
+      ]
+    },
+    {
+      "id": "sfc_hk_press-c5598e440d9b51cd",
+      "source_id": "sfc_hk_press",
+      "country_code": "HK",
+      "country_name": "Hong Kong",
+      "regulator": "SFC",
+      "title": "SFC issues comprehensive guidance to strengthen cybersecurity resilience of financial industry",
+      "title_ja": null,
+      "url": "https://apps.sfc.hk/edistributionWeb/gateway/EN/news-and-announcements/news/doc?refNo=26PR217",
+      "published_at": "2026-12-21",
+      "collected_at": "2026-12-26T02:00:33Z",
+      "updated_at": "2026-12-26T02:00:33Z",
+      "topics": [
+        "cyber_security"
+      ],
+      "stage": "guidance",
+      "summary_ja": "The Securities and Futures Commission (SFC) today issued three circulars to provide clear and practical regulatory guidance to the industry on strengthening cybersecurity controls, enhancing incident response capabilities and safeguarding client assets and information.",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: CyberResilience",
+        "Category: Forensics",
+        "Domain: Banking",
+        "Category: RegReporting",
+        "Category: Supervision",
+        "Domain: Compliance"
+      ]
+    },
+    {
       "id": "apra_au_media-0d4622a95d644467",
       "source_id": "apra_au_media",
       "country_code": "AU",
@@ -247,6 +540,30 @@
       "legacy_labels": [
         "Category: CyberResilience",
         "Category: Forensics",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "nco_jp-7b0625fd57792587",
+      "source_id": "nco_jp",
+      "country_code": "JP",
+      "country_name": "Japan",
+      "regulator": "NCO",
+      "title": "2026年度 年末年始におけるセキュリティ対策について （IPAと同時公表）",
+      "title_ja": "2026年度 年末年始におけるセキュリティ対策について （IPAと同時公表）",
+      "url": "https://www.cyber.go.jp/pdf/press/261217_nenmatsunenshi.pdf",
+      "published_at": "2026-12-17",
+      "collected_at": "2026-12-26T02:00:33Z",
+      "updated_at": "2026-12-26T02:00:33Z",
+      "topics": [
+        "cyber_security"
+      ],
+      "stage": "announcement",
+      "summary_ja": "2026年度 年末年始におけるセキュリティ対策について （IPAと同時公表）",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegulatoryUpdate",
         "Domain: Banking"
       ]
     },
@@ -276,6 +593,84 @@
       ]
     },
     {
+      "id": "ppc_jp_press-e4d8578dbf8283ef",
+      "source_id": "ppc_jp_press",
+      "country_code": "JP",
+      "country_name": "Japan",
+      "regulator": "PPC",
+      "title": "パーク24株式会社及びタイムズモビリティ株式会社に対する個人情報の保護に関する法律に基づく行政上の対応について",
+      "title_ja": "パーク24株式会社及びタイムズモビリティ株式会社に対する個人情報の保護に関する法律に基づく行政上の対応について",
+      "url": "https://www.ppc.go.jp/news/press/2026/261216_houdou",
+      "published_at": "2026-12-16",
+      "collected_at": "2026-12-26T02:00:33Z",
+      "updated_at": "2026-12-26T02:00:33Z",
+      "topics": [
+        "privacy_data_protection"
+      ],
+      "stage": "unknown",
+      "summary_ja": "パーク24株式会社及びタイムズモビリティ株式会社に対する個人情報の保護に関する法律に基づく行政上の対応について",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegulatoryUpdate",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "nco_jp-2120199f81f98f68",
+      "source_id": "nco_jp",
+      "country_code": "JP",
+      "country_name": "Japan",
+      "regulator": "NCO",
+      "title": "OpenAIとのMoC締結について",
+      "title_ja": "OpenAIとのMoC締結について",
+      "url": "https://www.cyber.go.jp/pdf/press/MoC_between_NCO_and_OpenAI.pdf",
+      "published_at": "2026-12-15",
+      "collected_at": "2026-12-26T02:00:33Z",
+      "updated_at": "2026-12-26T02:00:33Z",
+      "topics": [
+        "cyber_security"
+      ],
+      "stage": "unknown",
+      "summary_ja": "OpenAIとのMoC締結について",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegulatoryUpdate",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "sfc_hk_circulars-d34679bc809d4309",
+      "source_id": "sfc_hk_circulars",
+      "country_code": "HK",
+      "country_name": "Hong Kong",
+      "regulator": "SFC",
+      "title": "Circular to licensed corporations, SFC-licensed virtual asset service providers and associated entities – Protection of client information and handling of data breaches",
+      "title_ja": null,
+      "url": "https://apps.sfc.hk/edistributionWeb/gateway/EN/circular/intermediaries/supervision/doc?refNo=26EC86",
+      "published_at": "2026-12-15",
+      "collected_at": "2026-12-26T02:00:33Z",
+      "updated_at": "2026-12-26T02:00:33Z",
+      "topics": [
+        "cyber_security",
+        "ai",
+        "privacy_data_protection"
+      ],
+      "stage": "guidance",
+      "summary_ja": "In light of the recent sharp rise in data breaches in Hong Kong, the Securities and Futures Commission (SFC) reminds licensed corporations, SFC-licensed virtual asset service providers and their associated entities (collectively referred to as “licensed firms”) to review and enhance their systems a…",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: CyberResilience",
+        "Category: Forensics",
+        "Domain: Banking",
+        "Category: RegReporting",
+        "Category: Supervision",
+        "Domain: Compliance"
+      ]
+    },
+    {
       "id": "csa_sg_press-c5a7f7cce7ef1d0d",
       "source_id": "csa_sg_press",
       "country_code": "SG",
@@ -297,6 +692,30 @@
       "legacy_labels": [
         "Category: CyberResilience",
         "Category: Forensics",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "fsa_jp-2609ff10c09fe47e",
+      "source_id": "fsa_jp",
+      "country_code": "JP",
+      "country_name": "Japan",
+      "regulator": "FSA",
+      "title": "インターネット取引サービスへの不正アクセス・不正取引にご注意ください",
+      "title_ja": "インターネット取引サービスへの不正アクセス・不正取引にご注意ください",
+      "url": "https://www.fsa.go.jp/ordinary/chuui/chuui_phishing.html",
+      "published_at": "2026-12-11",
+      "collected_at": "2026-12-26T02:00:33Z",
+      "updated_at": "2026-12-26T02:00:33Z",
+      "topics": [
+        "cyber_security"
+      ],
+      "stage": "unknown",
+      "summary_ja": "※１ 金融庁が現時点で各証券会社等から報告を受けた発生日ベースの数値（暫定値）であり、まだ判明していない不正アクセスや不正取引が存在する可能性があることに留意。 ※２ 売却金額及び買付金額は、不正アクセスが行われた口座（被害口座）内における不正取引の金額を合計したもの（同一口座内で不正取引が繰り返された場合、売買金額が累積）。",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegulatoryUpdate",
         "Domain: Banking"
       ]
     },
@@ -348,6 +767,31 @@
         "Category: RegReporting",
         "Category: Supervision",
         "Domain: Compliance"
+      ]
+    },
+    {
+      "id": "nco_jp-2acc562258e8dc11",
+      "source_id": "nco_jp",
+      "country_code": "JP",
+      "country_name": "Japan",
+      "regulator": "NCO",
+      "title": "「官民ハイレベルダイアログ」の開催について",
+      "title_ja": "「官民ハイレベルダイアログ」の開催について",
+      "url": "https://www.cyber.go.jp/news/cyber_dialogue2026.html",
+      "published_at": "2026-12-07",
+      "collected_at": "2026-12-26T02:00:33Z",
+      "updated_at": "2026-12-26T02:00:33Z",
+      "topics": [
+        "cyber_security"
+      ],
+      "stage": "unknown",
+      "summary_ja": "2026年12月2日（水）及び12月3日（木）の両日、国家サイバー統括室は、サイバーイニシアチブ東京2026（主催：日本経済新聞社・日経BP、共催：国家サイバー統括室）において、主催者である日本経済新聞社・日経BPとの共催セッション「官民ハイレベルダイアログ」を開催しました。",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: CyberResilience",
+        "Category: Forensics",
+        "Domain: Banking"
       ]
     },
     {
@@ -814,6 +1258,30 @@
       ]
     },
     {
+      "id": "ppc_jp_alerts-b55dca53ef63384f",
+      "source_id": "ppc_jp_alerts",
+      "country_code": "JP",
+      "country_name": "Japan",
+      "regulator": "PPC",
+      "title": "運転免許証等の顔写真付きの公的身分証明書の画像の消去について（注意喚起）",
+      "title_ja": "運転免許証等の顔写真付きの公的身分証明書の画像の消去について（注意喚起）",
+      "url": "https://www.ppc.go.jp/news/careful_information/261118_alert_idcard?ref=alertinf",
+      "published_at": "2026-11-18",
+      "collected_at": "2026-12-26T02:00:33Z",
+      "updated_at": "2026-12-26T02:00:33Z",
+      "topics": [
+        "privacy_data_protection"
+      ],
+      "stage": "unknown",
+      "summary_ja": "個人情報保護委員会（以下「当委員会」という。）は、運転免許証等の顔写真付きの公的身分証明書（以下「身分証明書」という。）の画像の消去について、注意喚起を行うこととしましたので、お知らせいたします。 また、当委員会は、国土交通省に対し、レンタカー事業者宛の別添の注意喚起文の周知及びレンタカー事業者における身分証明書画像の適切な消去に向けた必要な対応を依頼しました。",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegulatoryUpdate",
+        "Domain: Banking"
+      ]
+    },
+    {
       "id": "hkma_hk-0c924dc008e8cf06",
       "source_id": "hkma_hk",
       "country_code": "HK",
@@ -1025,6 +1493,79 @@
       ]
     },
     {
+      "id": "nco_jp-cd6115718dd87c40",
+      "source_id": "nco_jp",
+      "country_code": "JP",
+      "country_name": "Japan",
+      "regulator": "NCO",
+      "title": "政府情報システムのためのセキュリティ評価制度（ISMAP）運営委員会第43回会合を開催",
+      "title_ja": "政府情報システムのためのセキュリティ評価制度（ISMAP）運営委員会第43回会合を開催",
+      "url": "https://www.cyber.go.jp/policy/group/general/ismap/unei.html",
+      "published_at": "2026-11-10",
+      "collected_at": "2026-12-26T02:00:33Z",
+      "updated_at": "2026-12-26T02:00:33Z",
+      "topics": [
+        "cyber_security"
+      ],
+      "stage": "unknown",
+      "summary_ja": "政府情報システムにおけるクラウドサービスのセキュリティ評価制度の基本的枠組みについて（令和２年１月30日 サイバーセキュリティ戦略本部決定） 本制度の所管は国家サイバー統括室・デジタル庁・総務省・経済産業省とする。また本制度の最高意思決定機関として、有識者と所管省庁を構成員とした制度運営委員会を設置し、事務局を国家サイバー統括室に置く。",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegulatoryUpdate",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "nco_jp-770c37086c08ff0b",
+      "source_id": "nco_jp",
+      "country_code": "JP",
+      "country_name": "Japan",
+      "regulator": "NCO",
+      "title": "産業用冷凍・冷蔵設備およびコールドチェーン監視システムに関する注意喚起",
+      "title_ja": "産業用冷凍・冷蔵設備およびコールドチェーン監視システムに関する注意喚起",
+      "url": "https://www.cyber.go.jp/pdf/press/261109_taiou.pdf",
+      "published_at": "2026-11-09",
+      "collected_at": "2026-12-26T02:00:33Z",
+      "updated_at": "2026-12-26T02:00:33Z",
+      "topics": [
+        "cyber_security"
+      ],
+      "stage": "unknown",
+      "summary_ja": "産業用冷凍・冷蔵設備およびコールドチェーン監視システムに関する注意喚起",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegulatoryUpdate",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "nco_jp-fc64041f1d2f2004",
+      "source_id": "nco_jp",
+      "country_code": "JP",
+      "country_name": "Japan",
+      "regulator": "NCO",
+      "title": "個人情報の漏えい等につながる不正アクセスへの対策について",
+      "title_ja": "個人情報の漏えい等につながる不正アクセスへの対策について",
+      "url": "https://www.cyber.go.jp/pdf/press/261105_taiou.pdf",
+      "published_at": "2026-11-05",
+      "collected_at": "2026-12-26T02:00:33Z",
+      "updated_at": "2026-12-26T02:00:33Z",
+      "topics": [
+        "cyber_security",
+        "privacy_data_protection"
+      ],
+      "stage": "unknown",
+      "summary_ja": "個人情報の漏えい等につながる不正アクセスへの対策について",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegulatoryUpdate",
+        "Domain: Banking"
+      ]
+    },
+    {
       "id": "mas_sg-c64def112ff4c9da",
       "source_id": "mas_sg",
       "country_code": "SG",
@@ -1123,6 +1664,79 @@
       ]
     },
     {
+      "id": "nco_jp-b76b5f40dd4597dc",
+      "source_id": "nco_jp",
+      "country_code": "JP",
+      "country_name": "Japan",
+      "regulator": "NCO",
+      "title": "サイバーセキュリティに関する関係機関の相談窓口、各種発表や注意喚起等をまとめたサイバー対応特設サイトを公開しました。",
+      "title_ja": "サイバーセキュリティに関する関係機関の相談窓口、各種発表や注意喚起等をまとめたサイバー対応特設サイトを公開しました。",
+      "url": "https://www.cyber.go.jp/tokusetsu/contactpoint_advisory_hub/index.html",
+      "published_at": "2026-10-30",
+      "collected_at": "2026-12-26T02:00:33Z",
+      "updated_at": "2026-12-26T02:00:33Z",
+      "topics": [
+        "cyber_security",
+        "privacy_data_protection"
+      ],
+      "stage": "announcement",
+      "summary_ja": "不正アクセスによる情報漏えい等、サイバー攻撃による被害が、幅広い分野の事業者・団体等において相次いで発生しています。 関係省庁・機関では、サイバーセキュリティに関する相談窓口の設置とともに、関連する注意喚起、企業における対策や、漏えいした情報の悪用による被害防止に向けた対策の発信等を行っています。 本ページでは、関係機関の相談窓口や各種発表、主な注意喚起等の情報をまとめて掲載していますので、ご参考にしてください。 「サイバーセキュリティ緊急対策パッケージ」を決定しました。(2026年11月6日) サイバーセキュリティ緊急対策パッケージ（概要） 、 サイバーセキュリティ緊急対策パッケージ",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegulatoryUpdate",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "nco_jp-819284116b199b0a",
+      "source_id": "nco_jp",
+      "country_code": "JP",
+      "country_name": "Japan",
+      "regulator": "NCO",
+      "title": "第19回日ASEANサイバーセキュリティ政策会議（結果）",
+      "title_ja": "第19回日ASEANサイバーセキュリティ政策会議（結果）",
+      "url": "https://www.cyber.go.jp/pdf/press/19thAJCPM_ja.pdf",
+      "published_at": "2026-10-29",
+      "collected_at": "2026-12-26T02:00:33Z",
+      "updated_at": "2026-12-26T02:00:33Z",
+      "topics": [
+        "cyber_security"
+      ],
+      "stage": "unknown",
+      "summary_ja": "第19回日ASEANサイバーセキュリティ政策会議（結果）",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegulatoryUpdate",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "ppc_jp_press-3993138c30b09bba",
+      "source_id": "ppc_jp_press",
+      "country_code": "JP",
+      "country_name": "Japan",
+      "regulator": "PPC",
+      "title": "行政機関等の個人情報保護制度の在り方に関する研究会の開催について",
+      "title_ja": "行政機関等の個人情報保護制度の在り方に関する研究会の開催について",
+      "url": "https://www.ppc.go.jp/news/press/2026/261028_houdou",
+      "published_at": "2026-10-28",
+      "collected_at": "2026-12-26T02:00:33Z",
+      "updated_at": "2026-12-26T02:00:33Z",
+      "topics": [
+        "privacy_data_protection"
+      ],
+      "stage": "unknown",
+      "summary_ja": "行政機関等の個人情報保護制度の在り方に関する研究会の開催について",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegulatoryUpdate",
+        "Domain: Banking"
+      ]
+    },
+    {
       "id": "pdpc_sg_enforcement-324cfdf1d6c37132",
       "source_id": "pdpc_sg_enforcement",
       "country_code": "SG",
@@ -1213,6 +1827,30 @@
       ],
       "stage": "unknown",
       "summary_ja": "A financial penalty of $178,000 was imposed on Courts (Singapore) Pte Ltd for failing to put in place reasonable security arrangements to protect the personal data of its customers and employees in its possession or under its control.",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegulatoryUpdate",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "nco_jp-5612165ab37f7b03",
+      "source_id": "nco_jp",
+      "country_code": "JP",
+      "country_name": "Japan",
+      "regulator": "NCO",
+      "title": "飯田内閣サイバー官のシンガポール出張(結果)",
+      "title_ja": "飯田内閣サイバー官のシンガポール出張(結果)",
+      "url": "https://www.cyber.go.jp/pdf/press/After_SIN20261019.pdf",
+      "published_at": "2026-10-19",
+      "collected_at": "2026-12-26T02:00:33Z",
+      "updated_at": "2026-12-26T02:00:33Z",
+      "topics": [
+        "cyber_security"
+      ],
+      "stage": "unknown",
+      "summary_ja": "飯田内閣サイバー官のシンガポール出張(結果)",
       "summary_method": "extractive",
       "related_ids": [],
       "legacy_labels": [
@@ -1641,6 +2279,54 @@
       ]
     },
     {
+      "id": "nco_jp-23e892d6f0ff292f",
+      "source_id": "nco_jp",
+      "country_code": "JP",
+      "country_name": "Japan",
+      "regulator": "NCO",
+      "title": "不正アクセスによる漏えい等の事案を踏まえた対応について",
+      "title_ja": "不正アクセスによる漏えい等の事案を踏まえた対応について",
+      "url": "https://www.cyber.go.jp/pdf/press/taiou.pdf",
+      "published_at": "2026-10-09",
+      "collected_at": "2026-12-26T02:00:33Z",
+      "updated_at": "2026-12-26T02:00:33Z",
+      "topics": [
+        "cyber_security"
+      ],
+      "stage": "unknown",
+      "summary_ja": "不正アクセスによる漏えい等の事案を踏まえた対応について",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegulatoryUpdate",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "nco_jp-b726417c14b1bab7",
+      "source_id": "nco_jp",
+      "country_code": "JP",
+      "country_name": "Japan",
+      "regulator": "NCO",
+      "title": "中国政府関連のサイバー攻撃グループを支援する企業に関する国際アドバイザリーへの共同署名について",
+      "title_ja": "中国政府関連のサイバー攻撃グループを支援する企業に関する国際アドバイザリーへの共同署名について",
+      "url": "https://www.cyber.go.jp/pdf/press/20261009_press.pdf",
+      "published_at": "2026-10-09",
+      "collected_at": "2026-12-26T02:00:33Z",
+      "updated_at": "2026-12-26T02:00:33Z",
+      "topics": [
+        "cyber_security"
+      ],
+      "stage": "unknown",
+      "summary_ja": "中国政府関連のサイバー攻撃グループを支援する企業に関する国際アドバイザリーへの共同署名について",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegulatoryUpdate",
+        "Domain: Banking"
+      ]
+    },
+    {
       "id": "mas_sg-a300bd7eb922a2fb",
       "source_id": "mas_sg",
       "country_code": "SG",
@@ -1663,6 +2349,54 @@
         "Category: RegReporting",
         "Category: Supervision",
         "Domain: Compliance"
+      ]
+    },
+    {
+      "id": "ppc_jp_alerts-659c2d727d0ad632",
+      "source_id": "ppc_jp_alerts",
+      "country_code": "JP",
+      "country_name": "Japan",
+      "regulator": "PPC",
+      "title": "大規模な漏えい等事案を踏まえた対応について（注意喚起）",
+      "title_ja": "大規模な漏えい等事案を踏まえた対応について（注意喚起）",
+      "url": "https://www.ppc.go.jp/news/careful_information/261007_alert?ref=alertinf",
+      "published_at": "2026-10-07",
+      "collected_at": "2026-12-26T02:00:33Z",
+      "updated_at": "2026-12-26T02:00:33Z",
+      "topics": [
+        "privacy_data_protection"
+      ],
+      "stage": "unknown",
+      "summary_ja": "個人情報保護委員会は、大規模な漏えい等事案を踏まえた対応について、注意喚起を行うこととしましたので、お知らせいたします。",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegulatoryUpdate",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "nco_jp-763173efd2dfe584",
+      "source_id": "nco_jp",
+      "country_code": "JP",
+      "country_name": "Japan",
+      "regulator": "NCO",
+      "title": "サイバー対処能力強化法及び同整備法の施行について",
+      "title_ja": "サイバー対処能力強化法及び同整備法の施行について",
+      "url": "https://www.cyber.go.jp/pdf/press/houdou_20261001.pdf",
+      "published_at": "2026-10-01",
+      "collected_at": "2026-12-26T02:00:33Z",
+      "updated_at": "2026-12-26T02:00:33Z",
+      "topics": [
+        "cyber_security"
+      ],
+      "stage": "final_rule",
+      "summary_ja": "サイバー対処能力強化法及び同整備法の施行について",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegulatoryUpdate",
+        "Domain: Banking"
       ]
     },
     {
@@ -1873,6 +2607,78 @@
       "legacy_labels": [
         "Category: CyberResilience",
         "Category: Forensics",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "ppc_jp_alerts-9830e4eb867fc863",
+      "source_id": "ppc_jp_alerts",
+      "country_code": "JP",
+      "country_name": "Japan",
+      "regulator": "PPC",
+      "title": "KＤＤＩ株式会社及びインターネットサービスプロバイダに対する個人情報の保護に関する法律に基づく行政上の対応並びにメールサービス利用者に対する注意喚起について",
+      "title_ja": "KＤＤＩ株式会社及びインターネットサービスプロバイダに対する個人情報の保護に関する法律に基づく行政上の対応並びにメールサービス利用者に対する注意喚起について",
+      "url": "https://www.ppc.go.jp/news/careful_information/260819_mailservice?ref=alertinf",
+      "published_at": "2026-08-19",
+      "collected_at": "2026-12-26T02:00:33Z",
+      "updated_at": "2026-12-26T02:00:33Z",
+      "topics": [
+        "privacy_data_protection"
+      ],
+      "stage": "unknown",
+      "summary_ja": "個人情報保護委員会は、「ＫＤＤＩ株式会社及びインターネットサービスプロバイダに対する個人情報の保護に関する法律に基づく行政上の対応並びにメールサービス利用者に対する注意喚起について」を行うこととしましたので、お知らせいたします。",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegulatoryUpdate",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "ppc_jp_alerts-d583564adaa75b95",
+      "source_id": "ppc_jp_alerts",
+      "country_code": "JP",
+      "country_name": "Japan",
+      "regulator": "PPC",
+      "title": "レセプトデータ等の保有個人情報の利活用に関する注意喚起（行政機関等匿名加工情報の利用・提供について）",
+      "title_ja": "レセプトデータ等の保有個人情報の利活用に関する注意喚起（行政機関等匿名加工情報の利用・提供について）",
+      "url": "https://www.ppc.go.jp/news/careful_information/260819_alert_receipt?ref=alertinf",
+      "published_at": "2026-08-19",
+      "collected_at": "2026-12-26T02:00:33Z",
+      "updated_at": "2026-12-26T02:00:33Z",
+      "topics": [
+        "privacy_data_protection"
+      ],
+      "stage": "unknown",
+      "summary_ja": "個人情報保護委員会は、「レセプトデータ等の保有個人情報の利活用に関する注意喚起（行政機関等匿名加工情報の利用・提供について）」を行うこととしましたので、お知らせいたします。",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegulatoryUpdate",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "ppc_jp_alerts-e7a7cabf04eec9fd",
+      "source_id": "ppc_jp_alerts",
+      "country_code": "JP",
+      "country_name": "Japan",
+      "regulator": "PPC",
+      "title": "オプトアウト届出事業者に対する実態調査を踏まえた個人情報の適正な取扱いについて（オプトアウト届出事業者のみなさまへ）（令和７年度調査実施）",
+      "title_ja": "オプトアウト届出事業者に対する実態調査を踏まえた個人情報の適正な取扱いについて（オプトアウト届出事業者のみなさまへ）（令和７年度調査実施）",
+      "url": "https://www.ppc.go.jp/news/careful_information/260819_chuuikanki_opt?ref=alertinf",
+      "published_at": "2026-08-19",
+      "collected_at": "2026-12-26T02:00:33Z",
+      "updated_at": "2026-12-26T02:00:33Z",
+      "topics": [
+        "privacy_data_protection"
+      ],
+      "stage": "unknown",
+      "summary_ja": "今般、個人情報の保護に関する法律（平成15年法律第57号。以下「法」という。）第27条第２項に基づく届出を行った事業者（以下「オプトアウト届出事業者」という。）を対象に、任意の実態調査を行いました。 オプトアウト届出事業者のみなさまにおいては、法に則り、個人情報を適正に取り扱っていただく必要があることから、調査結果を踏まえ、下記のとおり注意喚起しますので、御留意ください。",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: RegulatoryUpdate",
         "Domain: Banking"
       ]
     },

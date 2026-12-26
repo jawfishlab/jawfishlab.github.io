@@ -5,7 +5,17 @@
     <link>https://jawfishlab.com/reg-watch/</link>
     <description>APACの金融規制当局および関連政府機関による公式公表のうち、サイバーセキュリティ／AI／個人情報保護に関するものの一覧</description>
     <language>ja</language>
-    <lastBuildDate>Thu, 24 Dec 2026 07:27:56 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 02:00:33 GMT</lastBuildDate>
+    <item>
+      <title>[JP/NCO] サイバーセキュリティ戦略本部第８回会合を開催</title>
+      <link>https://www.cyber.go.jp/pdf/council/cs/n08/08cs_press.pdf</link>
+      <guid isPermaLink="false">nco_jp-c5d84f5f0e662460</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <description>サイバーセキュリティ戦略本部第８回会合を開催
+
+出典：国家サイバー統括室ウェブサイト</description>
+      <category>cyber_security</category>
+    </item>
     <item>
       <title>[SG/CSA] Open Letter from the Commissioner of Cybersecurity to Leaders of Organisations in Singapore on the Cyber Threat</title>
       <link>https://www.csa.gov.sg/news-events/press-releases/open-letter-from-the-commissioner-of-cybersecurity-to-leaders-of-organisations-in-singapore-on-the-cyber-threat</link>
@@ -24,11 +34,111 @@
       <category>cyber_security</category>
     </item>
     <item>
+      <title>[HK/SFC] Circular on examination requirements for licensed individuals engaging in virtual asset-related activities</title>
+      <link>https://apps.sfc.hk/edistributionWeb/gateway/EN/circular/doc?refNo=26EC76</link>
+      <guid isPermaLink="false">sfc_hk_circulars-b17639f1d6b59cca</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <description>This circular sets out the Securities and Futures Commission’s (SFC) examination requirements for licensed individuals engaging in virtual asset (VA)-related activities. These requirements aim to raise standards among licensed corporations (LCs) and licensed VA trading platforms (collectively, SFC-…
+
+Copyright © Securities and Futures Commission
+
+You should pay careful attention to the Disclaimer on of the SFC's website when referring to information using this link.</description>
+      <category>cyber_security</category>
+    </item>
+    <item>
+      <title>[JP/NCO] サイバー対処能力強化に関する有識者会議（第1回）について</title>
+      <link>https://www.cyber.go.jp/council/cskyouka/index.html</link>
+      <guid isPermaLink="false">nco_jp-1efed67e365ec045</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+      <description>サイバー対処能力強化に関する有識者会議（第1回）について
+
+出典：国家サイバー統括室ウェブサイト</description>
+      <category>cyber_security</category>
+    </item>
+    <item>
+      <title>[JP/FSA] SNS等で著名人になりすました広告による詐欺にご注意ください！</title>
+      <link>https://www.fsa.go.jp/receipt/toushisagi_koukoku/chuui.html</link>
+      <guid isPermaLink="false">fsa_jp-849c3ac44e29ddac</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+      <description>SNSや動画共有サイトなどで、著名人の画像・映像・音声を無断で使った広告（なりすまし広告）が出回っており、この広告をきっかけとした投資詐欺などの被害が多く起きています。特に近年、生成AI（ディープフェイク）で本人そっくりに作られた映像や音声もあり、見た目だけで本物かどうかを判断することが難しくなっております。SNS等利用時には以下の事項に特にご注意いただきますようお願いいたします。 現在、政府では関係省庁連携のもと、政府広報等を通じて詐欺の具体的な手口や対策に関する周知を強化しております。より具体的な対策や、相談窓口等については下記関連ページをご覧ください。
+
+出典：金融庁ウェブサイト</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>[JP/NCO] 中小企業のサイバーセキュリティ能力強化に関するG7サイバーセキュリティ・ワーキンググループ共同声明が公表されました</title>
+      <link>https://www.cyber.go.jp/news/press_g7statement_smescybersecurity.html</link>
+      <guid isPermaLink="false">nco_jp-782d27b4403ccb2c</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+      <description>12月15日（火曜日）、2026年のG7議長国であるフランス共和国の下、サイバーセキュリティ・ワーキンググループにおいて、「中小企業のサイバーセキュリティ能力の強化に関する声明」（以下「本共同声明」という。）が発出されました。とりまとめにあたっては内閣官房国家サイバー統括室が議論に参加し、本共同声明では、経済産業省及び独立行政法人情報処理推進機構で実施する、中小企業向けのサイバーセキュリティ対策支援の取組を紹介しています。
+
+出典：国家サイバー統括室ウェブサイト</description>
+      <category>cyber_security</category>
+    </item>
+    <item>
+      <title>[HK/SFC] Circular to licensed virtual asset service providers, associated entities and licensed corporations providing virtual asset dealing services Safeguarding client assets from unauthorised virtual asset withdrawals</title>
+      <link>https://apps.sfc.hk/edistributionWeb/gateway/EN/circular/intermediaries/supervision/doc?refNo=26EC88</link>
+      <guid isPermaLink="false">sfc_hk_circulars-13ec0b40288c548f</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+      <description>A firm should offer virtual asset (VA) withdrawal services only if it can demonstrate that it safeguards the entire withdrawal process, including third-party arrangements, and can detect and stop unauthorised activity before client assets leave its control. This circular sets out the Securities and…
+
+Copyright © Securities and Futures Commission
+
+You should pay careful attention to the Disclaimer on of the SFC's website when referring to information using this link.</description>
+      <category>cyber_security</category>
+    </item>
+    <item>
+      <title>[HK/SFC] Circular to licensed corporations – Safeguarding internet trading systems, monitoring client transactions and responding to and reporting suspicious transactions</title>
+      <link>https://apps.sfc.hk/edistributionWeb/gateway/EN/circular/intermediaries/supervision/doc?refNo=26EC89</link>
+      <guid isPermaLink="false">sfc_hk_circulars-32295ea052086050</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+      <description>The Securities and Futures Commission (SFC) has recently received reports of suspected hacking of internet trading systems operated by licensed corporations (LCs). The suspected intrusions may have led to unauthorised trades in client accounts. This circular reminds LCs to safeguard their internet…
+
+Copyright © Securities and Futures Commission
+
+You should pay careful attention to the Disclaimer on of the SFC's website when referring to information using this link.</description>
+      <category>cyber_security</category>
+    </item>
+    <item>
+      <title>[HK/SFC] Circular to intermediaries, SFC-licensed virtual asset service providers and associated entities – Reporting and notification of cybersecurity incidents</title>
+      <link>https://apps.sfc.hk/edistributionWeb/gateway/EN/circular/intermediaries/supervision/doc?refNo=26EC87</link>
+      <guid isPermaLink="false">sfc_hk_circulars-58f866b154b68fdc</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+      <description>The Securities and Futures Commission (SFC) reminds all intermediaries, SFC-licensed virtual asset service providers and their associated entities (collectively, “licensed or registered firms”) to notify the SFC immediately upon identifying a reportable cybersecurity incident, whether actual or sus…
+
+Copyright © Securities and Futures Commission
+
+You should pay careful attention to the Disclaimer on of the SFC's website when referring to information using this link.</description>
+      <category>cyber_security</category>
+    </item>
+    <item>
+      <title>[HK/SFC] SFC issues comprehensive guidance to strengthen cybersecurity resilience of financial industry</title>
+      <link>https://apps.sfc.hk/edistributionWeb/gateway/EN/news-and-announcements/news/doc?refNo=26PR217</link>
+      <guid isPermaLink="false">sfc_hk_press-c5598e440d9b51cd</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+      <description>The Securities and Futures Commission (SFC) today issued three circulars to provide clear and practical regulatory guidance to the industry on strengthening cybersecurity controls, enhancing incident response capabilities and safeguarding client assets and information.
+
+Copyright © Securities and Futures Commission
+
+You should pay careful attention to the Disclaimer on of the SFC's website when referring to information using this link.</description>
+      <category>cyber_security</category>
+    </item>
+    <item>
       <title>[AU/APRA] Australia's banking system remains resilient in APRA's most severe bank stress test</title>
       <link>https://www.apra.gov.au/news-and-publications/australias-banking-system-remains-resilient-apras-most-severe-bank-stress</link>
       <guid isPermaLink="false">apra_au_media-0d4622a95d644467</guid>
       <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
       <description>The Australian Prudential Regulation Authority (APRA) has published the findings of its 2026 Bank Stress Test, an exercise conducted jointly with the Reserve Bank of New Zealand - Te Pūtea Matua (RBNZ) as part of ongoing trans-Tasman cooperation to support financial stability.</description>
+      <category>cyber_security</category>
+    </item>
+    <item>
+      <title>[JP/NCO] 2026年度 年末年始におけるセキュリティ対策について （IPAと同時公表）</title>
+      <link>https://www.cyber.go.jp/pdf/press/261217_nenmatsunenshi.pdf</link>
+      <guid isPermaLink="false">nco_jp-7b0625fd57792587</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description>2026年度 年末年始におけるセキュリティ対策について （IPAと同時公表）
+
+出典：国家サイバー統括室ウェブサイト</description>
       <category>cyber_security</category>
     </item>
     <item>
@@ -40,11 +150,55 @@
       <category>cyber_security</category>
     </item>
     <item>
+      <title>[JP/PPC] パーク24株式会社及びタイムズモビリティ株式会社に対する個人情報の保護に関する法律に基づく行政上の対応について</title>
+      <link>https://www.ppc.go.jp/news/press/2026/261216_houdou</link>
+      <guid isPermaLink="false">ppc_jp_press-e4d8578dbf8283ef</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+      <description>パーク24株式会社及びタイムズモビリティ株式会社に対する個人情報の保護に関する法律に基づく行政上の対応について
+
+出典：個人情報保護委員会ウェブサイト</description>
+      <category>privacy_data_protection</category>
+    </item>
+    <item>
+      <title>[JP/NCO] OpenAIとのMoC締結について</title>
+      <link>https://www.cyber.go.jp/pdf/press/MoC_between_NCO_and_OpenAI.pdf</link>
+      <guid isPermaLink="false">nco_jp-2120199f81f98f68</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>OpenAIとのMoC締結について
+
+出典：国家サイバー統括室ウェブサイト</description>
+      <category>cyber_security</category>
+    </item>
+    <item>
+      <title>[HK/SFC] Circular to licensed corporations, SFC-licensed virtual asset service providers and associated entities – Protection of client information and handling of data breaches</title>
+      <link>https://apps.sfc.hk/edistributionWeb/gateway/EN/circular/intermediaries/supervision/doc?refNo=26EC86</link>
+      <guid isPermaLink="false">sfc_hk_circulars-d34679bc809d4309</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>In light of the recent sharp rise in data breaches in Hong Kong, the Securities and Futures Commission (SFC) reminds licensed corporations, SFC-licensed virtual asset service providers and their associated entities (collectively referred to as “licensed firms”) to review and enhance their systems a…
+
+Copyright © Securities and Futures Commission
+
+You should pay careful attention to the Disclaimer on of the SFC's website when referring to information using this link.</description>
+      <category>cyber_security</category>
+      <category>ai</category>
+      <category>privacy_data_protection</category>
+    </item>
+    <item>
       <title>[SG/CSA] CSA Signs a Memorandum of Understanding with the Singapore Institute of Technology to Contribute to the Development of Punggol Digital District as a Cybersecurity Hub</title>
       <link>https://www.csa.gov.sg/news-events/press-releases/csa-signs-a-memorandum-of-understanding-with-the-singapore-institute-of-technology-to-contribute-to-the-development-of-punggol-digital-district-as-a-cybersecurity-hub</link>
       <guid isPermaLink="false">csa_sg_press-c5a7f7cce7ef1d0d</guid>
       <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
       <description>[12 December 2026] The Cyber Security Agency of Singapore (CSA) has inked a Memorandum of Understanding (MOU) with the Singapore Institute of Technology (SIT) to strengthen Singapore’s cybersecurity workforce and contribute to the country’s cybersecurity capability development. Ms Jasmin Lau, Senio…</description>
+      <category>cyber_security</category>
+    </item>
+    <item>
+      <title>[JP/FSA] インターネット取引サービスへの不正アクセス・不正取引にご注意ください</title>
+      <link>https://www.fsa.go.jp/ordinary/chuui/chuui_phishing.html</link>
+      <guid isPermaLink="false">fsa_jp-2609ff10c09fe47e</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+      <description>※１ 金融庁が現時点で各証券会社等から報告を受けた発生日ベースの数値（暫定値）であり、まだ判明していない不正アクセスや不正取引が存在する可能性があることに留意。 ※２ 売却金額及び買付金額は、不正アクセスが行われた口座（被害口座）内における不正取引の金額を合計したもの（同一口座内で不正取引が繰り返された場合、売買金額が累積）。
+
+出典：金融庁ウェブサイト</description>
       <category>cyber_security</category>
     </item>
     <item>
@@ -62,6 +216,16 @@
       <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
       <description>The Reserve Bank of India (RBI) had set up a Committee to develop a Framework for Responsible and Ethical Enablement of Artificial Intelligence (FREE-AI) in the Financial Sector on December 26, 2024 . The Committee, after extensive deliberations with various stakeholders, submitted its report on Au…</description>
       <category>ai</category>
+    </item>
+    <item>
+      <title>[JP/NCO] 「官民ハイレベルダイアログ」の開催について</title>
+      <link>https://www.cyber.go.jp/news/cyber_dialogue2026.html</link>
+      <guid isPermaLink="false">nco_jp-2acc562258e8dc11</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+      <description>2026年12月2日（水）及び12月3日（木）の両日、国家サイバー統括室は、サイバーイニシアチブ東京2026（主催：日本経済新聞社・日経BP、共催：国家サイバー統括室）において、主催者である日本経済新聞社・日経BPとの共催セッション「官民ハイレベルダイアログ」を開催しました。
+
+出典：国家サイバー統括室ウェブサイト</description>
+      <category>cyber_security</category>
     </item>
     <item>
       <title>[AU/APRA] APRA and ASIC host Superannuation CEO Roundtables – October 2026</title>
@@ -211,6 +375,16 @@
       <category>ai</category>
     </item>
     <item>
+      <title>[JP/PPC] 運転免許証等の顔写真付きの公的身分証明書の画像の消去について（注意喚起）</title>
+      <link>https://www.ppc.go.jp/news/careful_information/261118_alert_idcard?ref=alertinf</link>
+      <guid isPermaLink="false">ppc_jp_alerts-b55dca53ef63384f</guid>
+      <pubDate>Wed, 18 Nov 2026 00:00:00 GMT</pubDate>
+      <description>個人情報保護委員会（以下「当委員会」という。）は、運転免許証等の顔写真付きの公的身分証明書（以下「身分証明書」という。）の画像の消去について、注意喚起を行うこととしましたので、お知らせいたします。 また、当委員会は、国土交通省に対し、レンタカー事業者宛の別添の注意喚起文の周知及びレンタカー事業者における身分証明書画像の適切な消去に向けた必要な対応を依頼しました。
+
+出典：個人情報保護委員会ウェブサイト</description>
+      <category>privacy_data_protection</category>
+    </item>
+    <item>
       <title>[HK/HKMA] Report on “From Assistance to Autonomy: A.I. Adoption, Governance, and Compliance in Hong Kong’s Financial Services Industry”</title>
       <link>https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/11/20261117-3</link>
       <guid isPermaLink="false">hkma_hk-0c924dc008e8cf06</guid>
@@ -279,141 +453,13 @@
       <category>ai</category>
     </item>
     <item>
-      <title>[SG/MAS] Future of Finance Institute Commences Operations, Starting with AI in Finance</title>
-      <link>https://www.mas.gov.sg/news/media-releases/2026/future-of-finance-institute-commences-operations-starting-with-ai-in-finance</link>
-      <guid isPermaLink="false">mas_sg-c64def112ff4c9da</guid>
-      <pubDate>Tue, 03 Nov 2026 00:00:00 GMT</pubDate>
-      <description>MAS announced that the Future of Finance Institute (FFI) has commenced operations, following the June 2026 announcement of its establishment. FFI aims to accelerate the adoption of new financial technologies and catalyse innovation in the financial sector.</description>
-      <category>ai</category>
-    </item>
-    <item>
-      <title>[HK/HKMA] HKMA and HKUST launch PQC Toolkit to support banks’ quantum preparedness</title>
-      <link>https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/11/20261102-6</link>
-      <guid isPermaLink="false">hkma_hk-2eb2fb80aa7f7120</guid>
-      <pubDate>Mon, 02 Nov 2026 00:00:00 GMT</pubDate>
-      <description>The Hong Kong Monetary Authority (HKMA) and The Hong Kong University of Science and Technology (HKUST) today (2 November) launched the Post-Quantum Cryptography (PQC) Toolkit (Toolkit), with support from industry participants. The Toolkit sets out a structured and comprehensive framework to guide b…</description>
-      <category>cyber_security</category>
-    </item>
-    <item>
-      <title>[HK/HKMA] Hong Kong FinTech Week 2026</title>
-      <link>https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/11/20261102-3</link>
-      <guid isPermaLink="false">hkma_hk-333c4e876a495537</guid>
-      <pubDate>Mon, 02 Nov 2026 00:00:00 GMT</pubDate>
-      <description>The Hong Kong Monetary Authority (HKMA) today (2 November) co-organised the Hong Kong FinTech Week 2026 with Invest Hong Kong. The 11 th edition of this flagship fintech event has brought together participants worldwide to exchange insights, showcase innovation, and foster strategic business partne…</description>
-      <category>ai</category>
-    </item>
-    <item>
-      <title>[HK/HKMA] HKMA launches Project SAGE and establishes Expert Group for agentic finance</title>
-      <link>https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/11/20261102-4</link>
-      <guid isPermaLink="false">hkma_hk-67b7bf21e5d8ada9</guid>
-      <pubDate>Mon, 02 Nov 2026 00:00:00 GMT</pubDate>
-      <description>The Hong Kong Monetary Authority (HKMA) announced today (2 November) the launch of Project SAGE to support the responsible development and adoption of agentic finance in Hong Kong.</description>
-      <category>ai</category>
-    </item>
-    <item>
-      <title>[SG/PDPC] Voluntary Undertaking by X Star Financial Services Pte Ltd</title>
-      <link>https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-x-star-financial-services-pte-ltd</link>
-      <guid isPermaLink="false">pdpc_sg_enforcement-324cfdf1d6c37132</guid>
-      <pubDate>Mon, 26 Oct 2026 00:00:00 GMT</pubDate>
-      <description>X Star Financial Services Pte. Ltd. (the “Organisation”) notified the Personal Data Protection Commission (the “Commission”) on 22 November 2025 of a personal data breach involving a ransomware attack on its servers (the “Incident”). The Organisation is a non-MAS licensed automobile financing compa…</description>
-      <category>privacy_data_protection</category>
-    </item>
-    <item>
-      <title>[SG/PDPC] Voluntary Undertaking by DCS Card Centre Pte Ltd</title>
-      <link>https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-dcs-card-centre-pte-ltd</link>
-      <guid isPermaLink="false">pdpc_sg_enforcement-428d70c01ebb3b36</guid>
-      <pubDate>Mon, 26 Oct 2026 00:00:00 GMT</pubDate>
-      <description>DCS Card Centre Pte Ltd (the “Organisation”) notified the Personal Data Protection Commission (the “Commission”) on 20 February 2026 of a personal data breach involving its Credit Card Management System (the “Incident”). The Organisation is a non-bank financial institution which issues credit and c…</description>
-      <category>privacy_data_protection</category>
-    </item>
-    <item>
-      <title>[SG/PDPC] Breach of the Protection and Accountability Obligations by KLP LLP</title>
-      <link>https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-klp-llp</link>
-      <guid isPermaLink="false">pdpc_sg_enforcement-597e0060f2a2a7c5</guid>
-      <pubDate>Mon, 26 Oct 2026 00:00:00 GMT</pubDate>
-      <description>A financial penalty of $17,500 was imposed and directions were issued to KLP LLP for failing to (i) put in place reasonable security arrangements to protect the personal data in its possession or under its control; and (ii) develop and implement policies and practices that are necessary to meet its…</description>
-      <category>privacy_data_protection</category>
-    </item>
-    <item>
-      <title>[SG/PDPC] Breach of the Protection Obligation by Courts (Singapore) Pte Ltd</title>
-      <link>https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-courts-singapore-pte-ltd</link>
-      <guid isPermaLink="false">pdpc_sg_enforcement-ea8f95fc28bf47f4</guid>
-      <pubDate>Mon, 26 Oct 2026 00:00:00 GMT</pubDate>
-      <description>A financial penalty of $178,000 was imposed on Courts (Singapore) Pte Ltd for failing to put in place reasonable security arrangements to protect the personal data of its customers and employees in its possession or under its control.</description>
-      <category>privacy_data_protection</category>
-    </item>
-    <item>
-      <title>[SG/CSA] Conduct of the 4th United States–Singapore Cyber Dialogue, 13 October 2026</title>
-      <link>https://www.csa.gov.sg/news-events/press-releases/conduct-of-the-4th-united-states-singapore-cyber-dialogue-13-october-2026</link>
-      <guid isPermaLink="false">csa_sg_press-85945a1a43e90c10</guid>
-      <pubDate>Thu, 15 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Singapore and the United States convened the 4th U.S.-Singapore Cyber Policy Dialogue (USSCD) on 13 October 2026 on the sidelines of Singapore International Cyber Week 2026 at the ASEAN-Singapore Cybersecurity Centre of Excellence in Singapore.</description>
-      <category>cyber_security</category>
-    </item>
-    <item>
-      <title>[SG/CSA] Outcome Statement – Tabletop Exercise on Agentic AI Security and Control at the Singapore International Cyber Week 2026</title>
-      <link>https://www.csa.gov.sg/news-events/press-releases/outcome-statement-tabletop-exercise-on-agentic-ai-security-and-control-at-the-singapore-international-cyber-week-2026</link>
-      <guid isPermaLink="false">csa_sg_press-a3c3487e2943c478</guid>
-      <pubDate>Thu, 15 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Senior cyber policymakers, critical infrastructure leaders, and AI safety and security experts convened at SICW 2026 to examine the operational security of autonomous AI agents through a scenario-based exercise.</description>
-      <category>cyber_security</category>
-      <category>ai</category>
-    </item>
-    <item>
-      <title>[SG/CSA] Security Assessment Handbook for Agentic AI Coding Assistants</title>
-      <link>https://www.csa.gov.sg/resources/publications/security-assessment-handbook-for-agentic-ai-coding-assistants</link>
-      <guid isPermaLink="false">csa_sg_publications-0237e80fbc54a114</guid>
-      <pubDate>Thu, 15 Oct 2026 00:00:00 GMT</pubDate>
-      <description>With the increasing adoption of AI across sectors and the greater autonomy of agentic AI capabilities (e.g., in formulating plans and taking actions independently), ensuring that AI systems are secure and trustworthy becomes ever more critical. To support secure adoption of AI:</description>
-      <category>ai</category>
-    </item>
-    <item>
-      <title>[HK/HKMA] HKMA announces “ART” Framework to promote responsible A.I. adoption</title>
-      <link>https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/10/20261015-3</link>
-      <guid isPermaLink="false">hkma_hk-11e3fea80d0cbde6</guid>
-      <pubDate>Thu, 15 Oct 2026 00:00:00 GMT</pubDate>
-      <description>The Hong Kong Monetary Authority (HKMA) announced today (15 October) the “ART” Framework to support the responsible adoption of artificial intelligence (A.I.) in the banking sector, fostering an A.I.-enabled banking ecosystem with A ccountability , R esilience , and T rust .</description>
-      <category>ai</category>
-    </item>
-    <item>
-      <title>[AU/ASIC] 26-244MR Fortnum Private Wealth penalised $1.35 million for cybersecurity failures</title>
-      <link>https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-244mr-fortnum-private-wealth-penalised-135-million-for-cybersecurity-failures</link>
-      <guid isPermaLink="false">asic_au-ad7c783a27cdea4b</guid>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Fortnum Private Wealth Ltd has been ordered by the Supreme Court of NSW to pay a $1.35 million penalty after admitting it failed to adequately manage cybersecurity risks across its financial advice network.</description>
-      <category>cyber_security</category>
-    </item>
-    <item>
-      <title>[SG/CSA] Memorandum of Understanding Between the Singapore Cyber Security Agency (SingCERT) and the Indian Computer Emergency Response Team (CERT-In) on Cybersecurity Cooperation</title>
-      <link>https://www.csa.gov.sg/news-events/press-releases/memorandum-of-understanding-between-the-singapore-cyber-security-agency-singcert-and-the-indian-computer-emergency-response-team-cert-in-on-cybersecurity-cooperation</link>
-      <guid isPermaLink="false">csa_sg_press-753ba507486ce0ba</guid>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Singapore and India took a significant step forward in strengthening bilateral cybersecurity cooperation through the signing of a Memorandum of Understanding (MOU) on Cooperation in the area of Cyber Security between the Singapore Cyber Emergency Response Team (SingCERT), under the Cyber Security A…</description>
-      <category>cyber_security</category>
-    </item>
-    <item>
-      <title>[SG/CSA] Singapore Commits S$30 Million to Strengthen Regional Cyber Resilience Against Emerging Cyber Threats</title>
-      <link>https://www.csa.gov.sg/news-events/press-releases/singapore-commits-s-30-million-to-strengthen-regional-cyber-resilience-against-emerging-cyber-threats</link>
-      <guid isPermaLink="false">csa_sg_press-ad635e60c2f548f8</guid>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 GMT</pubDate>
-      <description>[14 October 2026] Singapore will commit a further $30 million over the next five years to strengthen regional cybersecurity capacity building through the Asean Cybersecurity Centre of Excellence (ASCCE). The investment will support efforts to build cybersecurity capabilities and strengthen cooperat…</description>
-      <category>cyber_security</category>
-      <category>ai</category>
-    </item>
-    <item>
-      <title>[SG/CSA] Memorandum of Understanding Between the Cyber Security Agency of Singapore and the Ministry of Digital Affairs of the Republic of Poland on Cooperation in the Area of Cybersecurity</title>
-      <link>https://www.csa.gov.sg/news-events/press-releases/memorandum-of-understanding-between-the-cyber-security-agency-of-singapore-and-the-ministry-of-digital-affairs-of-the-republic-of-poland-on-cooperation-in-the-area-of-cybersecurity</link>
-      <guid isPermaLink="false">csa_sg_press-b78fb202871b6a21</guid>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 GMT</pubDate>
-      <description>[Singapore, 14 October 2026] Singapore and Poland took a significant step forward in strengthening bilateral cybersecurity cooperation through the signing of a Memorandum of Understanding (MOU) between the Cyber Security Agency of Singapore (CSA) and the Ministry of Digital Affairs of the Republic…</description>
-      <category>cyber_security</category>
-    </item>
-    <item>
-      <title>[SG/CSA] CSA Sets Out Quantum-Safe Migration Timeline for Organisations and Launches New Grant</title>
-      <link>https://www.csa.gov.sg/news-events/press-releases/csa-sets-out-quantum-safe-migration-timeline-for-organisations-and-launches-new-grant</link>
-      <guid isPermaLink="false">csa_sg_press-c1f40ea132587bba</guid>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 GMT</pubDate>
-      <description>[Singapore, 14 October 2026] The Cyber Security Agency of Singapore (CSA) has issued guidance on quantum-safe migration milestones for organisations in Singapore. The migration of Critical Information Infrastructure (CII) systems should be completed by 2031, while other organisations exposed to the…</description>
+      <title>[JP/NCO] 政府情報システムのためのセキュリティ評価制度（ISMAP）運営委員会第43回会合を開催</title>
+      <link>https://www.cyber.go.jp/policy/group/general/ismap/unei.html</link>
+      <guid isPermaLink="false">nco_jp-cd6115718dd87c40</guid>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 GMT</pubDate>
+      <description>政府情報システムにおけるクラウドサービスのセキュリティ評価制度の基本的枠組みについて（令和２年１月30日 サイバーセキュリティ戦略本部決定） 本制度の所管は国家サイバー統括室・デジタル庁・総務省・経済産業省とする。また本制度の最高意思決定機関として、有識者と所管省庁を構成員とした制度運営委員会を設置し、事務局を国家サイバー統括室に置く。
+
+出典：国家サイバー統括室ウェブサイト</description>
       <category>cyber_security</category>
     </item>
   </channel>

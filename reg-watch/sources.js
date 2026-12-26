@@ -11,7 +11,9 @@
     active: document.getElementById("active"),
     activeList: document.getElementById("active-list"),
     inactive: document.getElementById("inactive"),
-    inactiveList: document.getElementById("inactive-list")
+    inactiveList: document.getElementById("inactive-list"),
+    requestNote: document.getElementById("request-note"),
+    requestLink: document.getElementById("request-link")
   };
 
   function make(tag, attrs, text) {
@@ -49,10 +51,23 @@
     li.appendChild(names);
 
     var side = make("div", { className: "reg-side" });
+    var link = null;
     if (isWebUrl(reg.url)) {
-      var link = make("a", { href: reg.url, rel: "noopener", target: "_blank" }, "公式サイト");
+      link = make("a", { href: reg.url, rel: "noopener", target: "_blank" }, "公式サイト");
       side.appendChild(link);
       side.appendChild(make("span", { className: "reg-host" }, hostOf(reg.url)));
+    }
+    var linkNotice = reg.notices && reg.notices.link;
+    if (linkNotice && link) {
+      // Hyperlink policy of the regulator's site (SFC): right beside the link, as written.
+      var noticeId = "link-notice-" + reg.abbreviation;
+      link.setAttribute("aria-describedby", noticeId);
+      side.appendChild(make("span", { className: "link-notice", id: noticeId, lang: "en" }, linkNotice));
+    }
+    var credit = reg.notices && reg.notices.credit;
+    if (credit) {
+      // Source statement the site's terms ask for (PDL1.0: FSA / PPC / NCO), as written.
+      side.appendChild(make("span", { className: "credit-notice", lang: "ja" }, credit));
     }
     if (!reg.enabled) side.appendChild(make("span", { className: "badge-inactive" }, "収集対象外"));
     li.appendChild(side);
@@ -86,6 +101,11 @@
   function init(dir) {
     if (!dir || !Array.isArray(dir.countries)) throw new Error("unexpected data");
     el.summary.textContent = dir.country_count + "か国・地域／" + dir.regulator_count + "当局";
+
+    // Request form (config.yaml index.site.request_form_url); no URL, no note.
+    var hasForm = isWebUrl(dir.request_form_url);
+    if (hasForm) el.requestLink.setAttribute("href", dir.request_form_url);
+    el.requestNote.hidden = !hasForm;
 
     var active = renderCountries(dir.countries, true);
     el.activeList.appendChild(active.frag);
