@@ -145,7 +145,31 @@
     <span class="tag tactic">Stealth</span>
   </div>
 
+    <div class="rec">
+    <div class="date">報告日 2026-12-16 / 取り込み 2026-12-26</div>
+    <div class="title"><a href="record-checkpoint-nemesiis.html">CVE-2026-142748 悪用の最初の34時間 — 複数アクターと machineKey 窃取（Check Point 観測）</a></div>
+    <div class="sum">公開エクスプロイト NemesIIS が出た当日に最初の悪性コマンドが走り、34時間で80超の組織・110超の IIS サーバーが侵害された。単一キャンペーンではなく複数アクターが殺到し、約4台に1台で machineKey 窃取が試みられ、ARTEX 系 FleetAgent V8 の配布も重なった。</div>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Check Point Research</span>
+    <span class="tag">NemesIIS</span>
+    <span class="tag">machineKey</span>
+    <span class="tag tactic">Initial Access</span>
+    <span class="tag tactic">Credential Access</span>
+  </div>
+
   <div class="rec">
+    <div class="date">報告日 2026-12-15 / 取り込み 2026-12-28</div>
+    <div class="title"><a href="record-wiz-nemesiis.html">NemesIIS 悪用のエージェントレス観測 — 6,000台超と AOF 運用者の90分（Wiz 観測）</a></div>
+    <div class="sum">エージェントレス走査がディスク上の .compiled ビルドレコードを読み、6,000台超のクラウド VM で悪用を確認して攻撃者コマンドを復元した。プロンプト履歴が露出していた中国語話者 AOF 運用者は、AI エージェントへの指示から90分未満で570台の実行確認まで進んだ。</div>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Wiz Research</span>
+    <span class="tag">NemesIIS</span>
+    <span class="tag">AI エージェント</span>
+    <span class="tag tactic">Initial Access</span>
+    <span class="tag tactic">Credential Access</span>
+  </div>
+
+<div class="rec">
     <div class="date">報告日 2026-12-15 / 取り込み 2026-12-16</div>
     <div class="title"><a href="record-inception-artex.html">Inception（CL-CRI-1331）の ARTEX 使用 — Com 系恐喝ブランドへの AI エージェント攻撃基盤の拡散</a></div>
     <div class="sum">Com 系恐喝ブランド Inception（CL-CRI-1331）に結び付く攻撃者が AI エージェント攻撃基盤 ARTEX の api-recon スキルでインフラを列挙していたことを Unit 42 が特定。医療・製造・ハイテク・小売の組織へのより広い標的化も確認されている。</div>
@@ -169,7 +193,19 @@
     <span class="tag tactic">Persistence</span>
   </div>
 
-  <div class="rec">
+    <div class="rec">
+    <div class="date">報告日 2026-12-11 / 取り込み 2026-12-28</div>
+    <div class="title"><a href="record-acronis-nemesiis.html">NemesIIS 悪用の多重侵入 — アプリプール権限で分岐する影響（Acronis 観測）</a></div>
+    <div class="sum">修正翌日から少なくとも8つの運用が同じエクスプロイトを使い、同一サーバーへの多重侵入もあった。影響はアプリプールアカウントで分岐し、管理者権限のプールでは EDR 停止ツールが UAC バイパス、脆弱ドライバー、LSASS 読み取り、セキュリティ製品の除去まで進んだ。</div>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Acronis TRU</span>
+    <span class="tag">NemesIIS</span>
+    <span class="tag">EDR キラー</span>
+    <span class="tag tactic">Initial Access</span>
+    <span class="tag tactic">Defense Impairment</span>
+  </div>
+
+<div class="rec">
     <div class="date">報告日 2026-12-11 / 取り込み 2026-12-13</div>
     <div class="title"><a href="record-tonrat.html">TonRAT／OXLoader — ホスピタリティ装い LNK と TON NFT メタデータによる第3段取得</a></div>
     <div class="sum">乗っ取った取引先スレッドと予約のおとりで写真・動画 ZIP を配り、遅延展開 cmd.exe クレードルとポータブル Node.js 経由で、TON NFT メタデータ説明文の第3段 JS をメモリ内実行する。同じ LNK ビルダーの OXLoader トラックも並行。</div>

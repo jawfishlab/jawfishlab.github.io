@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CVE-2026-142748 悪用の最初の34時間 — 複数アクターと machineKey 窃取（Check Point 観測） | TTP Watch</title>
+<style>
+  body { font-family: "Optimistic AI VF", system-ui, sans-serif; margin: 0; background: #fff; color: #1c1e21; line-height: 1.7; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 64px; }
+  .site { font-size: 13px; color: #606770; border-bottom: 2px solid #1c1e21; padding-bottom: 8px; }
+  .site b { color: #1c1e21; }
+  h1 { font-size: 24px; line-height: 1.4; margin: 20px 0 8px; }
+  .meta { font-size: 13px; color: #606770; border-bottom: 1px solid #ddd; padding-bottom: 12px; }
+  nav { font-size: 13.5px; margin: 12px 0 24px; }
+  nav a { margin-right: 16px; }
+  .tag { display: inline-block; font-size: 12px; border: 1px solid #999; border-radius: 999px; padding: 1px 9px; margin: 2px 3px 2px 0; color: #333; }
+  .tag.status { border-color: #2e7d32; color: #2e7d32; background: #eef7ee; }
+  .tag.tactic { border-color: #5b7fa6; color: #2f4d6d; }
+  h2 { font-size: 17px; margin: 28px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .chain { border: 1px solid #ddd; padding: 12px 16px; font-size: 14px; background: #fafafa; }
+  .chain .arrow { color: #888; padding: 0 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid #e3e3e3; text-align: left; padding: 6px 8px; vertical-align: top; }
+  th { width: 180px; color: #606770; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; background: #f2f2f2; padding: 0 4px; border-radius: 3px; word-break: break-all; }
+  .note { font-size: 13px; color: #606770; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; font-size: 14.5px; }
+  a { color: #1a5fb4; }
+  .footer { margin-top: 40px; border-top: 1px solid #ddd; font-size: 12.5px; color: #888; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b>Jawfish Lab.</b> / TTP Watch</div>
+  <nav>
+    <a href="index.html">一覧</a>
+    <a href="matrix.html">ATT&amp;CK マトリックス</a>
+    <a href="reports.html">統合レポート</a>
+    <a href="about.html">方法について</a>
+  </nav>
+
+  <h1>CVE-2026-142748 悪用の最初の34時間 — 複数アクターと machineKey 窃取（Check Point 観測）</h1>
+  <div class="meta">
+    報告: 2026-12-16　取り込み: 2026-12-26<br>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Check Point Research</span>
+    <span class="tag">NemesIIS</span>
+    <span class="tag">machineKey</span>
+  </div>
+
+  <h2>手順の流れ</h2>
+  <div class="chain">
+    CVE-2026-142748 悪用（PoC 公開当日） <span class="arrow">→</span> 検証波と選別 <span class="arrow">→</span> ウェブシェル・RAT・マイナー配布 <span class="arrow">→</span> machineKey・資格情報窃取 <span class="arrow">→</span> potato 系で SYSTEM 昇格
+  </div>
+
+  <h2>要約</h2>
+  <p>ASP.NET Framework アプリをホストする IIS の未認証 RCE CVE-2026-142748 は、2026-12-08 に Microsoft が修正し、公開エクスプロイト NemesIIS が 2026-12-09 に GitHub へ出た。Check Point のテレメトリでは同日 09:14 UTC に最初の悪性コマンドが走り、34時間の観測窓で80超の組織・110超の IIS サーバーが侵害され、3分の1超にバックドア・RAT・マイナー等の後続ペイロードが配られた。単一キャンペーンではなく、無関係な複数アクターが同じエクスプロイトを使い、ウェブシェル設置、ASP.NET machineKey 窃取、資格情報窃取、マイニングなど長期アクセスと即金化を狙った。</p>
+
+  <h2>観測・推論・仮説</h2>
+  <table>
+    <tr><th>観測（一次情報）</th><td>
+      <ul>
+<li>脆弱性と時系列: CVE-2026-142748 は IIS／ASP.NET の認証前 RCE。単一の GET リクエストでクッキーレス・セッショントークンとパストラバーサルを組み合わせ、組み込み ASP.NET ページに到達し、ページのコンパイル中に w3wp.exe ワーカープロセス内で攻撃者コードが実行される。Microsoft は 2026-12-08 の .NET Framework セキュリティ更新で修正。Windows Server 2012 と 2012 R2 は Extended Security Updates 終了のため修正なし。公開エクスプロイト NemesIIS（別名 IISniper）は 2026-12-09 に GitHub へ公開され、出力マーカー NEMESIIS-END が観測したほぼ全攻撃に現れた</li>
+<li>規模: 最初の悪性コマンドは 2026-12-09 09:14 UTC。34時間の観測窓で80超の組織、110超のサーバーが侵害。2026-12-09 10:42〜11:02 UTC に大規模な検証波があり、運用者は数時間後に戻ってツールを配置した。ある PowerShell ステージャーは 2026-12-10 に8分で8台のサーバーへ到達した</li>
+<li>到達段階の内訳（サーバー数）: ペイロード配布まで42、ウェブシェル・権限昇格・資格情報アクセスまで14、設定・データ窃取まで14、検証・偵察のみ45</li>
+<li>攻撃チェーン: コマンドは IIS アプリケーションプール ID で実行され、エクスプロイトは出力を %TEMP%\o、エラーを %TEMP%\e に書く。検証は whoami、hostname、set /a の算術カナリア、echo RCE: 等で、独自マーカー（NEMESIIS-&lt;hex&gt;-BEGIN、NEMESIIS-DL:OK、__NEMESIIS_DONE__）を持つ改変版も使われた（原プロジェクトにはない）。選別では systeminfo、ipconfig、.NET 設定ファイルの machineKey 探索、webroot 一覧、書き込み可否の確認が行われた</li>
+<li>配布手法: certutil -urlcache、curl、PowerShell の Net.WebClient／Invoke-WebRequest、echo &gt;&gt; や [IO.File]::AppendAllText による Base64 分割書き込み（偽 PEM ブロックや番号付き gzip 部品に隠す例あり）、被害機上での csc.exe による C# コンパイル、署名済み sqlps.exe による難読化ローダー実行、整数配列に隠して文字シフトや XOR で復号する URL、使い捨て基盤（sslip.io、nip.io、trycloudflare、Cloudflare Workers、filebin、pastebin）</li>
+<li>パッチ後も残る永続化: ランダム名のウェブシェル（C#、VB、JScript、PHP アップローダー）を webroot に設置。侵害サーバーの約4台に1台で ASP.NET machineKey の窃取試行があり、設定ファイル、レジストリ、リフレクション型ダンパーから読まれた。machineKey があれば ViewState を偽造してパッチ後も再びコード実行できるため、パッチだけでは閉じず鍵のローテーションが必要とされる</li>
+<li>データ・資格情報窃取: web.config、appsettings.json、接続文字列、IIS の applicationHost.config、圧縮・Base64 化してエクスプロイト自体で読み戻すウェブソースとバックアップの一括窃取、Cloudflare Workers リレー経由のクラウド資格情報コレクター nc.ps1、SAM と SECURITY レジストリハイブのダンプ、cmdkey /list</li>
+<li>SYSTEM 昇格: アプリケーションプール ID が SeImpersonatePrivilege を持つため、公開 potato 系ツールで SYSTEM へ移れる。GitHub から直接落とした SweetPotato、被害機でコンパイルした PrintSpoofer、手法を自動選択する potato-oneclick PowerShell スクリプト、EFS 名前付きパイプスクリプト、改名した GodPotato とみられるバイナリが観測された。昇格は数分で起きることが多い</li>
+<li>横移動: 希少で、AD や内部ネットワーク探索は数台のみ。例外として GIS（地図）サーバーで手作業の運用者が SYSTEM 昇格、SAM ハイブダンプ、SMB での内部ホスト到達試行を行った</li>
+<li>ARTEX との重なり: 2台のサーバーで、セキュリティ製品停止ツールを含む avkiller_2d.zip を落とし、60秒待って FleetAgent V8 RAT（v8agent.exe）を C:\ProgramData\winsvc.exe として保存し、WinComponent.lnk スタートアップショートカット、スケジュールタスク WinComponent、WinUpdate（SYSTEM）、WinWatchdog（5分ごと）、Run キーで永続化するチェーンが見られた。スクリプトは ARTEX-P5- で始まる状態マーカーを出す。ペイロードを配ったサーバー3台が Check Point の ARTEX C2 リストに現れ、偽セキュリティ RAT を配った4台目は 2026-12-09 07:56 UTC に活動開始しており、最初の悪用観測の約80分前だった。Check Point は ARTEX 運用者が悪用アクターに含まれることを中〜高確度と評価する</li>
+<li>クラスター（配布基盤とペイロードで分類）: ARTEX／FleetAgent V8（Go 製 RAT、画面取得、遠隔マウス・キーボード）、132.243.175[.]158:8008 から certutil／curl で配る「Astra」Nim バックドア FinalNimAgent.exe（HTTP と ICMP の C2、SAM／SECURITY／SYSTEM エクスポート、Invoke-Mimikatz、AMSI 改変、UAC バイパス）、9.247.136[.]111 から t4.exe、t6.exe、t9.exe で配る S4BI エージェント（Noise 暗号化 HTTPS C2、Beacon 互換 API のメモリ内 BOF 読み込みで Cobalt Strike ではない、シェルコード注入、トークン窃取、スリープマスキング）、ai4education[.]me の app_windows_amd64.exe「Ultra」トンネル（53、80、443番の TLS／QUIC トンネル、SSH／SFTP、SOCKS5）、151.243.18[.]14:8000 の svchoost.exe 偽セキュリティ RAT（自己署名の「Microsoft」証明書、キーロギング、クリップボード、画面取得）、sqlps.exe の難読化 Invoke-Expression ローダー（第2段は 38.33.137[.]x からで未回収。他研究者は同じローダーを Cobalt Strike に結び付くランサムウェア関連事案で報告）、偽 PEM ブロックと certutil -decode の install-1.bat で入る MinerMonitor（中国語インストーラー、SYSTEM スケジュールタスク、OpenSSH Server 設置・開放）、149.104.111[.]81 からの /x ドロッパー（nw2.exe を nwt.exe として保存、Defender 無効化、4通りの実行試行、/hit エンドポイントへ各段階を報告）、45.86.68[.]64 の 1.ps1 大量 PowerShell ステージャー（8分で8組織8台）</li>
+</ul>
+    </td></tr>
+    <tr><th>推論</th><td>
+      <ul>
+<li>共有エクスプロイトのマーカーはツールを特定するものでアクター特定にはならず、配布基盤とペイロードで分けるのが妥当（Check Point の分類方針）</li>
+<li>活動の大半はサイバー犯罪（アクセスブローカー、マイニング、データ・資格情報窃取、後続侵入の準備）で、sqlps ローダーの一致から影響サーバーはランサムウェアの入口になりうる（Check Point の評価）</li>
+<li>2026-12-09 にインターネット露出かつ未パッチだった IIS サーバーは、悪用試行を受けたと前提すべき（Check Point の勧告）</li>
+</ul>
+    </td></tr>
+    <tr><th>仮説（未確認）</th><td>
+      <ul>
+<li>各クラスターの運用者の正体と相互関係は未確定。ARTEX 以外の帰属は報告にない</li>
+<li>観測窓は34時間で、その後の継続・拡大と実被害（窃取データの利用、ランサムウェア実行）は報告範囲外</li>
+<li>日本国内の被害有無は報告に記載なし</li>
+</ul>
+    </td></tr>
+  </table>
+
+  <h2>ATT&amp;CK タグ（後付け・暫定）</h2>
+  <p class="note">Check Point 自身の ATT&amp;CK 対応表を採用した。ただし対応表の T1562.001 は現行体系で revoked のため T1685（Disable or Modify Tools）に読み替えた。T1127 は csc.exe、T1218 は sqlps.exe、T1068 と T1134.001 は potato 系による SYSTEM 昇格、T1505.003 はウェブシェル、T1552.001 は設定ファイルからの machineKey・接続文字列窃取、T1496 はマイナーに対応する（MinerMonitor 自体はマイニングリグ管理エージェントで、タグ根拠は要約部の cryptominers と対応表に依る）。T1068 は potato 系の特権濫用に対して定義上やや広く本命は T1134.001、T1021.002 は SMB 到達試行までで管理共有使用は未記載、T1041 はエクスプロイト自体での読み戻しが主で C2 チャネル経由とまでは言えないが、いずれも Check Point 対応表由来として維持する。defense-evasion tactic は現行体系の stealth と defense-impairment に分けて付けた</p>
+  <p>
+    <span class="tag tactic">Initial Access</span><span class="tag tactic">Execution</span><span class="tag tactic">Persistence</span><span class="tag tactic">Privilege Escalation</span><span class="tag tactic">Stealth</span><span class="tag tactic">Defense Impairment</span><span class="tag tactic">Credential Access</span><span class="tag tactic">Discovery</span><span class="tag tactic">Lateral Movement</span><span class="tag tactic">Command and Control</span><span class="tag tactic">Collection</span><span class="tag tactic">Exfiltration</span><span class="tag tactic">Impact</span>
+  </p>
+  <ul>
+<li>T1190 Exploit Public-Facing Application</li>
+<li>T1059.001 PowerShell</li>
+<li>T1059.003 Windows Command Shell</li>
+<li>T1505.003 Web Shell</li>
+<li>T1053.005 Scheduled Task</li>
+<li>T1547.001 Registry Run Keys / Startup Folder</li>
+<li>T1068 Exploitation for Privilege Escalation</li>
+<li>T1134.001 Token Impersonation/Theft</li>
+<li>T1027 Obfuscated Files or Information</li>
+<li>T1140 Deobfuscate/Decode Files or Information</li>
+<li>T1127 Trusted Developer Utilities Proxy Execution</li>
+<li>T1218 System Binary Proxy Execution</li>
+<li>T1685 Disable or Modify Tools</li>
+<li>T1552.001 Credentials In Files</li>
+<li>T1003.002 Security Account Manager</li>
+<li>T1082 System Information Discovery</li>
+<li>T1083 File and Directory Discovery</li>
+<li>T1021.002 SMB/Windows Admin Shares</li>
+<li>T1105 Ingress Tool Transfer</li>
+<li>T1090 Proxy</li>
+<li>T1005 Data from Local System</li>
+<li>T1041 Exfiltration Over C2 Channel</li>
+<li>T1496 Resource Hijacking</li>
+  </ul>
+
+  <h2>検知</h2>
+  <table>
+    <tr><th>ソース記載</th><td>
+      <ul>
+<li>2026-12-08 の .NET Framework 更新を適用し、2026-12-09 以降に露出していた場合は侵害前提でハンティングする</li>
+<li>ASP.NET machineKey と web.config／appsettings.json 内の全秘密をローテーションする</li>
+<li>w3wp.exe が cmd.exe、powershell.exe、certutil.exe、sqlps.exe、csc.exe を起動する動きを見る</li>
+<li>%TEMP%\o、%TEMP%\e、文字列 NEMESIIS、webroot の新規 .aspx／.php ファイルを探す</li>
+<li>ホスト痕跡: Windows Temp 配下の o_ 接頭辞の txt ファイル（6文字のランダム部付き）、文字列 NEMESIIS-END と NEMESIIS-RCE:、C:\ProgramData\winsvc.exe、WinComponent.lnk、タスク WinComponent／WinUpdate／WinWatchdog、ARTEX-P5- で始まる文字列、C:\ProgramData\MinerMonitor\、タスク MinerMonitorAgent、ファイアウォール規則 OpenSSH-Server-In-TCP、%TEMP% 等の nwt.exe、%TEMP%\gp.txt（GodPotato 出力）</li>
+<li>IIS サーバーからの外向き通信を制限する（この波のペイロードの大半は素の IP への平文 HTTP で来た）</li>
+<li>Windows Server 2012／2012 R2 からの移行を計画する</li>
+</ul>
+    </td></tr>
+    <tr><th>導いた観点（推論）</th><td>
+      <ul>
+<li>パッチ適用済みでも machineKey 窃取があれば ViewState 偽造で再侵入できるため、パッチ有無ではなく鍵ローテーションとウェブシェル有無で閉塞を判定する必要がある（推論）</li>
+<li>検証波（whoami、算術カナリア）と数時間後の再訪という二段構えのため、初回試行のログだけでは到達段階を過小評価しやすい（推論）</li>
+</ul>
+    </td></tr>
+  </table>
+
+  <h2>裏付け</h2>
+  <p>一次情報は Check Point Research 単独。</p><p>補足（2026-12-27、GBHackers 2026-12-26 記事 https://gbhackers.com/microsoft-iis-vulnerability/ 経由の Microsoft アドバイザリ情報）: CVE-2026-142748 の CVSS 基本スコアは 9.8。欠陥は IIS 自体ではなく classic ASP.NET のランタイムコンパイル経路のコードインジェクションで、資格情報もユーザー操作も不要、コードは w3wp.exe 内でアプリ ID として実行される。.NET Core と .NET 5 以降は影響なし。2026-12-23 のアドバイザリ改訂は Hyper-V システム向け更新配信メタデータの訂正で、更新適用済みの再インストールは不要とされる。GBHackers 記事自体は Check Point 分析の二次報道で、規模・内訳・machineKey・ARTEX 関与の記述は本分析と一致する</p><p>ただし同じ CVE-2026-142748 については Symantec 速報がブラックハット SEO キャンペーンを別に観測しており、公表・PoC から数日以内の悪用という点で一致する。sqlps ローダーは Cynet がランサムウェア関連事案で報告したと Check Point が参照する</p>
+  <p>関連: 同じ脆弱性の別観測として <a href="record-nemesiis-blackhat-seo.html">ブラックハット SEO／NemesIIS 悪用</a>、<a href="record-acronis-nemesiis.html">Acronis 観測</a>、<a href="record-wiz-nemesiis.html">Wiz 観測</a> があります。ARTEX 使用としては <a href="record-artex-exposed-servers.html">ARTEX の露出サーバー</a>、<a href="record-cairn.html">Cairn</a>、<a href="record-inception-artex.html">Inception の ARTEX 使用</a> と並び、公表直後の悪用としては <a href="record-mirth-connect-cve-2026-128050.html">Mirth Connect CVE-2026-128050</a> と同型です。</p>
+
+  <h2>出典</h2>
+  <ul>
+<li>一次情報: Check Point Research「One Exploit, Many Actors: Inside the First 34 Hours of CVE-2026-142748 Attacks on IIS」（2026-12-16） — <a href="https://research.checkpoint.com/2026/one-exploit-many-actors-inside-the-first-34-hours-of-cve-2026-142748-attacks-on-iis/">research.checkpoint.com/2026/one-exploit-many-actors-inside-the-first-34-hours-of-cve-2026-142748-attacks-on-iis/</a></li>
+<li>補足: GBHackers（2026-12-26、Microsoft アドバイザリ情報の二次報道） — <a href="https://gbhackers.com/microsoft-iis-vulnerability/">gbhackers.com/microsoft-iis-vulnerability/</a></li>
+  </ul>
+  <p class="note">確度について: 一次情報は Check Point Research 単独で、観測窓は34時間です。その後の継続と日本国内の被害有無は報告にありません。</p>
+
+  <div class="footer">TTP Watch — Jawfish Lab.<br>
+  このサイトのレコードは AI（LLM）を使って生成・レビューし、人間が承認したものです。内容の正確性は保証しませんので、必ず一次情報で確認してください。詳しくは<a href="about.html">方法について</a>をご覧ください。</div>
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a9208190812d4511813a12aa4ed51229"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

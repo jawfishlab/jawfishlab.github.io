@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NemesIIS 悪用のエージェントレス観測 — 6,000台超と AOF 運用者の90分（Wiz 観測） | TTP Watch</title>
+<style>
+  body { font-family: "Optimistic AI VF", system-ui, sans-serif; margin: 0; background: #fff; color: #1c1e21; line-height: 1.7; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 64px; }
+  .site { font-size: 13px; color: #606770; border-bottom: 2px solid #1c1e21; padding-bottom: 8px; }
+  .site b { color: #1c1e21; }
+  h1 { font-size: 24px; line-height: 1.4; margin: 20px 0 8px; }
+  .meta { font-size: 13px; color: #606770; border-bottom: 1px solid #ddd; padding-bottom: 12px; }
+  nav { font-size: 13.5px; margin: 12px 0 24px; }
+  nav a { margin-right: 16px; }
+  .tag { display: inline-block; font-size: 12px; border: 1px solid #999; border-radius: 999px; padding: 1px 9px; margin: 2px 3px 2px 0; color: #333; }
+  .tag.status { border-color: #2e7d32; color: #2e7d32; background: #eef7ee; }
+  .tag.tactic { border-color: #5b7fa6; color: #2f4d6d; }
+  h2 { font-size: 17px; margin: 28px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .chain { border: 1px solid #ddd; padding: 12px 16px; font-size: 14px; background: #fafafa; }
+  .chain .arrow { color: #888; padding: 0 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid #e3e3e3; text-align: left; padding: 6px 8px; vertical-align: top; }
+  th { width: 180px; color: #606770; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; background: #f2f2f2; padding: 0 4px; border-radius: 3px; word-break: break-all; }
+  .note { font-size: 13px; color: #606770; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; font-size: 14.5px; }
+  a { color: #1a5fb4; }
+  .footer { margin-top: 40px; border-top: 1px solid #ddd; font-size: 12.5px; color: #888; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b>Jawfish Lab.</b> / TTP Watch</div>
+  <nav>
+    <a href="index.html">一覧</a>
+    <a href="matrix.html">ATT&amp;CK マトリックス</a>
+    <a href="reports.html">統合レポート</a>
+    <a href="about.html">方法について</a>
+  </nav>
+
+  <h1>NemesIIS 悪用のエージェントレス観測 — 6,000台超と AOF 運用者の90分（Wiz 観測）</h1>
+  <div class="meta">
+    報告: 2026-12-15　取り込み: 2026-12-28<br>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Wiz Research</span>
+    <span class="tag">NemesIIS</span>
+    <span class="tag">AI エージェント</span>
+  </div>
+
+  <h2>手順の流れ</h2>
+  <div class="chain">
+    CVE-2026-142748 公表当夜に悪用開始 <span class="arrow">→</span> .compiled ビルドレコードに痕跡 <span class="arrow">→</span> エージェントレス走査で6,000台超を確認 <span class="arrow">→</span> machineKey 窃取と資格情報プレイブック <span class="arrow">→</span> AOF 運用者が570台へ展開
+  </div>
+
+  <h2>要約</h2>
+  <p>CVE-2026-142748（NemesIIS）は 2026-12-08 に公表・修正され、同日 23:22 UTC 頃に最初の悪用リクエストが現れた。Wiz はエージェントを入れずクラウド側から VM ディスクを読む走査で、ASP.NET のコンパイル痕跡である .compiled ビルドレコード（virtualPath 属性に注入 VB.NET が平文で残る）を検知し、2026-12-09 の検知配備から16時間で約3,200台、2026-12-13 までに6,000台超のクラウド VM で悪用を確認した。ビルドレコードから数万件の攻撃者コマンドをサーバー単位で読み取れた。攻撃の中心は machineKey 窃取で、パッチ後も ViewState 偽造で再侵入できるため、ローテーションが必須というのが核である。</p>
+
+  <h2>観測・推論・仮説</h2>
+  <table>
+    <tr><th>観測（一次情報）</th><td>
+      <ul>
+<li>時系列（UTC）: 2026-12-08 に Searchlight Cyber が公表し Microsoft が同日修正。23:22 頃に最初の NemesIIS リクエスト、23:51 に Wiz が最初の悪性試行を観測（インターネット露出 Exchange サーバー、OWA と web.config 偵察に混在、失敗）。2026-12-09 01:00 頃から公開エクスプロイトと Nuclei テンプレートによる走査、07:51 頃に大規模悪用開始（あるホスト型 SaaS フリートだけで同日に約620送信元から約125,000リクエスト）。11:10 に本報告で使う公開 PoC が GitHub に公開</li>
+<li>観測方法: エージェントレス走査がクラウド側から全 VM のディスクを読む。悪用が成功すると ASP.NET は Temporary ASP.NET Files 配下に .compiled ビルドレコード（virtualPath 属性に攻撃者の注入コードが平文で入る XML）と App_Web_ 系アセンブリを書く。リクエストごとに一意の nonce が入るためハッシュ検知は効かないが、正規ビルドでは生じない特徴（コンパイラの ExternalSource ディレクティブを曲線引用符と Unicode 行区切りで閉じるページ）がある。未パッチまたは未再起動サーバーでこのレコードがあれば、注入コードがコンパイルされ実行されたことを意味する</li>
+<li>規模: 2026-12-09 の検知配備から16時間で約3,200台、2026-12-13 までに6,000台超のクラウド VM でコンパイル済みペイロードを確認。数日後も新規ビルドレコードが生じていた。抽出した攻撃者コマンドは数万件で、大半は whoami と算術証明やマーカーヘッダによる脆弱性確認</li>
+<li>資格情報窃取プレイブック: ある運用者は約47コマンドの同手順を全サーバーに実行し、各コマンドを個別の悪用リクエストで送って出力を HTTP 応答で受けた。内容は保存済み・システム資格情報（cmdkey /list、Winlogon レジストリキー、unattend.xml）、アプリプール ID（appcmd list apppool）、machineKey（レジストリ、appcmd、machine.config）、web.config 等の設定内秘密（パスワード、接続文字列、API キーの findstr 走査）、AWS・Azure・GCP のクラウドメタデータ資格情報。固定リストではなく、出力を見て対象アプリ固有の設定読み取りを追加する適応もあった</li>
+<li>コマンドラインなしの machineKey 窃取: 別ツールはプロセスを1つも起こさず、.NET リフレクションで HttpRuntime の自動生成鍵フィールドを読み生鍵を応答へ書き、MachineKey.Encode をオラクルとして使う関連ペイロードもあった。プロセス監視では捉えられないが、ビルドレコードにはペイロード全体が残る</li>
+<li>中国語話者 AOF 運用者: 半年間暗号資産窃取、eSIM 詐欺、ギフトカード詐欺をしていた運用者が、露出していた自サーバーのプロンプト履歴・メモリ・端末ログから追跡できた。Grok Build（composer-2.5 と grok-4.6）を使い、2026-12-09 15:33 の指示から90分未満で570台のコード実行を確認し、3時間以内に米国全 IP レンジ走査を指示した。経過は、6,392件の IIS URL を検査して584件が脆弱、570台で実行確認、データベース資格情報を IIS 設定から収穫して証券会社、決済インテグレータ、自動車 ERP、保険ポータル等の SQL サーバーへログイン、Windows 更新ヘルスチェックを装うタスクビーコンを508台へ設置（コールバックは少数）、米国 /16 レンジ25,000超を3台のレンタルサーバーへ投入、23:21 時点で脆弱な米国 IP 203件を報告し走査継続中。運用者はエクスプロイトコードを書いておらず、新規発見もしていない</li>
+<li>手作業運用者: Pinggy・Serveo の無料トンネルから PowerShell を取得してメモリ内実行、certutil -urlcache で実行ファイル取得し WMI 経由起動、base64 分割配置と certutil -decode 再構成、内部走査とアプリ設定資格情報でのバックエンド DB 照会。URL 短縮から Cloudflare クイックトンネルへ転送する第2段もあった。トンネルは数時間で失効し、ビルドレコードが入手元の唯一の恒久記録になることが多かった</li>
+<li>標的ページの広がり: 大半は Windows コンポーネントストアの標準 default.aspx だが、wizard.aspx、webfeed.aspx、Remote Desktop Web Access ページ、アプリ自身の WCF .svc エンドポイントへの注入もあった</li>
+</ul>
+    </td></tr>
+    <tr><th>推論</th><td>
+      <ul>
+<li>パッチだけでは不十分で、悪用されたサーバーでは machineKey、アプリプール・サービス資格情報、接続文字列、API キーのローテーションとクラウドロールの活動確認が要る（Wiz の勧告）</li>
+<li>ビルドレコードは、ログから活動を再構成するより速く影響範囲を確定できる証拠になる（Wiz の評価）</li>
+<li>重要なインターネット露出欠陥のパッチ猶予は時間単位になった（Wiz の評価。公開 PoC と数文の指示で午後に数百台が侵害された事例に基づく）</li>
+</ul>
+    </td></tr>
+    <tr><th>仮説（未確認）</th><td>
+      <ul>
+<li>6,000台超は Wiz 走査範囲のクラウド VM での数で、全体規模ではない。日本国内の被害有無は報告に記載なし</li>
+<li>AOF 運用者の正体と、570台のうち実被害に至った台数は報告に確定値なし（ビーコンのコールバックは少数とある）</li>
+<li>他の運用者にも AI エージェントが関与したかは報告で断定されていない</li>
+</ul>
+    </td></tr>
+  </table>
+
+  <h2>ATT&amp;CK タグ（後付け・暫定）</h2>
+  <p class="note">ATT&amp;CK 対応は後付け。T1190 は未認証悪用、T1053.005 は Windows 更新を装うタスクビーコン、T1552.001 は設定ファイル内秘密、T1552.005 はクラウドメタデータ、T1003 は資格情報収穫全般（サブテクニックは特定しない）、T1018 は内部走査、T1572 は Pinggy・Serveo・Cloudflare トンネル、T1041 は HTTP 応答での読み戻しに対応する。lateral-movement tactic の実体は DB ログインと内部走査で、対応する個別 technique タグは付けていない。impact に対応する具体手口は本報告の中心ではないため付けていない</p>
+  <p>
+    <span class="tag tactic">Initial Access</span><span class="tag tactic">Execution</span><span class="tag tactic">Persistence</span><span class="tag tactic">Credential Access</span><span class="tag tactic">Discovery</span><span class="tag tactic">Lateral Movement</span><span class="tag tactic">Collection</span><span class="tag tactic">Exfiltration</span><span class="tag tactic">Command and Control</span>
+  </p>
+  <ul>
+<li>T1190 Exploit Public-Facing Application</li>
+<li>T1059.001 PowerShell</li>
+<li>T1059.003 Windows Command Shell</li>
+<li>T1053.005 Scheduled Task</li>
+<li>T1003 OS Credential Dumping</li>
+<li>T1552.001 Credentials In Files</li>
+<li>T1552.005 Cloud Instance Metadata API</li>
+<li>T1033 System Owner/User Discovery</li>
+<li>T1082 System Information Discovery</li>
+<li>T1018 Remote System Discovery</li>
+<li>T1005 Data from Local System</li>
+<li>T1041 Exfiltration Over C2 Channel</li>
+<li>T1105 Ingress Tool Transfer</li>
+<li>T1071.001 Web Protocols</li>
+<li>T1572 Protocol Tunneling</li>
+  </ul>
+
+  <h2>検知</h2>
+  <table>
+    <tr><th>ソース記載</th><td>
+      <ul>
+<li>classic ASP.NET を動かす全 IIS サーバーへ更新を適用して再起動する（再起動まで有効にならない）</li>
+<li>アプリが使う全場所の Temporary ASP.NET Files で、virtualPath に注入 VB.NET（Shared Sub New、または曲線引用符と行区切り）を含む .compiled ファイルを探す。付録に YARA ルール2件（ビルドレコード用と App_Web アセンブリ用）がある</li>
+<li>ビルドレコードのペイロードを読んで実行内容を確定する</li>
+<li>悪用されたサーバーでは machineKey、アプリプール・サービス資格情報、接続文字列、API キーを回し、付随するクラウドロールの活動を確認する</li>
+<li>default.aspx だけでなく wizard.aspx、webfeed.aspx、RD Web Access、.svc エンドポイントも狩猟対象にする</li>
+</ul>
+    </td></tr>
+    <tr><th>導いた観点（推論）</th><td>
+      <ul>
+<li>ビルドレコードはエージェントなしでもディスクから読めるため、未計装サーバーが多い大規模悪用では、エンドポイント検知の空白を埋める点検手段になる（推論）</li>
+<li>プロセスを起こさない machineKey 窃取はプロセス監視で捉えられないため、コンパイル痕跡の有無自体を侵害判定の起点に置く必要がある（推論）</li>
+</ul>
+    </td></tr>
+  </table>
+
+  <h2>裏付け</h2>
+  <p>一次情報は Wiz Research 単独（エージェントレス走査とビルドレコード解析）。同じ CVE-2026-142748 については Symantec 速報、Check Point 分析、Acronis 観測が独立に観測しており、公表当夜の悪用開始、複数運用者、machineKey 窃取で一致する。Acronis の「自動化の兆候は AI 関与の証明にならない」という留保に対し、Wiz はプロンプト履歴が露出していた1運用者について AI エージェント使用を直接確認している</p>
+  <p>関連: 同じ脆弱性の別観測として <a href="record-nemesiis-blackhat-seo.html">ブラックハット SEO／NemesIIS 悪用</a>、<a href="record-checkpoint-nemesiis.html">Check Point 観測</a>、<a href="record-acronis-nemesiis.html">Acronis 観測</a> があります。AI エージェント攻撃としては <a href="record-artex-exposed-servers.html">ARTEX の露出サーバー</a>、<a href="record-cairn.html">Cairn</a>、<a href="record-inception-artex.html">Inception の ARTEX 使用</a> と並びます。</p>
+
+  <h2>出典</h2>
+  <ul>
+<li>一次情報: Wiz Research「NemesIIS Aftermath: What Attackers Ran on 6,000 IIS Servers, Seen Without an Agent」（2026-12-15） — <a href="https://www.wiz.io/blog/nemesiis-aftermath-agentless-post-exploitation">www.wiz.io/blog/nemesiis-aftermath-agentless-post-exploitation</a></li>
+  </ul>
+  <p class="note">確度について: 一次情報は Wiz Research 単独で、6,000台超は走査範囲のクラウド VM での数です。日本国内の被害有無は報告にありません。</p>
+
+  <div class="footer">TTP Watch — Jawfish Lab.<br>
+  このサイトのレコードは AI（LLM）を使って生成・レビューし、人間が承認したものです。内容の正確性は保証しませんので、必ず一次情報で確認してください。詳しくは<a href="about.html">方法について</a>をご覧ください。</div>
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a9208190812d4511813a12aa4ed51229"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NemesIIS 悪用の多重侵入 — アプリプール権限で分岐する影響（Acronis 観測） | TTP Watch</title>
+<style>
+  body { font-family: "Optimistic AI VF", system-ui, sans-serif; margin: 0; background: #fff; color: #1c1e21; line-height: 1.7; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 64px; }
+  .site { font-size: 13px; color: #606770; border-bottom: 2px solid #1c1e21; padding-bottom: 8px; }
+  .site b { color: #1c1e21; }
+  h1 { font-size: 24px; line-height: 1.4; margin: 20px 0 8px; }
+  .meta { font-size: 13px; color: #606770; border-bottom: 1px solid #ddd; padding-bottom: 12px; }
+  nav { font-size: 13.5px; margin: 12px 0 24px; }
+  nav a { margin-right: 16px; }
+  .tag { display: inline-block; font-size: 12px; border: 1px solid #999; border-radius: 999px; padding: 1px 9px; margin: 2px 3px 2px 0; color: #333; }
+  .tag.status { border-color: #2e7d32; color: #2e7d32; background: #eef7ee; }
+  .tag.tactic { border-color: #5b7fa6; color: #2f4d6d; }
+  h2 { font-size: 17px; margin: 28px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .chain { border: 1px solid #ddd; padding: 12px 16px; font-size: 14px; background: #fafafa; }
+  .chain .arrow { color: #888; padding: 0 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid #e3e3e3; text-align: left; padding: 6px 8px; vertical-align: top; }
+  th { width: 180px; color: #606770; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; background: #f2f2f2; padding: 0 4px; border-radius: 3px; word-break: break-all; }
+  .note { font-size: 13px; color: #606770; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; font-size: 14.5px; }
+  a { color: #1a5fb4; }
+  .footer { margin-top: 40px; border-top: 1px solid #ddd; font-size: 12.5px; color: #888; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site"><b>Jawfish Lab.</b> / TTP Watch</div>
+  <nav>
+    <a href="index.html">一覧</a>
+    <a href="matrix.html">ATT&amp;CK マトリックス</a>
+    <a href="reports.html">統合レポート</a>
+    <a href="about.html">方法について</a>
+  </nav>
+
+  <h1>NemesIIS 悪用の多重侵入 — アプリプール権限で分岐する影響（Acronis 観測）</h1>
+  <div class="meta">
+    報告: 2026-12-11　取り込み: 2026-12-28<br>
+    <span class="tag status">分析済み（単一ソース）</span>
+    <span class="tag">Acronis TRU</span>
+    <span class="tag">NemesIIS</span>
+    <span class="tag">EDR キラー</span>
+  </div>
+
+  <h2>手順の流れ</h2>
+  <div class="chain">
+    CVE-2026-142748 悪用（修正翌日） <span class="arrow">→</span> 少なくとも8運用が殺到 <span class="arrow">→</span> アプリプール権限で影響が分岐 <span class="arrow">→</span> 管理者プールでは EDR 停止と LSASS 窃取 <span class="arrow">→</span> machineKey・秘密窃取
+  </div>
+
+  <h2>要約</h2>
+  <p>CVE-2026-142748（NemesIIS、CVSS 9.8）は classic ASP.NET on .NET Framework をホストする IIS の未認証コード実行で、2026-12-08 に Microsoft が修正した。Acronis TRU は翌 2026-12-09 09:22 UTC に欧州のサーバーで最初の悪性活動を観測し、12-11 時点でも悪用は継続していた。少なくとも8つの別々の運用が同じエクスプロイトを使い、同一サーバーに複数グループが入ることもあった。影響の大きさを決めたのはアプリケーションプールのアカウントで、既定の ApplicationPoolIdentity ではセキュリティ製品停止ツールが止まった一方、ローカル管理者で動くプールでは UAC バイパス、脆弱ドライバー読み込み、LSASS 資格情報読み取り、セキュリティ製品の除去まで進んだ。</p>
+
+  <h2>観測・推論・仮説</h2>
+  <table>
+    <tr><th>観測（一次情報）</th><td>
+      <ul>
+<li>時系列: Microsoft 修正は 2026-12-08（12月 Patch Tuesday）。公開報告での最初の悪用試行は 2026-12-08 23:22、広い波は 2026-12-09 07:00 UTC 頃から。Acronis の最古観測は 2026-12-09 09:22 UTC（欧州）、1時間以内にアジア太平洋と米州でも観測。2026-12-09 10:39〜11:05 UTC に whoami テストコマンドの自動プロービング、11:20〜13:30 に難読化 PowerShell ローダーとダウンロードクレードルの波、12:18 に最初の Cobalt Strike ビーコン。12-11 04:40〜14:25 UTC も悪用が続き、多くは既に侵害されたサーバーへの再訪だった。CISA は 2026-12-09 に KEV へ追加</li>
+<li>規模と多重性: 少なくとも8つの別々の運用。配られたのは暗号資産マイナー、資格情報スティーラー、遠隔アクセスインプラント、セキュリティ製品停止ツール、Cobalt Strike ビーコン。同一サーバーに複数グループが入る例があり、最初の警告への対処だけでは全アクセスを除去できない</li>
+<li>攻撃の形: 細工リクエストを IIS が ASP.NET ランタイムへ渡し、コンパイルされた攻撃者コードが w3wp.exe 内でアプリプールの権限で動く。最初の段階にウェブシェルは不要で、残るのは Temporary ASP.NET Files のコンパイラ一時ファイルのみ。観測パターンは w3wp.exe が csc.exe／vbc.exe を短く起動し、約1秒後に cmd.exe／powershell.exe を起動する形。偵察は whoami、hostname、ipconfig、systeminfo</li>
+<li>アプリプールアカウントの分岐: セキュリティ製品停止ツールは既定の ApplicationPoolIdentity では進まなかった。プールがローカル管理者の場合、CMSTPLUA で UAC をバイパスし、脆弱ドライバーを読み込み、LSASS メモリを読み、Microsoft Defender と Trend Micro のドライバーをアンロードしてファイルを削除した。所要は約30秒。自己再インストール型インプラントと同じ ZIP に同梱され、正規署名 zoom.exe が悪性 WINMM.dll をサイドロードして暗号化第2段を復号し、rundll32 の DWriteCreateFactory で実行する。12-11 にはより多くのサーバーへ届いた</li>
+<li>自己再インストール型インプラント: 2026-12-10 00:08 UTC から、正規署名 zoom.exe が悪性 WINMM.dll をサイドロードし、C:\ProgramData\winsvc.exe にインプラントを置く。永続化は WinComponent Run 値、スタートアップショートカット、タスク3件で、WinWatchdog が5分ごとに再ダウンロードするためファイル削除だけでは消えない。後続スクリプト credscan6.ps1 が資格情報を探索した。出力マーカーは ARTEX-P5- 系</li>
+<li>その他の活動: 証明書確認を装う難読化 PowerShell による Cobalt Strike のメモリ内読み込み、certutil での FinalNimAgent.exe（iis2.exe として保存）取得試行、mshta.exe 経由 HTA。2026-12-09 22:50 UTC 頃から filebin.net 経由のパスワードスティーラー（ブラウザパスワード、Cookie、セッション、決済カード、暗号資産ウォレット、VPN・二要素データ）。GodPotato で SYSTEM を取り、svc_iis に6桁16進を付けたローカル管理者を作成して Remote Desktop Users に追加。Defender 除外を追加して netsvc.exe を落とす第2波は NemesIIS テストコマンドを使わない。3秒ごとに再接続する PowerShell リバースシェル、Cloudflare トンネル経由ローダー、aspnet_client 配下などへの .aspx ウェブシェル設置、XMRig マイナー（1台では7回隔離され数分で再インストール）、内部サブネットの ping スイープとドメイン探索、マーカー文字列を割る変種（NEMESIIS-^CHK 等）</li>
+<li>秘密の窃取: machineKey（設定ファイル、レジストリ、12-10 からは .NET リフレクションで実行中アプリから単一コマンドで取得）、接続文字列、証明書、設定ファイル、アプリソースコード、クラウド資格情報（AWS インスタンスロール、Azure マネージド ID トークン）。ソースは tar で固め certutil で符号化してウェブ応答で返すため、別途の外向き接続は不要</li>
+<li>併発する脆弱性: CVE-2026-145705（iis2bleed、CVSS 7.5、CERT-EU advisory 2026-024）は HTTP/2・HTTP/3 経由で HTTP.sys からメモリを読める未認証欠陥で、明示 machineKey を含む web.config が漏れうる。修正は12月 Windows 累積更新のみで、執筆時点で悪用報告なし。CVE-2026-105519 は別の IIS 脆弱性で Microsoft が 2026-12-10 に帯域外更新を出し CISA KEV 掲載、Acronis テレメトリでは未観測</li>
+<li>影響範囲: Windows Server 2012〜2025 で IIS と ASP.NET on .NET Framework（3.5 と 4.x）。既定ウェブサイトだけでも対象。2012／2012 R2 は更新なし。ASP.NET Core（.NET 5 以降）アプリと IIS なしサーバーは影響なし。公開スキャンではインターネット露出 IIS が数百万台規模</li>
+</ul>
+    </td></tr>
+    <tr><th>推論</th><td>
+      <ul>
+<li>検知はマーカー文字列ではなく、IIS ワーカーがシェルを起動する挙動に寄せるべき（マーカー変種とテストコマンドなしの波があるため。Acronis の勧告）</li>
+<li>更新適用だけでは既存侵入は消えず、再起動前の露出サーバーは侵害前提で点検し machineKey を回す必要がある（Acronis の勧告）</li>
+<li>セキュリティ製品停止ツールが動いたサーバーは掃除ではなく再構築が推奨され、ドメインコントローラ侵害時は krbtgt の2回リセット等が要る（Acronis の勧告）</li>
+</ul>
+    </td></tr>
+    <tr><th>仮説（未確認）</th><td>
+      <ul>
+<li>8つの運用の正体と相互関係、同一サーバー多重侵入の頻度は報告に数値なし</li>
+<li>日本国内の被害有無は報告に記載なし（欧州・米州・アジア太平洋とだけある）</li>
+<li>CVE-2026-145705 と CVE-2026-105519 の実悪用は執筆時点で未確認</li>
+</ul>
+    </td></tr>
+  </table>
+
+  <h2>ATT&amp;CK タグ（後付け・暫定）</h2>
+  <p class="note">Acronis 自身の ATT&amp;CK 対応表を採用した。ただし対応表の T1562.001 は現行体系で revoked のため T1685（Disable or Modify Tools）に、T1574.002 は T1574.001（DLL）に読み替えた。T1548.002 は CMSTPLUA の UAC バイパス、T1068 は脆弱ドライバー、T1003.001 は LSASS 読み取り、T1552.005 はクラウドメタデータ、T1136.001 は svc_iis 系ローカル管理者作成、T1021.002 は IPC$／C$ への net use 試行に対応する。T1041 と T1074.001 は対応表由来で、実体はウェブ応答での読み戻しとアーカイブ化が主である。defense-evasion tactic は現行体系の stealth と defense-impairment に分けて付けた</p>
+  <p>
+    <span class="tag tactic">Initial Access</span><span class="tag tactic">Execution</span><span class="tag tactic">Persistence</span><span class="tag tactic">Privilege Escalation</span><span class="tag tactic">Stealth</span><span class="tag tactic">Defense Impairment</span><span class="tag tactic">Credential Access</span><span class="tag tactic">Discovery</span><span class="tag tactic">Lateral Movement</span><span class="tag tactic">Collection</span><span class="tag tactic">Exfiltration</span><span class="tag tactic">Command and Control</span><span class="tag tactic">Impact</span>
+  </p>
+  <ul>
+<li>T1190 Exploit Public-Facing Application</li>
+<li>T1059.001 PowerShell</li>
+<li>T1059.003 Windows Command Shell</li>
+<li>T1218.005 Mshta</li>
+<li>T1136.001 Local Account</li>
+<li>T1505.003 Web Shell</li>
+<li>T1053.005 Scheduled Task</li>
+<li>T1547.001 Registry Run Keys / Startup Folder</li>
+<li>T1134.001 Token Impersonation/Theft</li>
+<li>T1548.002 Bypass User Account Control</li>
+<li>T1068 Exploitation for Privilege Escalation</li>
+<li>T1027 Obfuscated Files or Information</li>
+<li>T1140 Deobfuscate/Decode Files or Information</li>
+<li>T1036 Masquerading</li>
+<li>T1685 Disable or Modify Tools</li>
+<li>T1070.004 File Deletion</li>
+<li>T1574.001 DLL</li>
+<li>T1564.001 Hidden Files and Directories</li>
+<li>T1218.011 Rundll32</li>
+<li>T1003.001 LSASS Memory</li>
+<li>T1552.001 Credentials In Files</li>
+<li>T1552.005 Cloud Instance Metadata API</li>
+<li>T1555.003 Credentials from Web Browsers</li>
+<li>T1539 Steal Web Session Cookie</li>
+<li>T1033 System Owner/User Discovery</li>
+<li>T1082 System Information Discovery</li>
+<li>T1018 Remote System Discovery</li>
+<li>T1021.002 SMB/Windows Admin Shares</li>
+<li>T1005 Data from Local System</li>
+<li>T1074.001 Local Data Staging</li>
+<li>T1560.001 Archive via Utility</li>
+<li>T1041 Exfiltration Over C2 Channel</li>
+<li>T1105 Ingress Tool Transfer</li>
+<li>T1071.001 Web Protocols</li>
+<li>T1095 Non-Application Layer Protocol</li>
+<li>T1572 Protocol Tunneling</li>
+<li>T1496 Resource Hijacking</li>
+  </ul>
+
+  <h2>検知</h2>
+  <table>
+    <tr><th>ソース記載</th><td>
+      <ul>
+<li>12月 .NET Framework 更新と Windows 累積更新を適用して再起動する（再起動なしでは脆弱なまま）。CVE-2026-105519 の帯域外更新も確認する。2012／2012 R2 はインターネットから外すか移行する</li>
+<li>2026-12-08 以降に露出していた全 IIS サーバーを、アラート有無によらず点検する。w3wp.exe が cmd.exe、powershell.exe、certutil.exe、mshta.exe を起動した記録、デプロイ時間外の csc.exe／vbc.exe 起動と数秒以内のシェル起動を見る</li>
+<li>新規ローカルアカウント（イベント ID 4720、4732、svc_iis 系）、Administrators／Remote Desktop Users の新規メンバー、2026-12-08 以降の新規・変更 .aspx／.ashx、Defender 除外（C:\ProgramData\netsvc 等）、System32 外の PowerShell コピー（C:\ProgramData\pwsh.exe ）、タスク WinComponent／WinUpdate／WinWatchdog／WHDL_ 系／MyTaska、C:\ProgramData\winsvc.exe、%TEMP% 配下で動く署名 zoom.exe を探す</li>
+<li>IIS ログの 404 やエラーは安全の証拠にならない（悪用リクエストの大半は 500 か 200 を返す）。約250〜300文字の長いパス、User-Agent なし、o_ 接頭辞 txt へのリクエストを見る。クラウドメタデータアドレス 169.254.169.254 へのサーバー発リクエストも見る</li>
+<li>対処順序: 隔離して証拠保全、両更新と再起動、タスクを先に消してからインプラントファイル削除、machineKey とアプリ秘密のローテーション、アプリプールは最小権限へ。復元サーバーはパッチと再起動までインターネットへ戻さない</li>
+</ul>
+    </td></tr>
+    <tr><th>導いた観点（推論）</th><td>
+      <ul>
+<li>アプリプールアカウントの棚卸しが影響範囲の判定に直結する。管理者・LocalSystem・特権ドメインアカウントで動くプールがあるサーバーは、同じ侵入でも EDR 停止と LSASS 窃取まで進みうる前提で優先点検する（推論）</li>
+<li>同一サーバー多重侵入があるため、1つの運用の痕跡を消しても点検を終えず、別運用の永続化（タスク名・除外・ウェブシェル）を横断で探す必要がある（推論）</li>
+</ul>
+    </td></tr>
+  </table>
+
+  <h2>裏付け</h2>
+  <p>一次情報は Acronis TRU 単独。</p><p>補足（2026-12-28、Acronis TRU 詳細分析ブログ「NemesIIS, 48 hours in」2026-12-10 https://www.acronis.com/en/tru/posts/nemesiis-48-hours-in-who-is-exploiting-cve-2026-142748-and-what-they-want/ 、同じテレメトリの姉妹編）: 悪用機構は3つの論理欠陥の連鎖で、259文字超のリクエストパスがパストラバーサル検査をすり抜け、クッキーレス・セッションの URL 書き換えで運ばれ、WinSxS 内の標準 .aspx を指し、生成される VB.NET ソースのコメントへリクエストパスが無エスケープで書き込まれ、コメントを終わらせる文字で攻撃者テキストがコード化して w3wp.exe 内でコンパイル実行される。プロセスを起こさず machineKey 設定と自動生成鍵素材を読むツール（X-VulTriggered ヘッダ参照）も観測された。RD Web Access を公開する小規模事業者のドメインコントローラ1台には14時間で9つの送信元が悪用を試み、子プロセスなしのコンパイルだけの試行が8時間超続いた。EDR キラー運用はタスク名から WinWatchdog と命名され、Zoom バイナリは商用クリプティングサービス FudCrypt のビルド一覧にも現れるためテンプレート再利用の可能性があるが、直接の関係は未確立と留保される。8運用の内訳は Cobalt Strike アクセス、クラウド資格情報収集、遠隔アクセス付きインフォスティーラー、競合するマイナー2つ、競合マイナーを掃除するダウンローダー、DDoS ボットネット勧誘、EDR キラー運用。被害は選ばれた標的ではなく露出サーバーで、国家帰属はせず金銭・日和見型に整合すると評価。自動化の兆候（機械可読ステータス行等）はあるが AI エージェント関与の証明にはならないと明記される</p><p>アドバイザリ本体はテレメトリと公開情報に基づく（2026-12-11 15:00 UTC 時点）。同じ CVE-2026-142748 については Symantec 速報と Check Point 分析が独立に観測しており、公表翌日の悪用開始、複数アクター、machineKey 窃取、ARTEX 系インプラント（winsvc.exe、WinComponent、ARTEX-P5- マーカー）で一致する。Acronis は参照として Huntress、Rapid7、Blackpoint Cyber、watchTowr、Tenable の各報告も挙げる</p>
+  <p>関連: 同じ脆弱性の別観測として <a href="record-nemesiis-blackhat-seo.html">ブラックハット SEO／NemesIIS 悪用</a>、<a href="record-checkpoint-nemesiis.html">Check Point 観測</a>、<a href="record-wiz-nemesiis.html">Wiz 観測</a> があります。ARTEX 系インプラントの観測は Check Point 版と一致します。</p>
+
+  <h2>出典</h2>
+  <ul>
+<li>一次情報: Acronis Threat Research Unit 脅威アドバイザリ「NemesIIS Exploited in the Wild: CVE-2026-142748 Threat Advisory」Version 3.0（2026-12-11、PDF） — <a href="https://staticfiles.acronis.com/downloads/f51ac363561dce4bb737725bdd41825a">staticfiles.acronis.com/downloads/f51ac363561dce4bb737725bdd41825a</a></li>
+<li>詳細分析: Acronis TRU「NemesIIS, 48 hours in: Who is exploiting CVE-2026-142748 and what do they want?」（2026-12-10） — <a href="https://www.acronis.com/en/tru/posts/nemesiis-48-hours-in-who-is-exploiting-cve-2026-142748-and-what-they-want/">www.acronis.com/en/tru/posts/nemesiis-48-hours-in-who-is-exploiting-cve-2026-142748-and-what-they-want/</a></li>
+  </ul>
+  <p class="note">確度について: 一次情報は Acronis TRU 単独（テレメトリと公開情報）です。日本国内の被害有無は報告にありません。</p>
+
+  <div class="footer">TTP Watch — Jawfish Lab.<br>
+  このサイトのレコードは AI（LLM）を使って生成・レビューし、人間が承認したものです。内容の正確性は保証しませんので、必ず一次情報で確認してください。詳しくは<a href="about.html">方法について</a>をご覧ください。</div>
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a9208190812d4511813a12aa4ed51229"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
