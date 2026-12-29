@@ -5,7 +5,17 @@
     <link>https://jawfishlab.com/reg-watch/</link>
     <description>APACの金融規制当局および関連政府機関による公式公表のうち、サイバーセキュリティ／AI／個人情報保護に関するものの一覧</description>
     <language>ja</language>
-    <lastBuildDate>Sat, 26 Dec 2026 02:00:33 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 08:22:18 GMT</lastBuildDate>
+    <item>
+      <title>[JP/FSA] 年末年始におけるサイバーセキュリティ対策の徹底について</title>
+      <link>https://www.fsa.go.jp/news/r8/sonota/20261228-2/20261228-2.html</link>
+      <guid isPermaLink="false">fsa_jp-fc263bba13aa70d8</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description>令和８年12月28日、金融庁は、現下の情勢を踏まえ、年末年始におけるサイバーセキュリティ対策の徹底について、下記のとおり金融機関等に注意喚起を行いました。
+
+出典：金融庁ウェブサイト</description>
+      <category>cyber_security</category>
+    </item>
     <item>
       <title>[JP/NCO] サイバーセキュリティ戦略本部第８回会合を開催</title>
       <link>https://www.cyber.go.jp/pdf/council/cs/n08/08cs_press.pdf</link>
@@ -451,16 +461,6 @@ You should pay careful attention to the Disclaimer on of the SFC's website when 
       <description>[Singapore, 10 November 2026] – The Cyber Security Agency of Singapore (CSA) is strengthening efforts to turn cybersecurity research and innovation into practical solutions that address emerging threats and industry needs, in line with the Singapore Cybersecurity Strategy 2026. At CyberSG Innovatio…</description>
       <category>cyber_security</category>
       <category>ai</category>
-    </item>
-    <item>
-      <title>[JP/NCO] 政府情報システムのためのセキュリティ評価制度（ISMAP）運営委員会第43回会合を開催</title>
-      <link>https://www.cyber.go.jp/policy/group/general/ismap/unei.html</link>
-      <guid isPermaLink="false">nco_jp-cd6115718dd87c40</guid>
-      <pubDate>Tue, 10 Nov 2026 00:00:00 GMT</pubDate>
-      <description>政府情報システムにおけるクラウドサービスのセキュリティ評価制度の基本的枠組みについて（令和２年１月30日 サイバーセキュリティ戦略本部決定） 本制度の所管は国家サイバー統括室・デジタル庁・総務省・経済産業省とする。また本制度の最高意思決定機関として、有識者と所管省庁を構成員とした制度運営委員会を設置し、事務局を国家サイバー統括室に置く。
-
-出典：国家サイバー統括室ウェブサイト</description>
-      <category>cyber_security</category>
     </item>
   </channel>
 </rss>
