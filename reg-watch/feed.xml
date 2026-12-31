@@ -5,7 +5,41 @@
     <link>https://jawfishlab.com/reg-watch/</link>
     <description>APACの金融規制当局および関連政府機関による公式公表のうち、サイバーセキュリティ／AI／個人情報保護に関するものの一覧</description>
     <language>ja</language>
-    <lastBuildDate>Tue, 29 Dec 2026 08:22:18 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 07:58:28 GMT</lastBuildDate>
+    <item>
+      <title>[SG/CSA] Maybank Incident due to Application-Specific Weaknesses; MAS and CSA Work with Financial Institutions to Reinforce Cyber Defences</title>
+      <link>https://www.csa.gov.sg/news-events/press-releases/maybank-incident-due-to-application-specific-weaknesses--mas-and-csa-work-with-financial-institutions-to-reinforce-cyber-defences</link>
+      <guid isPermaLink="false">csa_sg_press-55ba57be70244c44</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>[Singapore, 30 December 2026] The Cyber Security Agency of Singapore (CSA) and the Monetary Authority of Singapore (MAS) have established that the recent cyber incident at Maybank Singapore arose from weaknesses specific to the authentication process of Maybank's proprietary consumer internet banki…</description>
+      <category>cyber_security</category>
+    </item>
+    <item>
+      <title>[HK/HKMA] Joint Task Force on A.I.-driven Cyber Risks releases public resources to enhance cyber resilience</title>
+      <link>https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261230-3</link>
+      <guid isPermaLink="false">hkma_hk-bacc0ab6b5783997</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>The Joint Task Force on A.I.-driven Cyber Risks, convened by the Hong Kong Monetary Authority (HKMA), released two publications today (30 December) to address the cyber risks posed by rapid advances in artificial intelligence (A.I.), as collective efforts to strengthen the readiness and resilience…</description>
+      <category>cyber_security</category>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>[SG/MAS] Maybank Incident due to Application-Specific Weaknesses; MAS and CSA Work with Financial Institutions to Reinforce Cyber Defences</title>
+      <link>https://www.mas.gov.sg/news/media-releases/2026/mas-and-csa-work-with-financial-institutions-to-reinforce-cyber-defences</link>
+      <guid isPermaLink="false">mas_sg-1969f3ee37c62146</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>The Cyber Security Agency of Singapore (CSA) and the Monetary Authority of Singapore (MAS) have established that the recent cyber incident at Maybank Singapore arose from weaknesses specific to the authentication process of Maybank's proprietary consumer internet banking application.</description>
+      <category>cyber_security</category>
+    </item>
+    <item>
+      <title>[IN/RBI] RBI releases the Financial Stability Report, December 2026</title>
+      <link>https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64288</link>
+      <guid isPermaLink="false">rbi_in-0f4577d3db4efa3f</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Today, the Reserve Bank released the December 2026 edition of the Financial Stability Report (FSR) . The FSR reflects the collective assessment of the Sub-Committee of the Financial Stability and Development Council (FSDC) on the resilience of the Indian financial system and risks to financial stab…</description>
+      <category>cyber_security</category>
+      <category>ai</category>
+    </item>
     <item>
       <title>[JP/FSA] 年末年始におけるサイバーセキュリティ対策の徹底について</title>
       <link>https://www.fsa.go.jp/news/r8/sonota/20261228-2/20261228-2.html</link>
@@ -426,41 +460,6 @@ You should pay careful attention to the Disclaimer on of the SFC's website when 
       <description>The Personal Data Protection Commission (PDPC) has noted more significant data breaches being reported in the past week involving some well-known organisations. PDPC is monitoring the situation closely and working with CSA and other relevant government agencies. Preliminary indications are that the…</description>
       <category>cyber_security</category>
       <category>privacy_data_protection</category>
-    </item>
-    <item>
-      <title>[AU/APRA] APRA's System Risk Outlook - November 2026</title>
-      <link>https://www.apra.gov.au/news-and-publications/apras-system-risk-outlook-november-2026</link>
-      <guid isPermaLink="false">apra_au_info_papers-86b4bf1f0d52ecc6</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Uncertainty in the global environment remains elevated. The World Uncertainty Index, which measures the frequency of references to uncertainty in over 140 country reports from the Economist Intelligence Unit, has eased from its recent peak but remains high by historical standards (Figure 1). Geopol…</description>
-      <category>cyber_security</category>
-      <category>ai</category>
-    </item>
-    <item>
-      <title>[AU/APRA] APRA’s latest System Risk Outlook warns of rising threats to financial stability</title>
-      <link>https://www.apra.gov.au/news-and-publications/apras-latest-system-risk-outlook-warns-rising-threats-financial-stability</link>
-      <guid isPermaLink="false">apra_au_media-e8a02f6255094ea4</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
-      <description>The Australian Prudential Regulation Authority’s (APRA’s) latest System Risk Outlook report has warned financial system stability faces growing threats from an increasingly volatile global environment and the rapid escalation of AI-related risks.</description>
-      <category>ai</category>
-    </item>
-    <item>
-      <title>[SG/PDPC] Joint Advisory on Data Protection Risks Arising from Insecure APIs by the Personal Data Protection Commission (PDPC) and Cyber Security Agency of Singapore (CSA)</title>
-      <link>https://www.pdpc.gov.sg/media-events/joint-advisory-on-data-protection-risks-arising-from-insecure-apis-by-the-pdpc-and-csa</link>
-      <guid isPermaLink="false">pdpc_sg_advisories-fbd6f1a5ec54af75</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Application Programming Interfaces ("APIs") enable different software applications and systems to communicate and exchange information. For example, APIs allow an organisation's website or mobile application to retrieve customer information from its database or enable third-party service providers…</description>
-      <category>cyber_security</category>
-      <category>privacy_data_protection</category>
-    </item>
-    <item>
-      <title>[SG/CSA] CSA Strengthens Support for Cybersecurity Innovation, From Research to Market</title>
-      <link>https://www.csa.gov.sg/news-events/press-releases/csa-strengthens-support-for-cybersecurity-innovation-from-research-to-market</link>
-      <guid isPermaLink="false">csa_sg_press-2df68b07d2f0b696</guid>
-      <pubDate>Tue, 10 Nov 2026 00:00:00 GMT</pubDate>
-      <description>[Singapore, 10 November 2026] – The Cyber Security Agency of Singapore (CSA) is strengthening efforts to turn cybersecurity research and innovation into practical solutions that address emerging threats and industry needs, in line with the Singapore Cybersecurity Strategy 2026. At CyberSG Innovatio…</description>
-      <category>cyber_security</category>
-      <category>ai</category>
     </item>
   </channel>
 </rss>

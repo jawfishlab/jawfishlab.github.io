@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T08:22:18Z",
-  "item_count": 131,
-  "filtered_out_count": 306,
+  "generated_at": "2026-12-31T07:58:28Z",
+  "item_count": 135,
+  "filtered_out_count": 313,
   "sources": [
     {
       "source_id": "mas_sg",
@@ -229,6 +229,108 @@
     }
   ],
   "items": [
+    {
+      "id": "csa_sg_press-55ba57be70244c44",
+      "source_id": "csa_sg_press",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "CSA",
+      "title": "Maybank Incident due to Application-Specific Weaknesses; MAS and CSA Work with Financial Institutions to Reinforce Cyber Defences",
+      "title_ja": null,
+      "url": "https://www.csa.gov.sg/news-events/press-releases/maybank-incident-due-to-application-specific-weaknesses--mas-and-csa-work-with-financial-institutions-to-reinforce-cyber-defences",
+      "published_at": "2026-12-30",
+      "collected_at": "2026-12-31T07:58:28Z",
+      "updated_at": "2026-12-31T07:58:28Z",
+      "topics": [
+        "cyber_security"
+      ],
+      "stage": "unknown",
+      "summary_ja": "[Singapore, 30 December 2026] The Cyber Security Agency of Singapore (CSA) and the Monetary Authority of Singapore (MAS) have established that the recent cyber incident at Maybank Singapore arose from weaknesses specific to the authentication process of Maybank's proprietary consumer internet banki…",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: CyberResilience",
+        "Category: Forensics",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "hkma_hk-bacc0ab6b5783997",
+      "source_id": "hkma_hk",
+      "country_code": "HK",
+      "country_name": "Hong Kong",
+      "regulator": "HKMA",
+      "title": "Joint Task Force on A.I.-driven Cyber Risks releases public resources to enhance cyber resilience",
+      "title_ja": null,
+      "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261230-3",
+      "published_at": "2026-12-30",
+      "collected_at": "2026-12-31T07:58:28Z",
+      "updated_at": "2026-12-31T07:58:28Z",
+      "topics": [
+        "cyber_security",
+        "ai"
+      ],
+      "stage": "unknown",
+      "summary_ja": "The Joint Task Force on A.I.-driven Cyber Risks, convened by the Hong Kong Monetary Authority (HKMA), released two publications today (30 December) to address the cyber risks posed by rapid advances in artificial intelligence (A.I.), as collective efforts to strengthen the readiness and resilience…",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: CyberResilience",
+        "Category: Forensics",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "mas_sg-1969f3ee37c62146",
+      "source_id": "mas_sg",
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "regulator": "MAS",
+      "title": "Maybank Incident due to Application-Specific Weaknesses; MAS and CSA Work with Financial Institutions to Reinforce Cyber Defences",
+      "title_ja": null,
+      "url": "https://www.mas.gov.sg/news/media-releases/2026/mas-and-csa-work-with-financial-institutions-to-reinforce-cyber-defences",
+      "published_at": "2026-12-30",
+      "collected_at": "2026-12-31T07:58:28Z",
+      "updated_at": "2026-12-31T07:58:28Z",
+      "topics": [
+        "cyber_security"
+      ],
+      "stage": "unknown",
+      "summary_ja": "The Cyber Security Agency of Singapore (CSA) and the Monetary Authority of Singapore (MAS) have established that the recent cyber incident at Maybank Singapore arose from weaknesses specific to the authentication process of Maybank's proprietary consumer internet banking application.",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: CyberResilience",
+        "Category: Forensics",
+        "Domain: Banking"
+      ]
+    },
+    {
+      "id": "rbi_in-0f4577d3db4efa3f",
+      "source_id": "rbi_in",
+      "country_code": "IN",
+      "country_name": "India",
+      "regulator": "RBI",
+      "title": "RBI releases the Financial Stability Report, December 2026",
+      "title_ja": null,
+      "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64288",
+      "published_at": "2026-12-30",
+      "collected_at": "2026-12-31T07:58:28Z",
+      "updated_at": "2026-12-31T07:58:28Z",
+      "topics": [
+        "cyber_security",
+        "ai"
+      ],
+      "stage": "unknown",
+      "summary_ja": "Today, the Reserve Bank released the December 2026 edition of the Financial Stability Report (FSR) . The FSR reflects the collective assessment of the Sub-Committee of the Financial Stability and Development Council (FSDC) on the resilience of the Indian financial system and risks to financial stab…",
+      "summary_method": "extractive",
+      "related_ids": [],
+      "legacy_labels": [
+        "Category: CyberResilience",
+        "Category: Forensics",
+        "Domain: Banking"
+      ]
+    },
     {
       "id": "fsa_jp-fc263bba13aa70d8",
       "source_id": "fsa_jp",
